@@ -1,0 +1,9 @@
+# private: never commit
+data/
+preferences.md
+seed.json
+cv*
+*.db*
+telegram.json
+__pycache__/
+.DS_Store

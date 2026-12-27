@@ -1,0 +1,9 @@
+[Unit]
+Description=Internship tracker: rank what is still waiting
+[Service]
+Type=oneshot
+WorkingDirectory=%h/jobs
+ExecStart=/usr/bin/python3 %h/jobs/jobs.py catchup
+TimeoutStartSec=4h
+MemoryMax=1500M
+Nice=10

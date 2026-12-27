@@ -1,0 +1,7 @@
+[Unit]
+Description=Do a missed check soon after power-on, and retry what is waiting
+[Timer]
+OnStartupSec=2min
+OnCalendar=*-*-* 09..22:30
+[Install]
+WantedBy=timers.target

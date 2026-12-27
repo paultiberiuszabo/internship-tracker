@@ -1,0 +1,9 @@
+[Unit]
+Description=Internship tracker: daily check
+[Service]
+Type=oneshot
+WorkingDirectory=%h/jobs
+ExecStart=/usr/bin/python3 %h/jobs/jobs.py daily
+TimeoutStartSec=4h
+MemoryMax=1500M
+Nice=10

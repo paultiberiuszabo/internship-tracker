@@ -1,0 +1,6 @@
+- Studies: second-year BSc in Finance, graduating May 2028. Summer 2027 is the penultimate-year summer.
+- Wants: internships in markets, investment banking, private equity, consulting.
+- Places: Milan, London, Amsterdam.
+- Work rights: EU citizen. The United Kingdom needs visa sponsorship.
+- Languages: English C1, Italian B2.
+- Not realistic, score below 45: software, data science, marketing, HR.

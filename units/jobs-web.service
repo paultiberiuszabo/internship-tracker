@@ -1,0 +1,10 @@
+[Unit]
+Description=Internship tracker: private page
+[Service]
+WorkingDirectory=%h/jobs
+ExecStart=/usr/bin/python3 %h/jobs/web.py
+Restart=always
+RestartSec=20
+MemoryMax=200M
+[Install]
+WantedBy=default.target
