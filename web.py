@@ -1,157 +1,602 @@
 #!/usr/bin/env python3
-"""Private page. Listens only on this Pi and its Tailscale address, never on the open internet."""
-import hmac, json, os, re, secrets, subprocess, sys, threading
-from datetime import date, timedelta
+"""Private page. Listens only on this Pi and its Tailscale address, never on the open internet.
+
+In this file, in order:
+  1. small helpers for dates and links
+  2. one row of the table of roles
+  3. the "Sources" tab
+  4. render(), which puts a whole page together
+  5. the web server, which shows pages and saves "Applied" / "Not interested"
+  6. the start: find the Tailscale address and listen
+"""
+
+import gzip
+import hmac
+import json
+import os
+import secrets
+import subprocess
+import sys
+import threading
+import time
+from datetime import date
 from html import escape as E
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
-import collect as C
-PORT = int(os.environ.get('JOBS_PORT', 8080)); TOKEN = secrets.token_urlsafe(24); HOSTS = set()
-CSS = """:root{--bg:#f4f5f3;--card:#fff;--ink:#18211c;--mute:#5c6961;--line:#e1e5e1;--head:#eceeeb;--acc:#0b6b4f;--accbg:#e2f1eb;--warn:#8f4700;--warnbg:#fff0dc;--red:#a4261d;--redbg:#fde8e5}
-@media(prefers-color-scheme:dark){:root{--bg:#111512;--card:#181d19;--ink:#e7ece8;--mute:#9caaa1;--line:#2a322c;--head:#1f2621;--acc:#74d4b0;--accbg:#173329;--warn:#ffc07d;--warnbg:#35260f;--red:#ff9d92;--redbg:#3d1b17}}
-*{box-sizing:border-box}body{margin:0;min-width:1180px;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}a{color:var(--acc)}.mute{color:var(--mute)}
-main{max-width:1560px;margin:auto;padding:0 28px 60px}header{display:flex;align-items:baseline;gap:16px;padding:20px 0 12px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:28px 0 4px}
-nav{display:flex;gap:26px;border-bottom:1px solid var(--line)}nav a{padding:9px 0;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}nav a.on{color:var(--ink);font-weight:650;border-color:var(--acc)}
-#views{display:flex;gap:10px;padding:18px 0 2px}#views button{width:auto;margin:0;padding:9px 16px;font-size:15px;font-weight:600}#views button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#views button[data-v=week] span{color:var(--red)}#views button[aria-pressed=true] span{color:inherit}.sub2{margin-top:4px;font-size:12px}#cats{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}#cats button{width:auto;margin:0;padding:6px 12px;border-radius:16px}#cats span{color:var(--mute);margin-left:3px}#cats button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}#cats button[aria-pressed=true] span{color:inherit}.f{display:flex;gap:10px;align-items:center;padding:14px 0}.f input,.f select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}.f input{width:280px}#n{margin-left:auto;color:var(--mute)}
-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:8px}td,th{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
-.r{table-layout:fixed}.r thead th{position:sticky;top:0;z-index:2;background:var(--head);font-size:12px;font-weight:600;color:var(--mute);padding:8px 12px}.r thead th:first-child{border-top-left-radius:8px}.r thead th:last-child{border-top-right-radius:8px}
-.g td{background:var(--bg);font-weight:650;padding:16px 12px 8px}.g span{font-weight:400;color:var(--mute);margin-left:6px}.j:hover td{background:var(--accbg)}td{overflow-wrap:break-word}.firm .sub{font-weight:400}
-.s{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}.hi{color:var(--acc)}.firm{font-weight:650}.role a{font-weight:600;text-decoration:none}.role a:hover{text-decoration:underline}.role p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.c{display:inline-block;border-radius:5px;padding:1px 7px;font-weight:600;font-size:13px}.soon,.sub2{white-space:nowrap}.soon{background:var(--redbg);color:var(--red)}.warn{background:var(--warnbg);color:var(--warn)}.ok{background:var(--accbg);color:var(--acc)}.sub{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.wt{color:var(--warn)}
-button{cursor:pointer;display:block;width:100%;padding:3px 8px;font-size:13px;margin-bottom:4px;white-space:nowrap}button.y{border-color:var(--acc);color:var(--acc);font-weight:600}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#u{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px}#u button{width:auto;margin:0;background:none;border-color:currentColor;color:inherit}[hidden]{display:none!important}
-@media(max-width:950px){body{min-width:0;font-size:15px;-webkit-text-size-adjust:100%}main{padding:0 14px calc(90px + env(safe-area-inset-bottom))}header{display:block;padding:16px 0 6px}header .mute{font-size:13px}
-nav,#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding-left:14px;padding-right:14px}nav::-webkit-scrollbar,#cats::-webkit-scrollbar{display:none}nav{gap:22px}nav a{flex:none;padding:12px 0;margin:0}
-#views{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:14px}#views button{padding:11px 6px;font-size:14px;min-height:44px}#cats{padding-top:12px}#cats button{flex:none;min-height:40px;padding:6px 14px;border-radius:20px;font-size:14px}
-.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 0}.f input,.f select{width:100%;min-height:44px;font-size:16px}.f input,#m,#n{grid-column:1/-1}#n{margin:0;font-size:13px}
-.r,.r tbody{display:block;border:0;background:none}.r thead,.r colgroup{display:none}.r td{border:0;padding:0}.r .g{display:block}.g td{display:block;padding:14px 2px 8px}
-.r .j{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}.j:hover td{background:none}
-.j .firm{order:1;grid-column:1/-1;padding-right:52px}.j .s{position:absolute;right:14px;top:12px;font-size:20px}.r .j{position:relative}.j .role{order:2;grid-column:1/-1}.role a{display:block;font-size:16px;line-height:1.35}.role p{font-size:14px;margin-top:4px}
-.j td:nth-child(n+4):nth-child(-n+7){order:3;font-size:14px}.j td:nth-child(n+4):nth-child(-n+7)::before{display:block;color:var(--mute);font-size:12px;margin-bottom:1px}.j td:nth-child(4)::before{content:"Place"}.j td:nth-child(5)::before{content:"Type"}.j td:nth-child(6)::before{content:"Closes"}.j td:nth-child(7)::before{content:"Visa"}
-.j .wt{order:4;grid-column:1/-1;font-size:14px}.j .wt:empty{display:none}.j td:last-child{order:5;grid-column:1/-1;display:flex;gap:8px}.j td:last-child button{margin:0;min-height:44px;font-size:15px;border-radius:8px}
-#u{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;justify-content:space-between}#u button{min-height:40px}.w{overflow-x:auto}}"""
-JS = """const $=i=>document.getElementById(i),tb=$('rows');
-if(tb){let rows=[...tb.querySelectorAll('.j')],last=null,timer,cat='';const chips=[...document.querySelectorAll('#cats button')];
-const G=['Closing in the next 7 days','Closing later','No closing date stated (can close any day)'],vb=[...document.querySelectorAll('#views button')];let view=document.body.dataset.tab||location.search.includes('low')?'all':'best';
-const fit=(a,b)=>b.dataset.s-a.dataset.s||(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||a.dataset.f.localeCompare(b.dataset.f),end=(a,b)=>(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||fit(a,b);
-const V={best:[()=>1,fit],all:[()=>1,fit],week:[e=>e.dataset.g==='0',end],close:[()=>1,end],new:[e=>+e.dataset.a<=3,(a,b)=>a.dataset.a-b.dataset.a||fit(a,b)]};
-function draw(){const q=$('q').value.toLowerCase(),c=$('c').value,k=$('k').value,urgent=view==='week'||view==='new',m=urgent?0:+$('m').value;$('m').disabled=urgent;
-const f=rows.filter(e=>e.dataset.t.includes(q)&&(!c||c.split('|').some(x=>e.dataset.p.includes(x)))&&(!k||e.dataset.k===k)),w=f.filter(e=>+e.dataset.s>=m&&V[view][0](e)),v=w.filter(e=>!cat||e.dataset.c===cat).sort(V[view][1]);
-chips.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.c===cat);b.lastElementChild.textContent=w.filter(e=>!b.dataset.c||e.dataset.c===b.dataset.c).length});
-vb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);const s=b.querySelector('span');if(s)s.textContent=f.filter(V[b.dataset.v][0]).length});
-const out=[];let g=null;for(const e of v){if(view==='close'&&e.dataset.g!==g){g=e.dataset.g;const r=document.createElement('tr'),d=r.insertCell(),n=document.createElement('span');r.className='g';d.colSpan=9;d.textContent=G[g];n.textContent=v.filter(x=>x.dataset.g===g).length;d.append(n);out.push(r)}out.push(e)}
-if(!v.length){const r=document.createElement('tr'),d=r.insertCell();d.colSpan=9;d.textContent='No roles here right now.';out.push(r)}
-tb.replaceChildren(...out);$('n').textContent=v.length+' of '+rows.length+' roles'}
-const save=(id,state)=>fetch('/state',{method:'POST',headers:{'Content-Type':'application/json','X-Token':document.body.dataset.x},body:JSON.stringify({id,state})}).then(r=>{if(!r.ok)throw 0});
-chips.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;draw()}));vb.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;draw()}));['q','c','k','m'].forEach(i=>$(i).addEventListener('input',draw));
-tb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const j=b.closest('.j');b.disabled=true;try{await save(j.dataset.id,b.dataset.s);rows=rows.filter(x=>x!==j);last=j;draw();$('um').textContent=j.dataset.f+': '+(b.dataset.s==='applied'?'marked as applied':b.dataset.s==='no'?'moved to Not interested':'moved back to Undecided');$('u').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('u').hidden=true,8000)}catch(_){alert('Not saved. Reload the page and try again.')}b.disabled=false});
-$('ub').addEventListener('click',async()=>{try{await save(last.dataset.id,document.body.dataset.tab);rows.push(last);$('u').hidden=true;draw()}catch(_){alert('Not saved. Reload the page and try again.')}});draw()}"""
-LOWCAT = "('Tech & data','Product, ops & business')"      # before Claude has read a role, these wait under Low match
-HOME, first_look = C.HOME, C.first_look
-TABS = [('', 'Undecided'), ('applied', 'Applied'), ('no', 'Not interested'), ('low', 'Low match'), ('sources', 'Sources')]
 
-def nice(d):
-    try: x = date.fromisoformat(d); return f'{x.day} {x:%b %Y}'
-    except (ValueError, TypeError): return ''
-def safe(u): return u if urlsplit(u).scheme in ('http', 'https') else '#'
-def opened(j, base):                   # the firm's own date; without one, the day it first appeared after the very first scan
-    p = (j['posted'] or '')[:10]
-    return p if nice(p) else j['first_seen'] if j['first_seen'] > base else ''
-def row(j, tab, base):
-    left = (date.fromisoformat(j['deadline']) - date.today()).days if nice(j['deadline']) else None
-    if left is None: close = '<span class="mute">Not stated</span>'; g = 2
+import collect
+
+PORT = int(os.environ.get("JOBS_PORT", 8080))
+TOKEN = secrets.token_urlsafe(24)  # new at every start; proves a request came from our own page
+HOSTS = set()  # the only names this server answers to
+
+GOOD_SCORE = 65  # shown under "Good matches"
+BEST_SCORE = 75  # highlighted
+LOW_SCORE = 45  # below this a role goes under "Low match"
+URGENT_DAYS = 7  # closing this soon is marked
+NEW_DAYS = 3  # opened this recently is marked
+MAX_PLACE = 70  # characters of the place to show
+MAX_BODY = 1000  # bytes; a real "save" request is far smaller
+GZIP_LEVEL = 6  # a good balance of size and speed on a Pi
+TAILSCALE_TRIES = 30
+
+
+def read_file(name):
+    """Read a text file that lives next to the code."""
+    with open(os.path.join(collect.HERE, name)) as file:
+        return file.read()
+
+
+def read_json(name):
+    with open(os.path.join(collect.HERE, name)) as file:
+        return json.load(file)
+
+
+CSS = read_file("page.css")
+JS = read_file("page.js")
+
+# Before Claude has read a role, these categories wait under Low match
+LOWCAT = "('Tech & data','Product, ops & business')"
+
+TABS = [
+    ("", "Undecided"),
+    ("applied", "Applied"),
+    ("no", "Not interested"),
+    ("low", "Low match"),
+    ("sources", "Sources"),
+]
+
+
+# ---------- small helpers ----------
+def nice(day):
+    """ "2027-01-05" -> "5 Jan 2027". Returns "" if it is not a date."""
+    try:
+        parsed = date.fromisoformat(day)
+        return f"{parsed.day} {parsed:%b %Y}"
+    except (ValueError, TypeError):
+        return ""
+
+
+def safe(url):
+    """Only web addresses become links, never "javascript:" and the like."""
+    return url if urlsplit(url).scheme in ("http", "https") else "#"
+
+
+def opened(role, first_scan):
+    """The firm's own date; without one, the day it first appeared after the very first scan."""
+    posted = (role["posted"] or "")[:10]
+    if nice(posted):
+        return posted
+    if role["first_seen"] > first_scan:
+        return role["first_seen"]
+    return ""
+
+
+# ---------- one row of the table ----------
+def closing_cell(deadline):
+    """Returns (HTML for the closing date, group number used for sorting by closing date)."""
+    if not nice(deadline):
+        return '<span class="mute">Not stated</span>', 2
+    days_left = (date.fromisoformat(deadline) - date.today()).days
+    if days_left < 0:
+        when = "closed"
+    elif days_left == 0:
+        when = "today"
+    elif days_left == 1:
+        when = "tomorrow"
     else:
-        g = 0 if left <= 7 else 1; when = 'closed' if left < 0 else 'today' if left == 0 else 'tomorrow' if left == 1 else f'in {left} days'
-        close = f'<span class="{"c soon" if 0 <= left <= 7 else ""}">{nice(j["deadline"])}</span><span class="sub">{when}</span>'
-    v = {'unclear': '<span class="c warn">Check</span>', 'refuses': '<span class="c soon">Refuses</span>', 'sponsors': '<span class="c ok">Sponsors</span>', 'EU, no visa': 'Not needed'}.get(j['visa'], '<span class="mute">Unknown</span>')
-    btn = [('applied', 'Applied', 'y'), ('no', 'Not interested', '')] if tab in ('', 'low') else [('', 'Undo', '')]
-    sc = j['score'] if j['ranked'] else None; place = j['city'] or j['loc'] or 'Not stated'
-    s = sc if sc is not None else 65 if j['cat'] != 'Other' and HOME.search(f"{j['loc']} {j['title']}") else 50
-    op = opened(j, base); age = (date.today() - date.fromisoformat(op)).days if op else None
-    if age is not None and age <= 3: close += f'<span class="c ok sub2">opened {"today" if age <= 0 else "yesterday" if age == 1 else f"{age} days ago"}</span>'
-    d = dict(id=j['id'], c=j['cat'] or 'Other', k=j['kind'] or '', s=s, g=g, d=j['deadline'] or '', f=j['firm'], n=op, a=999 if age is None else age, p=f"{j['city'] or ''} {j['loc'] or ''} {j['title']}".lower(), t=f"{j['firm']} {j['title']} {place} {j['why'] or ''} {j['cat'] or ''}".lower())
-    return f'''<tr class="j" {' '.join(f'data-{k}="{E(str(x), True)}"' for k, x in d.items())}><td class="s {'hi' if (sc or 0) >= 75 else ''}">{'<span class="sub" title="Claude has not read this one yet">not read</span>' if sc is None else sc}</td><td class="firm">{E(j['firm'])}<span class="sub">{E(j['cat'] or 'Other')}</span></td><td class="role"><a href="{E(safe(j['url']), True)}" target="_blank" rel="noopener noreferrer">{E(j['title'])}</a>{f"<p>{E(j['why'])}</p>" if j['why'] else ''}</td><td>{E(place[:70])}</td><td>{E((j['kind'] or 'Unknown').capitalize())}{f'<span class="sub">{E(j["starts"])}</span>' if j['starts'] else ''}</td><td>{close}{'' if j['open'] else '<span class="sub">no longer listed</span>'}</td><td>{v}</td><td class="wt">{E(j['watch'] or '')}</td><td>{''.join(f'<button class="{k}" data-s="{x}">{n}</button>' for x, n, k in btn)}</td></tr>'''
+        when = f"in {days_left} days"
+    style = "c soon" if 0 <= days_left <= URGENT_DAYS else ""
+    group = 0 if days_left <= URGENT_DAYS else 1
+    cell = f'<span class="{style}">{nice(deadline)}</span><span class="sub">{when}</span>'
+    return cell, group
 
-def coverage(c):
-    firms = json.load(open(os.path.join(C.HERE, 'firms.json'))); sites = json.load(open(os.path.join(C.HERE, 'sites.json')))
-    B = {}
-    also = {f"{b['type']}:{b['ref']}|{b['firm']}": b.get('also', []) for b in json.load(open(os.path.join(C.HERE, 'boards.json')))}
-    for r in c.execute('SELECT * FROM boards'):
-        if r['board'] not in also: continue           # a source that is no longer used
-        for f in [r['firm'], *also[r['board']]]: B.setdefault(f, []).append(r)
-    tr = {r[0] for r in c.execute("SELECT DISTINCT firm FROM jobs WHERE board LIKE 'trackr:%' OR board LIKE 'veleta:%' OR board LIKE 'quantlist:%'")}; g = dict(direct=[], watched=[], trackr=[], manual=[])
-    for f in firms:
-        ok = [r for r in B.get(f, []) if r['ok']]; note = '; '.join(sorted({r['note'] for r in B.get(f, []) if not r['ok']}))
-        real = [r for r in ok if not r['board'].startswith('page:') or r['found']]
-        if real: g['direct'].append((f, sum(r['found'] for r in real), ''))
-        elif f in tr: g['trackr'].append((f, 0, note))
-        elif ok: g['watched'].append((f, 0, ''))
-        else: g['manual'].append((f, 0, note or 'no readable job page found'))
-    return g, sites
+
+def new_label(age):
+    """The small "opened ... ago" label, for roles that opened in the last few days."""
+    if age is None or age > NEW_DAYS:
+        return ""
+    if age <= 0:
+        when = "today"
+    elif age == 1:
+        when = "yesterday"
+    else:
+        when = f"{age} days ago"
+    return f'<span class="c ok sub2">opened {when}</span>'
+
+
+def visa_cell(visa):
+    cells = {
+        "unclear": '<span class="c warn">Check</span>',
+        "refuses": '<span class="c soon">Refuses</span>',
+        "sponsors": '<span class="c ok">Sponsors</span>',
+        "EU, no visa": "Not needed",
+    }
+    return cells.get(visa, '<span class="mute">Unknown</span>')
+
+
+def buttons_cell(tab):
+    """On the undecided tabs you decide; on the others you can undo."""
+    if tab in ("", "low"):
+        buttons = [("applied", "Applied", "y"), ("no", "Not interested", "")]
+    else:
+        buttons = [("", "Undo", "")]
+    return "".join(
+        f'<button class="{style}" data-s="{state}">{label}</button>' for state, label, style in buttons
+    )
+
+
+def sort_score(role, score):
+    """The score used for sorting. Unread roles get a guess, higher near home."""
+    if score is not None:
+        return score
+    near_home = collect.HOME.search(f"{role['loc']} {role['title']}")
+    if role["cat"] != "Other" and near_home:
+        return GOOD_SCORE
+    return 50
+
+
+def data_attributes(role, score, group, place, opened_on, age):
+    """Hidden values on the row, which page.js uses to filter and sort."""
+    values = dict(
+        id=role["id"],
+        c=role["cat"] or "Other",  # category
+        k=role["kind"] or "",  # kind of internship
+        s=sort_score(role, score),
+        g=group,  # closing group
+        w=int(bool(role["broad"])),  # wide exposure
+        d=role["deadline"] or "",
+        f=role["firm"],
+        n=opened_on,
+        a=999 if age is None else age,  # age in days
+        p=f"{role['city'] or ''} {role['loc'] or ''} {role['title']}".lower(),  # for the city filter
+        t=f"{role['firm']} {role['title']} {place} {role['why'] or ''} {role['cat'] or ''}".lower(),  # search
+    )
+    return " ".join(f'data-{name}="{E(str(value), True)}"' for name, value in values.items())
+
+
+def score_cell(score):
+    style = "hi" if (score or 0) >= BEST_SCORE else ""
+    if score is None:
+        shown = '<span class="sub" title="Claude has not read this one yet">not read</span>'
+    else:
+        shown = score
+    return f'<td class="s {style}">{shown}</td>'
+
+
+def role_cell(role):
+    """The title with its link, the wide exposure label and Claude's reason."""
+    link = f'<a href="{E(safe(role["url"]), True)}" target="_blank" rel="noopener noreferrer">{E(role["title"])}</a>'
+    wide_label = ""
+    if role["broad"]:
+        wide_label = ' <span class="c ok wide" title="The advert offers more than modelling: for example board meetings, portfolio companies or fundraising">Wide exposure</span>'
+    why = f"<p>{E(role['why'])}</p>" if role["why"] else ""
+    return f'<td class="role">{link}{wide_label}{why}</td>'
+
+
+def kind_cell(role):
+    kind = E((role["kind"] or "Unknown").capitalize())
+    starts = f'<span class="sub">{E(role["starts"])}</span>' if role["starts"] else ""
+    return f"<td>{kind}{starts}</td>"
+
+
+def row(role, tab, first_scan):
+    """One role as a table row."""
+    close, group = closing_cell(role["deadline"])
+    score = role["score"] if role["ranked"] else None
+    place = role["city"] or role["loc"] or "Not stated"
+    opened_on = opened(role, first_scan)
+    age = (date.today() - date.fromisoformat(opened_on)).days if opened_on else None
+    close += new_label(age)
+    gone = "" if role["open"] else '<span class="sub">no longer listed</span>'
+    attributes = data_attributes(role, score, group, place, opened_on, age)
+    cells = [
+        score_cell(score),
+        f'<td class="firm">{E(role["firm"])}<span class="sub">{E(role["cat"] or "Other")}</span></td>',
+        role_cell(role),
+        f"<td>{E(place[:MAX_PLACE])}</td>",
+        kind_cell(role),
+        f"<td>{close}{gone}</td>",
+        f"<td>{visa_cell(role['visa'])}</td>",
+        f'<td class="wt">{E(role["watch"] or "")}</td>',
+        f"<td>{buttons_cell(tab)}</td>",
+    ]
+    return f'<tr class="j" {attributes}>{"".join(cells)}</tr>'
+
+
+# ---------- the Sources tab ----------
+def coverage(database):
+    """Sort every firm by how well we can follow it. Returns (groups, firm websites)."""
+    firms = read_json("firms.json")
+    sites = read_json("sites.json")
+    # one source can cover several firms: the others are listed under "also"
+    also = {
+        f"{board['type']}:{board['ref']}|{board['firm']}": board.get("also", [])
+        for board in read_json("boards.json")
+    }
+    sources = {}  # firm -> its sources
+    for source in database.execute("SELECT * FROM boards"):
+        if source["board"] not in also:
+            continue  # a source that is no longer used
+        for firm in [source["firm"], *also[source["board"]]]:
+            sources.setdefault(firm, []).append(source)
+
+    on_lists = {
+        found[0]
+        for found in database.execute(
+            "SELECT DISTINCT firm FROM jobs WHERE board LIKE 'trackr:%' OR board LIKE 'veleta:%' OR board LIKE 'quantlist:%'"
+        )
+    }
+    small_firms = {firm: city for city, names in read_json("contact.json").items() for firm in names}
+
+    groups = dict(direct=[], watched=[], trackr=[], manual=[], small=[])  # entries: (firm, roles, note)
+    for firm in firms:
+        mine = sources.get(firm, [])
+        working = [source for source in mine if source["ok"]]
+        note = "; ".join(sorted({source["note"] for source in mine if not source["ok"]}))
+        # a plain careers page only counts if something was found on it
+        real = [s for s in working if not s["board"].startswith("page:") or s["found"]]
+        if real:
+            groups["direct"].append((firm, sum(source["found"] for source in real), ""))
+        elif firm in small_firms:
+            groups["small"].append((firm, 0, small_firms[firm]))
+        elif firm in on_lists:
+            groups["trackr"].append((firm, 0, note))
+        elif working:
+            groups["watched"].append((firm, 0, ""))
+        else:
+            groups["manual"].append((firm, 0, note or "no readable job page found"))
+    return groups, sites
+
+
+# (group, heading, explanation) in the order they are shown
+SOURCE_SECTIONS = (
+    (
+        "small",
+        "Small firms: write to them directly",
+        "These rarely post internships, but interns there can see more of the business. Send a short email with your CV and ask about wider exposure. Many expect the local language.",
+    ),
+    (
+        "manual",
+        "Check these yourself",
+        "I could not read these automatically. Set up a job alert on their site, or look now and then.",
+    ),
+    (
+        "watched",
+        "Careers page watched",
+        "I read the page but saw no internship links. Some of these pages may hide their job list from me.",
+    ),
+    (
+        "trackr",
+        "Covered through other lists",
+        "Not readable directly, but some of their roles come from Trackr, Veleta or the quant list.",
+    ),
+    ("direct", "Read directly", "Internships in Europe found today."),
+)
+CREDITS = '<p class="mute">UK dates and extra roles come from <a href="https://app.the-trackr.com/uk-finance">Trackr</a> and <a href="https://veletafinance.com/">Veleta Finance</a>; extra quant roles from <a href="https://github.com/jordan-belfort-ai/Quant-Internships-2027">Quant-Internships-2027</a>. Some job board addresses come from the career-ops registry by Santiago Fernández de Valderrama (CC BY 4.0).</p>'
+
+
+def firm_link(firm, sites):
+    """The firm's name, linked to its website if we know it."""
+    if firm not in sites:
+        return E(firm)
+    return f'<a target=_blank rel=noreferrer href="https://{E(sites[firm], True)}">{E(firm)}</a>'
+
+
+def sources_body(database):
+    groups, sites = coverage(database)
+    body = ""
+    for group, heading, explanation in SOURCE_SECTIONS:
+        rows = ""
+        for firm, found, note in groups[group]:
+            second_column = found if group == "direct" else E(note)
+            rows += f"<tr><td>{firm_link(firm, sites)}</td><td>{second_column}</td></tr>"
+        body += f'<h2>{heading} ({len(groups[group])})</h2><p class="mute">{explanation}</p><div class="w"><table>{rows}</table></div>'
+    return body + CREDITS
+
+
+# ---------- the tabs with roles ----------
+CITIES = [
+    ("", "All cities"),
+    ("milan", "Milan"),
+    ("london", "London"),
+    ("bucharest|bucure", "Bucharest"),
+    ("cluj", "Cluj"),
+    ("iasi|iași", "Iași"),
+    ("barcelona", "Barcelona"),
+    ("madrid", "Madrid"),
+    ("lisbon|lisboa", "Lisbon"),
+    ("amsterdam", "Amsterdam"),
+    ("berlin", "Berlin"),
+    ("dubai", "Dubai"),
+    ("abu dhabi", "Abu Dhabi"),
+    ("paris", "Paris"),
+    ("frankfurt", "Frankfurt"),
+]
+KINDS = [
+    ("", "All types"),
+    ("summer", "Summer"),
+    ("off-cycle", "Off-cycle"),
+    ("placement", "Placement"),
+    ("event", "Event"),
+    ("other", "Other"),
+]
+MATCHES = [("75", "Best matches (75+)"), ("65", "Good matches (65+)"), ("0", "All, including long shots")]
+VIEWS = (
+    ("best", "Best fit for me"),
+    ("week", "Closing this week <span></span>"),
+    ("close", "By closing date"),
+    ("new", "Just opened (3 days) <span></span>"),
+    ("wide", "Wide exposure <span></span>"),
+)
+COLUMN_WIDTHS = ("58px", "12%", "26%", "11%", "8%", "11%", "8%", "15%", "136px")
+COLUMN_HEADINGS = (
+    "Score",
+    "Firm",
+    "Role and why it fits",
+    "Place",
+    "Type",
+    "Closes",
+    "Visa",
+    "Watch out",
+    "Decision",
+)
+
+
+def options(choices, selected=""):
+    """The <option> list of a drop-down menu."""
+    return "".join(
+        f'<option value="{value}"{" selected" if value == selected else ""}>{label}</option>'
+        for value, label in choices
+    )
+
+
+def filter_bar(tab):
+    """The search box and drop-down menus. The match menu only shows on the first tab."""
+    match_hidden = "" if tab == "" else "hidden"
+    match_selected = str(GOOD_SCORE) if tab == "" else "0"
+    return f"""<div class="f"><input id="q" type="search" placeholder="Search firm or role" aria-label="Search"><select id="c" aria-label="City">{options(CITIES)}</select><select id="k" aria-label="Type">{options(KINDS)}</select><select id="m" aria-label="Match" {match_hidden}>{options(MATCHES, match_selected)}</select><span id="n" role="status"></span></div>"""
+
+
+def view_buttons():
+    buttons = "".join(
+        f'<button data-v="{view}" aria-pressed="false">{label}</button>' for view, label in VIEWS
+    )
+    return f'<div id="views" role="group" aria-label="View">{buttons}</div>'
+
+
+def category_buttons(roles):
+    """One button for each category that has at least one role here."""
+    present = {role["cat"] or "Other" for role in roles}
+    everything = '<button data-c="" aria-pressed="true">All <span></span></button>'
+    buttons = ""
+    for name in [category for category, _ in collect.CATS] + ["Other"]:
+        if name in present:
+            buttons += (
+                f'<button data-c="{E(name, True)}" aria-pressed="false">{E(name)} <span></span></button>'
+            )
+    return f'<div id="cats" role="group" aria-label="Category">{everything}{buttons}</div>'
+
+
+def roles_table(roles, tab, first_scan):
+    columns = "".join(f'<col style="width:{width}">' for width in COLUMN_WIDTHS)
+    headings = "".join(f"<th>{heading}</th>" for heading in COLUMN_HEADINGS)
+    rows = "".join(row(role, tab, first_scan) for role in roles)
+    return f'<table class="r"><colgroup>{columns}</colgroup><thead><tr>{headings}</tr></thead><tbody id="rows">{rows}</tbody></table><div id="u" hidden><span id="um"></span><button id="ub">Undo</button></div>'
+
+
+def without_repeats(roles):
+    """The same role is sometimes listed twice: keep the first copy, at the place of the last one."""
+    unique = {}
+    for role in reversed(roles):
+        unique[(role["firm"], role["title"], role["loc"])] = role
+    return list(unique.values())[::-1]
+
+
+def roles_body(database, tab, condition, today):
+    found = database.execute(f"SELECT * FROM jobs WHERE {condition} ORDER BY score DESC, firm", (today,))
+    roles = without_repeats(found.fetchall())
+    first_scan = database.execute("SELECT min(first_seen) FROM jobs").fetchone()[0] or ""
+    return view_buttons() + category_buttons(roles) + filter_bar(tab) + roles_table(roles, tab, first_scan)
+
+
+# ---------- the whole page ----------
+def tab_conditions():
+    """For each tab with roles, the SQL that picks them. Each has one "?", filled with today's date."""
+    live = "open=1 AND (COALESCE(deadline,'')='' OR deadline>=?) AND state=''"
+    # worth showing before Claude has read it
+    promising = f"first_look(title) AND COALESCE(cat,'Other') NOT IN {LOWCAT}"
+    return {
+        "": f"{live} AND ((ranked=1 AND score>={LOW_SCORE}) OR (ranked=0 AND {promising}))",
+        "low": f"{live} AND ((ranked=1 AND score<{LOW_SCORE}) OR (ranked=0 AND NOT ({promising})))",
+        # "?!=''" is always true: it is only there so that these also use the one "?"
+        "applied": "state='applied' AND ?!=''",
+        "no": "state='no' AND ?!=''",
+    }
+
+
+def tab_counts(database, conditions, today):
+    """How many different roles each tab holds."""
+    counts = {}
+    for tab, condition in conditions.items():
+        query = f"SELECT count(DISTINCT firm||'|'||title||'|'||COALESCE(loc,'')) FROM jobs WHERE {condition}"
+        counts[tab] = database.execute(query, (today,)).fetchone()[0]
+    return counts
+
+
+def nav_links(current, counts):
+    links = ""
+    for tab, label in TABS:
+        address = "?tab=" + tab if tab else ""
+        style = "on" if tab == current else ""
+        number = f" ({counts[tab]})" if tab in counts else ""
+        links += f'<a href="/{address}" class="{style}">{label}{number}</a>'
+    return links
+
+
+def page_header(database, current, counts):
+    """The title, when the last check ran, and the tabs."""
+    notes = dict(database.execute("SELECT k,v FROM meta").fetchall())
+    waiting = database.execute("SELECT count(*) FROM jobs WHERE ranked=0 AND open=1 AND tries<3").fetchone()[
+        0
+    ]
+    queue = f" · {waiting} waiting for Claude" if waiting else ""
+    checked = E(notes.get("collected", "never"))
+    return f'<header><h1>Internships</h1><span class="mute">Last checked {checked}{queue}</span></header><nav>{nav_links(current, counts)}</nav>'
+
 
 def render(tab):
-    c = C.db(); c.create_function('first_look', 1, first_look); t = date.today().isoformat(); m = dict(c.execute('SELECT k,v FROM meta').fetchall())
-    live = "open=1 AND (COALESCE(deadline,'')='' OR deadline>=?) AND state=''"
-    n = {'': f"{live} AND ((ranked=1 AND score>=45) OR (ranked=0 AND first_look(title) AND COALESCE(cat,'Other') NOT IN {LOWCAT}))", 'low': f"{live} AND ((ranked=1 AND score<45) OR (ranked=0 AND NOT (first_look(title) AND COALESCE(cat,'Other') NOT IN {LOWCAT})))", 'applied': "state='applied' AND ?!=''", 'no': "state='no' AND ?!=''"}
-    cnt = {k: c.execute(f"SELECT count(DISTINCT firm||'|'||title||'|'||COALESCE(loc,'')) FROM jobs WHERE {w}", (t,)).fetchone()[0] for k, w in n.items()}
-    nav = ''.join(f'<a href="/{"?tab=" + k if k else ""}" class="{"on" if k == tab else ""}">{v}{f" ({cnt[k]})" if k in cnt else ""}</a>' for k, v in TABS)
-    wait = c.execute('SELECT count(*) FROM jobs WHERE ranked=0 AND open=1 AND tries<3').fetchone()[0]
-    head = f'<header><h1>Internships</h1><span class="mute">Last checked {E(m.get("collected", "never"))}{f" · {wait} waiting for Claude" if wait else ""}</span></header><nav>{nav}</nav>'
-    if tab == 'sources':
-        g, sites = coverage(c); body = ''
-        for k, ti, ex in (('manual', 'Check these yourself', 'I could not read these automatically. Set up a job alert on their site, or look now and then.'), ('watched', 'Careers page watched', 'I read the page but saw no internship links. Some of these pages may hide their job list from me.'), ('trackr', 'Covered through other lists', 'Not readable directly, but some of their roles come from Trackr, Veleta or the quant list.'), ('direct', 'Read directly', 'Internships in Europe found today.')):
-            rows = ''.join(f'<tr><td>{"<a target=_blank rel=noreferrer href=" + chr(34) + "https://" + E(sites[f], True) + chr(34) + ">" + E(f) + "</a>" if f in sites else E(f)}</td><td>{x if k == "direct" else E(note)}</td></tr>' for f, x, note in g[k])
-            body += f'<h2>{ti} ({len(g[k])})</h2><p class="mute">{ex}</p><div class="w"><table>{rows}</table></div>'
-        body += '<p class="mute">UK dates and extra roles come from <a href="https://app.the-trackr.com/uk-finance">Trackr</a> and <a href="https://veletafinance.com/">Veleta Finance</a>; extra quant roles from <a href="https://github.com/jordan-belfort-ai/Quant-Internships-2027">Quant-Internships-2027</a>. Some job board addresses come from the career-ops registry by Santiago Fernández de Valderrama (CC BY 4.0).</p>'
+    """The complete HTML page for one tab."""
+    database = collect.db()
+    database.create_function("first_look", 1, collect.first_look)  # so that SQL can call it
+    today = date.today().isoformat()
+    conditions = tab_conditions()
+    counts = tab_counts(database, conditions, today)
+    head = page_header(database, tab, counts)
+    if tab == "sources":
+        body = sources_body(database)
     else:
-        rows = c.execute(f"SELECT * FROM jobs WHERE {n[tab]} ORDER BY score DESC, firm", (t,)).fetchall()
-        rows = list({(j['firm'], j['title'], j['loc']): j for j in reversed(rows)}.values())[::-1]      # the same role is sometimes listed twice
-        opt = lambda x, on='': ''.join(f'<option value="{v}"{" selected" if v == on else ""}>{n}</option>' for v, n in x)
-        cities = [('', 'All cities'), ('milan', 'Milan'), ('london', 'London'), ('bucharest|bucure', 'Bucharest'), ('cluj', 'Cluj'), ('iasi|iași', 'Iași'), ('barcelona', 'Barcelona'), ('madrid', 'Madrid'), ('lisbon|lisboa', 'Lisbon'), ('amsterdam', 'Amsterdam'), ('berlin', 'Berlin'), ('dubai', 'Dubai'), ('abu dhabi', 'Abu Dhabi'), ('paris', 'Paris'), ('frankfurt', 'Frankfurt')]
-        flt = f'''<div class="f"><input id="q" type="search" placeholder="Search firm or role" aria-label="Search"><select id="c" aria-label="City">{opt(cities)}</select><select id="k" aria-label="Type">{opt([('', 'All types'), ('summer', 'Summer'), ('off-cycle', 'Off-cycle'), ('placement', 'Placement'), ('event', 'Event'), ('other', 'Other')])}</select><select id="m" aria-label="Match" {"" if tab == "" else "hidden"}>{opt([('75', 'Best matches (75+)'), ('65', 'Good matches (65+)'), ('0', 'All, including long shots')], '65' if tab == '' else '0')}</select><span id="n" role="status"></span></div>'''
-        base = c.execute('SELECT min(first_seen) FROM jobs').fetchone()[0] or ''
-        views = '<div id="views" role="group" aria-label="View">' + ''.join(f'<button data-v="{v}" aria-pressed="false">{n}</button>' for v, n in (('best', 'Best fit for me'), ('week', 'Closing this week <span></span>'), ('close', 'By closing date'), ('new', 'Just opened (3 days) <span></span>'))) + '</div>'
-        cats = [n for n, _ in C.CATS] + ['Other']; have = {j['cat'] or 'Other' for j in rows}
-        bar = '<div id="cats" role="group" aria-label="Category"><button data-c="" aria-pressed="true">All <span></span></button>' + ''.join(f'<button data-c="{E(n, True)}" aria-pressed="false">{E(n)} <span></span></button>' for n in cats if n in have) + '</div>'
-        cols = ''.join(f'<col style="width:{w}">' for w in ('58px', '12%', '26%', '11%', '8%', '11%', '8%', '15%', '136px'))
-        body = views + bar + flt + f'<table class="r"><colgroup>{cols}</colgroup><thead><tr>{"".join(f"<th>{h}</th>" for h in ("Score", "Firm", "Role and why it fits", "Place", "Type", "Closes", "Visa", "Watch out", "Decision"))}</tr></thead><tbody id="rows">{"".join(row(j, tab, base) for j in rows)}</tbody></table><div id="u" hidden><span id="um"></span><button id="ub">Undo</button></div>'
-    state = tab if tab in ('applied', 'no') else ''
+        body = roles_body(database, tab, conditions[tab], today)
+    state = tab if tab in ("applied", "no") else ""
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internships</title><style>{CSS}</style><body data-x="{TOKEN}" data-tab="{state}"><main>{head}{body}</main><script nonce="{TOKEN}">{JS}</script></body></html>'
 
-class H(BaseHTTPRequestHandler):
-    server_version = 'jobs'; sys_version = ''; timeout = 20
-    def log_message(self, *a): pass
-    def out(self, code, body, ct='text/html; charset=utf-8'):
-        b = body.encode(); self.send_response(code)
-        for k, v in (('Content-Type', ct), ('Content-Length', str(len(b))), ('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff'), ('Referrer-Policy', 'no-referrer'), ('Content-Security-Policy', f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{TOKEN}'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")): self.send_header(k, v)
-        self.end_headers(); self.wfile.write(b)
-    def ok_host(self): return (self.headers.get('Host') or '').lower().rsplit(':', 1)[0] in HOSTS
-    def do_GET(self):
-        if not self.ok_host(): return self.out(403, 'Unknown address')
-        u = urlsplit(self.path); tab = parse_qs(u.query).get('tab', [''])[0]
-        if u.path != '/' or tab not in dict(TABS): return self.out(404, 'Not found')
-        self.out(200, render(tab))
-    def do_POST(self):
-        if not self.ok_host() or self.path != '/state' or not hmac.compare_digest(self.headers.get('X-Token') or '', TOKEN): return self.out(403, 'Not allowed')
-        try:
-            n = int(self.headers.get('Content-Length') or 0)
-            if not 0 < n < 1000: raise ValueError
-            d = json.loads(self.rfile.read(n)); assert d['state'] in ('', 'applied', 'no') and isinstance(d['id'], str)
-        except Exception: return self.out(400, 'Bad request')
-        c = C.db(); r = c.execute('UPDATE jobs SET state=? WHERE EXISTS (SELECT 1 FROM jobs k WHERE k.id=? AND k.firm=jobs.firm AND k.title=jobs.title AND k.loc=jobs.loc)', (d['state'], d['id'])); c.commit(); self.out(200 if r.rowcount else 404, 'ok')
 
-def tailscale():
-    import time
-    for _ in range(30):                       # Tailscale may need a moment after a restart
+# ---------- the web server ----------
+def security_policy():
+    """Only our own style and script may run, and no other site may show this page inside its own."""
+    return f"default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-{TOKEN}'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+
+
+class H(BaseHTTPRequestHandler):
+    """Answers one request."""
+
+    server_version = "jobs"
+    sys_version = ""  # do not tell visitors which Python runs here
+    timeout = 20
+
+    def log_message(self, *args):
+        pass  # keep no access log
+
+    def out(self, code, body, content_type="text/html; charset=utf-8", may_compress=False):
+        """Send an answer, compressed if asked for and the browser accepts it."""
+        data = body.encode()
+        compress = may_compress and "gzip" in (self.headers.get("Accept-Encoding") or "")
+        if compress:
+            data = gzip.compress(data, GZIP_LEVEL)
+        headers = [
+            ("Content-Type", content_type),
+            ("Content-Length", str(len(data))),
+            ("Cache-Control", "no-store"),
+            ("X-Content-Type-Options", "nosniff"),
+            ("Referrer-Policy", "no-referrer"),
+            ("Content-Security-Policy", security_policy()),
+        ]
+        if compress:
+            headers += [("Content-Encoding", "gzip"), ("Vary", "Accept-Encoding")]
+        self.send_response(code)
+        for name, value in headers:
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def ok_host(self):
+        """Refuse other host names, so that a web site cannot reach this server through your browser."""
+        host = (self.headers.get("Host") or "").lower()
+        return host.rsplit(":", 1)[0] in HOSTS  # without the port number
+
+    def do_GET(self):
+        if not self.ok_host():
+            return self.out(403, "Unknown address")
+        address = urlsplit(self.path)
+        tab = parse_qs(address.query).get("tab", [""])[0]
+        if address.path != "/" or tab not in dict(TABS):
+            return self.out(404, "Not found")
+        self.out(200, render(tab), may_compress=True)
+
+    def token_ok(self):
+        sent = self.headers.get("X-Token") or ""
+        return hmac.compare_digest(sent, TOKEN)  # takes the same time however wrong the guess is
+
+    def read_change(self):
+        """The role id and new state sent by page.js. Raises an error for anything else."""
+        length = int(self.headers.get("Content-Length") or 0)
+        if not 0 < length < MAX_BODY:
+            raise ValueError
+        change = json.loads(self.rfile.read(length))
+        assert change["state"] in ("", "applied", "no") and isinstance(change["id"], str)
+        return change
+
+    def do_POST(self):
+        if not self.ok_host() or self.path != "/state" or not self.token_ok():
+            return self.out(403, "Not allowed")
         try:
-            s = json.loads(subprocess.run(['tailscale', 'status', '--json', '--peers=false'], capture_output=True, text=True, timeout=10).stdout)['Self']
-            ip = next(i for i in s['TailscaleIPs'] if '.' in i); return ip, s['DNSName'].rstrip('.').lower(), s['HostName'].lower()
-        except Exception: time.sleep(4)
+            change = self.read_change()
+        except Exception:
+            return self.out(400, "Bad request")
+        database = collect.db()
+        # also update the copies of this role that are listed twice
+        result = database.execute(
+            "UPDATE jobs SET state=? WHERE EXISTS (SELECT 1 FROM jobs k WHERE k.id=? AND k.firm=jobs.firm AND k.title=jobs.title AND k.loc=jobs.loc)",
+            (change["state"], change["id"]),
+        )
+        database.commit()
+        self.out(200 if result.rowcount else 404, "ok")
+
+
+# ---------- starting ----------
+def tailscale():
+    """Returns (IP address, full name, short name) of this Pi on Tailscale, or None."""
+    for _ in range(TAILSCALE_TRIES):  # Tailscale may need a moment after a restart
+        try:
+            answer = subprocess.run(
+                ["tailscale", "status", "--json", "--peers=false"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            me = json.loads(answer.stdout)["Self"]
+            ip = next(address for address in me["TailscaleIPs"] if "." in address)  # the IPv4 one
+            return ip, me["DNSName"].rstrip(".").lower(), me["HostName"].lower()
+        except Exception:
+            time.sleep(4)
     return None
 
-if __name__ == '__main__':
-    HOSTS |= {'127.0.0.1', 'localhost'}; t = None if '--local' in sys.argv else tailscale()
-    if t:
-        HOSTS |= set(t) | {t[1].split('.')[0]}; threading.Thread(target=ThreadingHTTPServer((t[0], PORT), H).serve_forever, daemon=True).start(); print(f'http://{t[1].split(".")[0]}:{PORT}', flush=True)
-    elif '--local' not in sys.argv: sys.exit('Tailscale is not ready')
-    ThreadingHTTPServer(('127.0.0.1', PORT), H).serve_forever()
+
+def main():
+    HOSTS.update({"127.0.0.1", "localhost"})
+    local_only = "--local" in sys.argv
+    found = None if local_only else tailscale()
+    if found:
+        ip, full_name, host_name = found
+        short_name = full_name.split(".")[0]
+        HOSTS.update({ip, full_name, host_name, short_name})
+        server = ThreadingHTTPServer((ip, PORT), H)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        print(f"http://{short_name}:{PORT}", flush=True)
+    elif not local_only:
+        sys.exit("Tailscale is not ready")
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

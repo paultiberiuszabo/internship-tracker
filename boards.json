@@ -3137,6 +3137,131 @@
 "ref": "https://oxycapital.com/join-us/ https://oxycapital.com/feedback/"
 },
 {
+"firm": "Aurelius",
+"type": "workday",
+"ref": "aureliusinvest/wd3/AURELIUS"
+},
+{
+"firm": "DTCP",
+"type": "breezy",
+"ref": "dtcp"
+},
+{
+"firm": "Peak",
+"type": "recruitee",
+"ref": "peak"
+},
+{
+"firm": "Heritage Holdings",
+"type": "greenhouse",
+"ref": "heritageholdings"
+},
+{
+"firm": "Mutares",
+"type": "teamtailor",
+"ref": "mutares"
+},
+{
+"firm": "Lakestar",
+"type": "personio",
+"ref": "lakestar"
+},
+{
+"firm": "Verdane",
+"type": "personio",
+"ref": "verdane"
+},
+{
+"firm": "Founders Factory",
+"type": "ashby",
+"ref": "founders-factory"
+},
+{
+"firm": "Picus Capital",
+"type": "page",
+"ref": "https://careers.picuscap.com/"
+},
+{
+"firm": "Holland Capital",
+"type": "page",
+"ref": "https://hollandcapital.nl/category/vacancies/"
+},
+{
+"firm": "LGT Capital Partners",
+"type": "page",
+"ref": "https://www.lgtcp.com/career"
+},
+{
+"firm": "Nextalia",
+"type": "page",
+"ref": "https://nextalia.com/careers/"
+},
+{
+"firm": "Clessidra",
+"type": "page",
+"ref": "https://www.clessidragroup.it/lavora-con-noi/"
+},
+{
+"firm": "HPE Growth",
+"type": "page",
+"ref": "https://www.hpegrowth.com/careers"
+},
+{
+"firm": "August Equity",
+"type": "page",
+"ref": "https://www.augustequity.com/working-at-august/"
+},
+{
+"firm": "Active Capital Company",
+"type": "page",
+"ref": "https://www.activecapitalcompany.com/jobs"
+},
+{
+"firm": "Graphite Capital",
+"type": "page",
+"ref": "https://www.graphitecapital.com/working-with-us/"
+},
+{
+"firm": "Ambienta",
+"type": "page",
+"ref": "https://www.ambientasgr.com/careers"
+},
+{
+"firm": "Epiris",
+"type": "page",
+"ref": "https://epiris.co.uk/careers/"
+},
+{
+"firm": "Lince Capital",
+"type": "page",
+"ref": "https://lince-capital.com/recrutamento/"
+},
+{
+"firm": "Iberis Capital",
+"type": "page",
+"ref": "https://iberiscapital.com/careers/"
+},
+{
+"firm": "Karmijn Kapitaal",
+"type": "page",
+"ref": "https://jobs.karmijnkapitaal.nl/jobs"
+},
+{
+"firm": "Antler",
+"type": "page",
+"ref": "https://careers.antler.co/jobs"
+},
+{
+"firm": "Tamburi Investment Partners",
+"type": "page",
+"ref": "https://tipspa.it/contatti/lavora-con-noi/"
+},
+{
+"firm": "Tenzing",
+"type": "page",
+"ref": "https://tenzing.pe/careers/"
+},
+{
 "firm": "Trackr (UK finance tracker)",
 "type": "trackr",
 "ref": "uk-finance-2027"

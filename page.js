@@ -1,0 +1,16 @@
+const $=i=>document.getElementById(i),tb=$('rows');
+if(tb){let rows=[...tb.querySelectorAll('.j')],last=null,timer,cat='';const chips=[...document.querySelectorAll('#cats button')];
+const G=['Closing in the next 7 days','Closing later','No closing date stated (can close any day)'],vb=[...document.querySelectorAll('#views button')];let view=document.body.dataset.tab||location.search.includes('low')?'all':'best';
+const fit=(a,b)=>b.dataset.s-a.dataset.s||(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||a.dataset.f.localeCompare(b.dataset.f),end=(a,b)=>(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||fit(a,b);
+const V={best:[()=>1,fit],all:[()=>1,fit],week:[e=>e.dataset.g==='0',end],close:[()=>1,end],wide:[e=>e.dataset.w==='1',fit],new:[e=>+e.dataset.a<=3,(a,b)=>a.dataset.a-b.dataset.a||fit(a,b)]};
+function draw(){const q=$('q').value.toLowerCase(),c=$('c').value,k=$('k').value,urgent=view==='week'||view==='new'||view==='wide',m=urgent?0:+$('m').value;$('m').disabled=urgent;
+const f=rows.filter(e=>e.dataset.t.includes(q)&&(!c||c.split('|').some(x=>e.dataset.p.includes(x)))&&(!k||e.dataset.k===k)),w=f.filter(e=>+e.dataset.s>=m&&V[view][0](e)),v=w.filter(e=>!cat||e.dataset.c===cat).sort(V[view][1]);
+chips.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.c===cat);b.lastElementChild.textContent=w.filter(e=>!b.dataset.c||e.dataset.c===b.dataset.c).length});
+vb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);const s=b.querySelector('span');if(s)s.textContent=f.filter(V[b.dataset.v][0]).length});
+const out=[];let g=null;for(const e of v){if(view==='close'&&e.dataset.g!==g){g=e.dataset.g;const r=document.createElement('tr'),d=r.insertCell(),n=document.createElement('span');r.className='g';d.colSpan=9;d.textContent=G[g];n.textContent=v.filter(x=>x.dataset.g===g).length;d.append(n);out.push(r)}out.push(e)}
+if(!v.length){const r=document.createElement('tr'),d=r.insertCell();d.colSpan=9;d.textContent='No roles here right now.';out.push(r)}
+tb.replaceChildren(...out);$('n').textContent=v.length+' of '+rows.length+' roles'}
+const save=(id,state)=>fetch('/state',{method:'POST',headers:{'Content-Type':'application/json','X-Token':document.body.dataset.x},body:JSON.stringify({id,state})}).then(r=>{if(!r.ok)throw 0});
+chips.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;draw()}));vb.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;draw()}));['q','c','k','m'].forEach(i=>$(i).addEventListener('input',draw));
+tb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const j=b.closest('.j');b.disabled=true;try{await save(j.dataset.id,b.dataset.s);rows=rows.filter(x=>x!==j);last=j;draw();$('um').textContent=j.dataset.f+': '+(b.dataset.s==='applied'?'marked as applied':b.dataset.s==='no'?'moved to Not interested':'moved back to Undecided');$('u').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('u').hidden=true,8000)}catch(_){alert('Not saved. Reload the page and try again.')}b.disabled=false});
+$('ub').addEventListener('click',async()=>{try{await save(last.dataset.id,document.body.dataset.tab);rows.push(last);$('u').hidden=true;draw()}catch(_){alert('Not saved. Reload the page and try again.')}});draw()}

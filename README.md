@@ -2,9 +2,9 @@
 
 A small tracker that runs on a Raspberry Pi and finds finance internships for me. Every morning at 6:00 it:
 
-1. **Collects** open roles from about 630 sources: firms' public careers pages plus a few public lists.
+1. **Collects** open roles from about 650 sources: firms' public careers pages plus a few public lists.
 2. **Scores** the realistic ones from 0 to 100 against my CV and preferences, using Claude Code.
-3. **Shows** them on a private page (desktop and iPhone) sorted by fit or closing date.
+3. **Shows** them on a private page (desktop and iPhone) sorted by fit or closing date, and labels roles with wide exposure (board meetings, fundraising, portfolio companies), not only modelling.
 4. **Messages** me on Telegram about new matches, and 7 and 2 days before a deadline.
 
 If the Pi was off at 6:00, it runs the missed check once when it is back on.
@@ -13,12 +13,18 @@ If the Pi was off at 6:00, it runs the missed check once when it is back on.
 
 | File | What it does |
 |---|---|
-| `collect.py` | Reads the sources, removes duplicates, finds closing dates |
+| `collect.py` | Reads all sources and saves the roles |
+| `readers.py` | One small reader per job system |
+| `rules.py` | Which roles are kept, their category and closing date |
+| `web_client.py` | Polite web requests: robots.txt, waits, retries |
+| `store.py` | The database, and hiding repeated adverts |
+| `report.py` | Optional: adds roles from your own `seed.json` |
 | `rank.py` | Asks Claude to score new roles |
-| `web.py` | The private page |
+| `web.py` | The private page (design in `page.css`, buttons in `page.js`) |
 | `notify.py` | Telegram messages |
 | `jobs.py` | The `myjobs` command and the daily run |
 | `boards.json` | The list of sources |
+| `contact.json` | Small firms that rarely post roles, to write to directly |
 | `units/` | systemd timers and services |
 
 Python 3 standard library only, with SQLite for storage. It uses about 40 MB of memory while collecting.
