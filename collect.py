@@ -19,7 +19,7 @@ import time
 import urllib.error
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import urlsplit
 
 from readers import LISTS, READERS, advert_text
@@ -43,6 +43,8 @@ MAX_ADVERT = 9000  # characters of advert text to keep
 WORKDAY_REFUSALS = 2  # after this many "too busy" answers in a row, leave a Workday server alone
 TRY_LATER = "will try again in an hour"
 SHORT_ADVERTS_PER_RUN = 250
+DATES_PER_RUN = 60  # adverts opened again around their closing date
+DATE_WINDOW = (-10, 2)  # days before and after today
 MISSES_BEFORE_CLOSED = 2  # a role is closed after its source was read fine this often without it
 
 
@@ -334,6 +336,36 @@ def save_advert(database, role_key, advert, loc=""):
     )
 
 
+def recheck_closing_dates(database):
+    """Firms sometimes extend a deadline: open the adverts that close about now again."""
+    first, last = [(date.today() + timedelta(days)).isoformat() for days in DATE_WINDOW]
+    roles = database.execute(
+        f"SELECT id,url,deadline FROM jobs WHERE open=1 AND {TO_APPLY} AND deadline>=? AND deadline<=?"
+        " AND (score>=45 OR ranked=0 OR state='saved') ORDER BY state DESC, score DESC LIMIT ?",
+        (first, last, DATES_PER_RUN),
+    ).fetchall()
+
+    def read(role):
+        try:
+            return role, advert_text(role["url"])
+        except Exception:
+            return role, ""
+
+    with ThreadPoolExecutor(6) as pool:
+        adverts = list(pool.map(read, roles))
+    extended = 0
+    for role, advert in adverts:
+        deadline = find_deadline(advert)
+        if deadline > role["deadline"]:  # dates as text sort in the right order
+            save_advert(database, role["id"], advert)
+            database.execute("UPDATE jobs SET deadline=? WHERE id=?", (deadline, role["id"]))
+            if database.execute("SELECT 1 FROM sqlite_master WHERE name='reminders'").fetchone():
+                database.execute("DELETE FROM reminders WHERE id=?", (role["id"],))  # remind again
+            extended += 1
+    database.commit()
+    return extended
+
+
 def tidy_up(database):
     """Refresh categories and closing dates. Roles are never deleted here."""
     unread = database.execute("SELECT id,title,firm,cat FROM jobs WHERE cat IS NULL OR ranked=0").fetchall()
@@ -402,6 +434,7 @@ def main(only=None):
         database.commit()
 
     read_short_adverts(database)
+    print("closing dates extended:", recheck_closing_dates(database))
     tidy_up(database)
     if not only or only == {"resume"}:
         add_report_roles(database, today)
