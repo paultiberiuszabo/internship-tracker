@@ -21,6 +21,7 @@ from datetime import date, timedelta
 from html import escape as E
 
 import collect
+from store import CLASHES
 
 CONF = os.path.join(collect.DATA, "telegram.json")  # holds the bot code: only you may read it
 GOOD = 65  # scores from here are worth a message
@@ -159,13 +160,20 @@ def line(role, closing_soon=False):
         result += " · ⚠️ check visa"
     elif role["visa"] == "sponsors":
         result += " · sponsors visa"
+    if role["unconfirmed"]:
+        result += " · to confirm"
+    fit = collect.role_timing(role)
+    if role["kind"] != "event" and fit == "clash":
+        result += " · clashes with uni"
+    elif fit == "term":
+        result += " · Milan or remote, from February"
     if not closing_soon:
         result += f"\n<i>{E(role['why'] or '')}</i>"
     return result
 
 
 # Roles that can still be suggested; the "?" is filled with today's date
-CANDIDATES = "SELECT * FROM jobs WHERE open=1 AND ranked=1 AND state='' AND kind!='not an internship' AND (COALESCE(deadline,'')='' OR deadline>=?) "
+CANDIDATES = f"SELECT * FROM jobs WHERE open=1 AND ranked=1 AND state='' AND NOT {CLASHES} AND kind!='not an internship' AND (COALESCE(deadline,'')='' OR deadline>=?) "
 
 
 def closing_soon_roles(database, today):
@@ -173,8 +181,13 @@ def closing_soon_roles(database, today):
     day = today.isoformat()
     last_day = (today + timedelta(SOON_DAYS)).isoformat()
     closing = database.execute(
-        CANDIDATES + "AND score>=? AND deadline!='' AND deadline<=? ORDER BY deadline", (day, GOOD, last_day)
+        CANDIDATES + "AND score>=? AND deadline!='' AND deadline<=?", (day, GOOD, last_day)
     ).fetchall()
+    # what you saved yourself is always worth a reminder, whatever its score
+    closing += database.execute(
+        "SELECT * FROM jobs WHERE state='saved' AND open=1 AND deadline>=? AND deadline<=?", (day, last_day)
+    ).fetchall()
+    closing.sort(key=lambda role: role["deadline"])
     roles, marks = [], []
     for role in closing:
         days_left = (date.fromisoformat(role["deadline"]) - today).days
@@ -206,7 +219,8 @@ def build(database, today, page):
     ).fetchall()
     soon, marks = closing_soon_roles(database, today)
     nudge = []
-    if today.weekday() == MONDAY and not first:
+    nudged = database.execute("SELECT 1 FROM meta WHERE k='nudged' AND v=?", (day,)).fetchone()
+    if today.weekday() == MONDAY and not first and not nudged:  # once, not after every check that day
         nudge = database.execute(
             CANDIDATES
             + f"AND sent IS NOT NULL AND sent<? AND score>=? AND COALESCE(deadline,'')='' ORDER BY score DESC LIMIT {MAX_NUDGE}",
@@ -263,5 +277,7 @@ def main(page, dry=False, problem=None):
     day = today.isoformat()
     database.executemany("UPDATE jobs SET sent=? WHERE id=?", [(day, role_id) for role_id in ids])
     database.executemany("INSERT OR REPLACE INTO reminders VALUES(?,?,?)", marks)
+    if today.weekday() == MONDAY:
+        database.execute("INSERT OR REPLACE INTO meta VALUES('nudged',?)", (day,))
     database.commit()
     print("sent")

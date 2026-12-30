@@ -15,10 +15,11 @@ import time
 import urllib.error
 import urllib.request
 import urllib.robotparser
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 UA = "internship-tracker/0.1 (personal use)"
 GAP = 0.6  # seconds between requests to the same site
+WORKDAY_GAP = 2.5  # Workday says "too busy" after about 25 quick requests, so go slowly there
 MAX_BYTES = 45_000_000  # never read more than this from one page
 
 PAGE_TIMEOUT = 25  # seconds
@@ -57,15 +58,23 @@ def _open(url, body=None, headers=None, timeout=PAGE_TIMEOUT):
     if body is not None:
         all_headers["Content-Type"] = "application/json"
         body = json.dumps(body).encode()
+    url = quote(url, safe="%/:=&?~#+!$,;'@()*[]|")  # letters such as "é" need another spelling in addresses
     request = urllib.request.Request(url, data=body, headers=all_headers)
     with _opener.open(request, timeout=timeout) as response:
         return response.read(MAX_BYTES).decode("utf-8", "ignore")
+
+
+def _shared_site(host):
+    """Many firms share the same few Workday servers (wd1, wd3, ...): treat each server as one site."""
+    server = re.search(r"\.(wd\d+)\.myworkdayjobs\.com$", host)
+    return "workday " + server[1] if server else host
 
 
 def _load_robots(base):
     """Download and read a site's robots.txt, trying twice before giving up."""
     robots = urllib.robotparser.RobotFileParser()
     for last_try in (False, True):
+        _wait_for_turn(_shared_site(urlsplit(base).netloc))
         try:
             robots.parse(_open(base + "/robots.txt", timeout=ROBOTS_TIMEOUT).splitlines())
             break
@@ -98,12 +107,23 @@ def _allowed(url):
     return robots.can_fetch(UA, url)
 
 
+def may_read(url):
+    """The same check for browser.py, taking turns with the other requests to this site."""
+    site = _shared_site(urlsplit(url).netloc)
+    with _lock:
+        site_lock = _hostlocks.setdefault(site, threading.Lock())
+    with site_lock:
+        allowed = _allowed(url)
+        _wait_for_turn(site)
+    return allowed
+
+
 def _wait_for_turn(site):
     """Sleep until the gap since the last request to this site has passed."""
     wait = _next.get(site, 0) - time.time()
     if wait > 0:
         time.sleep(wait)
-    _next[site] = time.time() + GAP
+    _next[site] = time.time() + (WORKDAY_GAP if site.startswith("workday ") else GAP)
 
 
 def _retry_wait(error):
@@ -116,9 +136,7 @@ def _retry_wait(error):
 
 def get(url, body=None, headers=None):
     """Politely fetch a page and return it as text."""
-    site = urlsplit(url).netloc
-    if site.endswith(".myworkdayjobs.com"):
-        site = "workday"  # about 100 firms share these servers: treat them as one site
+    site = _shared_site(urlsplit(url).netloc)
     with _lock:
         site_lock = _hostlocks.setdefault(site, threading.Lock())
     with site_lock:  # one request at a time per site
@@ -145,7 +163,8 @@ def get_json(*args, **kwargs):
 
 def text(markup):
     """Turn a piece of HTML into plain readable text."""
-    markup = html.unescape(markup or "")  # some sites send their HTML escaped
+    markup = re.sub(r"(?s)<!--.*?-->", " ", markup or "")  # parts that are switched off
+    markup = html.unescape(markup)  # some sites send their HTML escaped
     markup = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", markup)  # not for reading
     markup = re.sub(r"(?i)<(br|/p|/li|/div|/h\d)[^>]*>", "\n", markup)  # keep the line breaks
     plain = html.unescape(re.sub(r"<[^>]+>", " ", markup))  # drop all other tags

@@ -4,29 +4,45 @@
 No AI and no logins. What happens, in order (see main() at the bottom):
   1. read every source in boards.json, several at a time
   2. save new roles, refresh known ones, close the ones that disappeared
-  3. tidy up: categories, closing dates, unwanted and repeated roles
+  3. tidy up: categories, closing dates and repeated roles
 
 Run by hand:  python3 collect.py               every source
               python3 collect.py resume        only sources not read yet today
+              python3 collect.py retry         only sources that were too busy
               python3 collect.py "citi" "ubs"  only these firms
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
+from urllib.parse import urlsplit
 
-from readers import LISTS, READERS
+from readers import LISTS, READERS, advert_text
 from report import add_report_roles
 from rules import *  # noqa: F403  other files use these as collect.<name>
-from rules import fingerprint, find_deadline, good_date, guess_cat, is_same_role, wanted
-from store import DATA, HERE, db, merge_twins, role_id  # noqa: F401
-from web_client import Blocked, Busy
+from rules import (
+    fingerprint,
+    find_deadline,
+    good_date,
+    guess_cat,
+    is_not_an_advert,
+    is_rolling,
+    is_same_role,
+    wanted,
+)
+from store import SHORT_ADVERT, TO_APPLY, DATA, HERE, db, merge_twins, role_id  # noqa: F401
+from web_client import Blocked, Busy, get, get_json, text
 
 LIST_TIME_LIMIT = 240  # seconds spent opening adverts found on other people's lists
 MAX_ADVERT = 9000  # characters of advert text to keep
+WORKDAY_REFUSALS = 2  # after this many "too busy" answers in a row, leave a Workday server alone
+TRY_LATER = "will try again in an hour"
+SHORT_ADVERTS_PER_RUN = 250
 MISSES_BEFORE_CLOSED = 2  # a role is closed after its source was read fine this often without it
 
 
@@ -64,6 +80,9 @@ def add_details(role):
     role["deadline"] = role["deadline"] or details.get("deadline") or ""
 
 
+_too_short = set()  # ids of roles whose advert was not read properly, so it is worth reading again
+
+
 def read_board(board, known, seen_by_firm=None):
     """Read one source. Returns (board, wanted roles, number of roles listed, error or None)."""
     firm, kind = board["firm"], board["type"]
@@ -75,10 +94,12 @@ def read_board(board, known, seen_by_firm=None):
         for role in roles:
             if not role["loc"] and not is_list and firm in HOME_CITY:
                 role["loc"] = "Firm based in " + HOME_CITY[firm]
-            if not wanted(role):
-                continue
             role["firm"] = role["firm"] or firm
             role["id"] = role_id(role["firm"], role["url"])
+            # a role we already have stays, even if the rules became stricter since
+            is_article = kind == "page" and is_not_an_advert(role["title"], role["url"])
+            if (is_article or not wanted(role)) and role["id"] not in known:
+                continue
 
             if is_list and role["more"]:
                 already_read = (seen_by_firm or {}).get(role["firm"], [])
@@ -86,9 +107,9 @@ def read_board(board, known, seen_by_firm=None):
                     role["desc"] = f"(Listed on {kind}; employer page not read yet.)"
                     role["more"] = None
 
-            if role["id"] not in known and role["more"]:
+            if role["more"] and (role["id"] not in known or role["id"] in _too_short):
                 add_details(role)
-                if not wanted(role):  # the details can reveal another city
+                if not wanted(role) and role["id"] not in known:  # the details can reveal another city
                     continue
             role["more"] = None
             role["deadline"] = good_date(role["deadline"])  # sites sometimes send something else
@@ -108,26 +129,46 @@ def find_twin(role, already_read):
     return next((other_id for other_id, other in already_read if is_same_role(mine, other)), None)
 
 
+def read_workday_server(boards, known):
+    """Read the firms on one Workday server one after the other. Stops asking once it says "too busy"."""
+    results, refusals = [], 0
+    for board in boards:
+        if refusals >= WORKDAY_REFUSALS:
+            results.append((board, [], 0, f"site is busy, {TRY_LATER}"))
+            continue
+        result = read_board(board, known)
+        refusals = refusals + 1 if is_busy(result[3]) else 0
+        results.append(result)
+    return results
+
+
+def is_busy(error):
+    return bool(error) and ("busy" in error or "429" in error)
+
+
 def read_all(boards, known, seen_by_firm):
     """Read all sources and yield each result as soon as it is ready."""
-    firm_boards = [b for b in boards if b["type"] not in LISTS]
     list_boards = [b for b in boards if b["type"] in LISTS]
+    normal_boards = [b for b in boards if b["type"] not in (*LISTS, "workday")]
+    normal_boards.sort(key=lambda board: board["type"] == "page")  # these can need the slow browser
+    servers = {}  # Workday server -> its firms
+    for board in boards:
+        if board["type"] == "workday":
+            servers.setdefault(board["ref"].split("/")[1], []).append(board)
     busy = []
-    # Workday firms share the same servers, so they get their own slow lane
-    with ThreadPoolExecutor(10) as normal_lane, ThreadPoolExecutor(2) as workday_lane:
-        jobs = [
-            (workday_lane if b["type"] == "workday" else normal_lane).submit(read_board, b, known)
-            for b in firm_boards
-        ]
-        for job in as_completed(jobs):
+    with ThreadPoolExecutor(10) as normal_lane, ThreadPoolExecutor(len(servers) or 1) as workday_lanes:
+        slow_jobs = [workday_lanes.submit(read_workday_server, b, known) for b in servers.values()]
+        for job in as_completed([normal_lane.submit(read_board, b, known) for b in normal_boards]):
             result = job.result()
-            if result[3] and "site is busy" in result[3]:
+            if is_busy(result[3]):
                 busy.append(result[0])
             else:
                 yield result
-        for board in [b for b in firm_boards if b in busy]:
+        for board in busy:
             time.sleep(5)
             yield read_board(board, known)  # one calm second try
+        for job in as_completed(slow_jobs):
+            yield from job.result()
         for board in list_boards:  # last, so they only add what the firms' own pages did not show
             yield read_board(board, known, seen_by_firm)
 
@@ -168,6 +209,43 @@ def refresh_role(database, role, today):
            WHERE id=?""",
         (today, role["posted"], role["deadline"], role["id"]),
     )
+    if (
+        role["id"] in _too_short
+        and len(role["desc"]) >= SHORT_ADVERT
+        and "could not be read" not in role["desc"]
+    ):
+        save_advert(database, role["id"], role["desc"], role["loc"])
+
+
+def still_online(url, title):
+    """Open the advert's own page. When in doubt, the role stays."""
+    try:
+        words = text(get(url))
+    except urllib.error.HTTPError as error:
+        return error.code not in (404, 410)
+    except Exception:
+        return True
+    if CLOSED.search(words):
+        return False
+    title_words = re.findall(r"\w{4,}", title.lower())
+    present = sum(word in words.lower() for word in title_words)
+    # a page that builds itself with scripts has little text, and then we cannot tell
+    return len(words) < 500 or present * 2 >= len(title_words)
+
+
+def still_listed(url):
+    """Ask Workday for this one advert. When in doubt, the role stays."""
+    parts = re.match(r"https://([\w-]+)(\.wd\d+\.myworkdayjobs\.com)/([^/]+)(/job/.+)", url)
+    if not parts:
+        return True
+    company, server, site, path = parts.groups()
+    try:
+        advert = get_json(f"https://{company}{server}/wday/cxs/{company}/{site}{path}")
+        return bool(advert.get("jobPostingInfo", {}).get("canApply", True))
+    except urllib.error.HTTPError as error:
+        return error.code not in (404, 410)
+    except Exception:
+        return True
 
 
 def close_missing(database, key, ids_seen):
@@ -175,6 +253,18 @@ def close_missing(database, key, ids_seen):
     database.execute(
         f"UPDATE jobs SET missed=missed+1 WHERE board=? AND open=1 AND id NOT IN ({marks})", (key, *ids_seen)
     )
+    if key.startswith(("workday:", "page:")):  # their lists do not always show everything, so ask first
+        missing = database.execute(
+            "SELECT id,url,title FROM jobs WHERE board=? AND open=1 AND missed>=?",
+            (key, MISSES_BEFORE_CLOSED),
+        ).fetchall()
+        for role in missing:
+            if (
+                still_listed(role["url"])
+                if key.startswith("workday:")
+                else still_online(role["url"], role["title"])
+            ):
+                database.execute("UPDATE jobs SET missed=0 WHERE id=?", (role["id"],))
     database.execute("UPDATE jobs SET open=0 WHERE board=? AND missed>=?", (key, MISSES_BEFORE_CLOSED))
 
 
@@ -202,8 +292,43 @@ def save_roles(database, board, roles, known, seen_by_firm, today):
     return new
 
 
+def read_short_adverts(database):
+    """Open the adverts whose text is still missing, so that Claude does not judge by the title alone."""
+    marks = ",".join("?" * len(_too_short))
+    roles = database.execute(
+        f"SELECT id,url FROM jobs WHERE id IN ({marks}) AND open=1 AND {TO_APPLY} AND length(descr)<?"
+        " ORDER BY COALESCE(score,50) DESC LIMIT ?",
+        (*_too_short, SHORT_ADVERT, SHORT_ADVERTS_PER_RUN),
+    ).fetchall()
+
+    failures = Counter()  # site -> how often it did not answer
+
+    def read(role):
+        site = urlsplit(role["url"]).netloc
+        if failures[site] >= 2:  # leave it alone until tomorrow
+            return role["id"], ""
+        try:
+            return role["id"], advert_text(role["url"])
+        except Exception:
+            failures[site] += 1
+            return role["id"], ""
+
+    with ThreadPoolExecutor(6) as pool:
+        for role_key, advert in pool.map(read, roles):
+            if len(advert) >= SHORT_ADVERT:
+                save_advert(database, role_key, advert)
+
+
+def save_advert(database, role_key, advert, loc=""):
+    """Now that we have the text, let Claude judge the role again. The old score stays until then."""
+    database.execute(
+        "UPDATE jobs SET descr=?, loc=COALESCE(NULLIF(?,''),loc), begins=NULL, tries=0, date_checked=NULL WHERE id=?",
+        (advert[:MAX_ADVERT], loc, role_key),
+    )
+
+
 def tidy_up(database):
-    """Refresh categories and closing dates, and drop roles the current rules would not collect."""
+    """Refresh categories and closing dates. Roles are never deleted here."""
     unread = database.execute("SELECT id,title,firm,cat FROM jobs WHERE cat IS NULL OR ranked=0").fetchall()
     for role in unread:
         category = guess_cat(role["title"], role["firm"])
@@ -217,15 +342,25 @@ def tidy_up(database):
         deadline = find_deadline(role["descr"])
         if deadline:
             database.execute("UPDATE jobs SET deadline=? WHERE id=?", (deadline, role["id"]))
-
-    undecided = database.execute("SELECT id,title,loc FROM jobs WHERE board!='seed' AND state=''").fetchall()
-    for role in undecided:
-        if not wanted({"title": role["title"], "loc": role["loc"] or ""}):
-            database.execute("DELETE FROM jobs WHERE id=?", (role["id"],))
+        else:
+            rolling = int(is_rolling(role["descr"]))
+            database.execute("UPDATE jobs SET rolling=? WHERE id=?", (rolling, role["id"]))
 
 
 # ---------- the whole step ----------
+def unread_boards(database):
+    """The sources that were busy or out of reach at the last try, so worth another try soon."""
+    rows = database.execute(
+        "SELECT board FROM boards WHERE ok=0 AND (note LIKE '%busy%' OR note LIKE '%429%'"
+        " OR note LIKE '%could not be reached%' OR note LIKE '%timed out%')"
+    )
+    return {row["board"] for row in rows}
+
+
 def choose_boards(boards, only, database, today):
+    if only == {"retry"}:
+        waiting = unread_boards(database)
+        return [b for b in boards if board_key(b) in waiting]
     if only == {"resume"}:
         rows = database.execute("SELECT board FROM boards WHERE ok=1 AND checked=?", (today,))
         done = {row["board"] for row in rows}
@@ -244,6 +379,10 @@ def main(only=None):
     for role in database.execute("SELECT id,firm,title,url FROM jobs"):
         known.add(role["id"])
         seen_by_firm.setdefault(role["firm"], []).append((role["id"], fingerprint(role)))
+    short = (
+        "SELECT id FROM jobs WHERE open=1 AND (length(descr)<? OR descr LIKE '(details could not be read%')"
+    )
+    _too_short.update(row["id"] for row in database.execute(short, (SHORT_ADVERT,)))
 
     new = unreadable = 0
     for board, roles, listed, error in read_all(boards, known, seen_by_firm):
@@ -255,12 +394,14 @@ def main(only=None):
             new += save_roles(database, board, roles, known, seen_by_firm, today)
         database.commit()
 
+    read_short_adverts(database)
     tidy_up(database)
     if not only or only == {"resume"}:
         add_report_roles(database, today)
     merge_twins(database)
-    now = time.strftime("%Y-%m-%d %H:%M")
-    database.execute("INSERT OR REPLACE INTO meta VALUES('collected',?)", (now,))
+    if only != {"retry"}:  # a second try does not count as the check of the day
+        now = time.strftime("%Y-%m-%d %H:%M")
+        database.execute("INSERT OR REPLACE INTO meta VALUES('collected',?)", (now,))
     database.commit()
     seconds = round(time.time() - started)
     print(f"boards {len(boards)}, not readable {unreadable}, new roles {new}, {seconds}s")

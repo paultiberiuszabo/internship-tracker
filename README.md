@@ -4,8 +4,10 @@ A small tracker that runs on a Raspberry Pi and finds finance internships for me
 
 1. **Collects** open roles from about 650 sources: firms' public careers pages plus a few public lists.
 2. **Scores** the realistic ones from 0 to 100 against my CV and preferences, using Claude Code.
-3. **Shows** them on a private page (desktop and iPhone) sorted by fit or closing date, and labels roles with wide exposure (board meetings, fundraising, portfolio companies), not only modelling.
+3. **Shows** them on a private page (desktop and iPhone) with three parts: *For you* (the best to apply to now, roles that fit next to lectures, and programmes opening soon), *All roles* (search and filters) and *My applications* (to apply, applied, interview, result).
 4. **Messages** me on Telegram about new matches, and 7 and 2 days before a deadline.
+
+Every Monday and Thursday Claude also searches the web for firms whose job pages cannot be read, for events and competitions, and for closing dates that an advert does not state.
 
 If the Pi was off at 6:00, it runs the missed check once when it is back on.
 
@@ -16,18 +18,22 @@ If the Pi was off at 6:00, it runs the missed check once when it is back on.
 | `collect.py` | Reads all sources and saves the roles |
 | `readers.py` | One small reader per job system |
 | `rules.py` | Which roles are kept, their category and closing date |
+| `browser.py` | Opens pages that only show their jobs in a real browser |
 | `web_client.py` | Polite web requests: robots.txt, waits, retries |
 | `store.py` | The database, and hiding repeated adverts |
 | `report.py` | Optional: adds roles from your own `seed.json` |
 | `rank.py` | Asks Claude to score new roles |
+| `firm_search.py` | The web searches on Monday and Thursday |
+| `coverage.py` | How each firm is covered, for the Sources page |
 | `web.py` | The private page (design in `page.css`, buttons in `page.js`) |
 | `notify.py` | Telegram messages |
 | `jobs.py` | The `myjobs` command and the daily run |
 | `boards.json` | The list of sources |
+| `search_first.json` | The firms to search first |
 | `contact.json` | Small firms that rarely post roles, to write to directly |
 | `units/` | systemd timers and services |
 
-Python 3 standard library only, with SQLite for storage. It uses about 40 MB of memory while collecting.
+Python 3 standard library only, with SQLite for storage. `chromium-headless-shell` is optional: without it, pages that need a browser are skipped.
 
 ## Setup
 
@@ -36,6 +42,7 @@ Needs a Raspberry Pi with Raspberry Pi OS, [Tailscale](https://tailscale.com) an
 ```bash
 git clone https://github.com/paultiberiuszabo/internship-tracker ~/jobs && cd ~/jobs
 cp preferences.example.md preferences.md        # then edit it
+sudo apt install chromium-headless-shell         # optional, for browser.py
 mkdir -m 700 data && nano data/cv.txt           # paste your CV as plain text
 mkdir -p ~/.local/bin ~/.config/systemd/user
 printf '#!/bin/sh\nexec python3 ~/jobs/jobs.py "$@"\n' > ~/.local/bin/myjobs && chmod +x ~/.local/bin/myjobs
@@ -45,7 +52,7 @@ sudo loginctl enable-linger "$USER"             # keep it running when logged ou
 systemctl --user enable --now jobs-web.service jobs.timer jobs-catchup.timer
 ```
 
-The page is then at `http://<your-pi-name>:8080`. If your Pi has another name than `raspberrypi`, change `PAGE` in `jobs.py`, which sets the link in Telegram. `pi-setup.sh` is only needed if website lookups fail with Tailscale on Wi-Fi.
+The page is then at `http://<your-pi-name>:8080`. `pi-setup.sh` is only needed if website lookups fail with Tailscale on Wi-Fi.
 
 ## Commands
 

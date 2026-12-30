@@ -16,11 +16,14 @@ import time
 from datetime import date, datetime, timedelta
 
 import collect
+import firm_search
 import notify
 import rank
+from store import CLASHES, TO_APPLY
 
-PAGE = os.environ.get("JOBS_PAGE", "http://raspberrypi:8080")
+PAGE = os.environ.get("JOBS_PAGE", f"http://{socket.gethostname()}:8080")  # follows the Pi's name
 CHECK_HOUR = 6  # a new check is due from this hour each day
+MAX_RETRIES = 6  # extra tries a day for job sites that were too busy
 ONLINE_TRIES = 30
 ONLINE_WAIT = 10  # seconds between tries
 BEST_COUNT = 20  # roles shown by plain "myjobs"
@@ -29,6 +32,8 @@ HELP = """myjobs            show your best undecided roles
 myjobs all        show every undecided role
 myjobs run        check all firms now, rank and notify
 myjobs rank       let Claude rank what is waiting (add a number to limit it, or: all, to include long shots)
+myjobs search     search the web now for 20 firms I cannot read (or add a number)
+myjobs dates      look up missing closing dates of good roles now (or add a number)
 myjobs telegram   connect Telegram
 myjobs message    preview today's message without sending it
 myjobs status     is everything working?"""
@@ -43,6 +48,9 @@ def problem(step):
     except rank.Stop as reason:
         print(reason)
         return str(reason)
+    except Exception as error:  # one broken step must not stop the others or your message
+        print("step failed:", error)
+        return f"One step of the check failed: {error}"
 
 
 def lock():
@@ -76,6 +84,20 @@ def clock_is_set():
     return answer.stdout.strip() == "yes"
 
 
+def on_mobile_data():
+    """Is the Pi on a network marked as mobile data, such as your phone's hotspot?"""
+    try:
+        answer = subprocess.run(
+            ["nmcli", "-g", "GENERAL.METERED", "device", "show", "wlan0"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        return answer.stdout.startswith("yes")
+    except Exception:
+        return False
+
+
 def online(tries=ONLINE_TRIES):
     """After power-on the Pi has no internet and a wrong clock for a moment, so wait for both (up to 5 minutes)."""
     for attempt in range(tries):
@@ -91,7 +113,7 @@ def online(tries=ONLINE_TRIES):
 
 
 # ---------- commands ----------
-UNDECIDED = "SELECT * FROM jobs WHERE open=1 AND ranked=1 AND state='' "
+UNDECIDED = f"SELECT * FROM jobs WHERE open=1 AND ranked=1 AND {TO_APPLY} AND NOT {CLASHES} "
 NOT_CLOSED = "AND (COALESCE(deadline,'')='' OR deadline>=?) "
 
 
@@ -119,6 +141,32 @@ def show(limit):
     print(f"\n{len(roles)} roles. Full page: {PAGE}")
 
 
+def may_retry(database):
+    """True if some job sites were too busy, for at most a few extra tries a day."""
+    if not collect.unread_boards(database):
+        return False
+    today = date.today().isoformat()
+    row = database.execute("SELECT v FROM meta WHERE k='retries'").fetchone()
+    day, count = row[0].split() if row else ("", "0")
+    count = int(count) if day == today else 0
+    if count >= MAX_RETRIES:
+        return False
+    database.execute("INSERT OR REPLACE INTO meta VALUES('retries',?)", (f"{today} {count + 1}",))
+    database.commit()
+    return True
+
+
+def search_dates_if_due():
+    """Closing dates are looked up once after each Monday and Thursday search."""
+    database, day = collect.db(), firm_search.last_search_day()
+    if database.execute("SELECT 1 FROM meta WHERE k='dates_searched' AND v=?", (day,)).fetchone():
+        return "closing dates already looked up"
+    result = firm_search.search_dates()
+    database.execute("INSERT OR REPLACE INTO meta VALUES('dates_searched',?)", (day,))
+    database.commit()
+    return result
+
+
 def run_check(command):
     """The commands run, daily and catchup: collect, rank, notify."""
     # "with" keeps the lock file open until the end: closing it would let a second run start
@@ -127,15 +175,19 @@ def run_check(command):
         if command != "run" and not online():
             print("No internet yet, trying again later")
             return
+        if command != "run" and on_mobile_data():
+            print("On your phone's hotspot: waiting for normal Wi-Fi, to save your mobile data")
+            return
         if command == "run" or due(database):
             collect.main()
-        elif command == "daily":
-            print("Today's check is already done")
-        reason = problem(rank.main)
+        elif may_retry(database):
+            collect.main({"retry"})  # the job sites that were too busy earlier today
+        # first the search, so that its roles are scored too
+        search = [problem(firm_search.main), problem(rank.main)]
+        reasons = search + [problem(search_dates_if_due)]
         # reaching the plan limit is normal, so it is not worth a warning on your phone
-        if reason and "limit reached" in reason:
-            reason = None
-        notify.main(PAGE, problem=reason)
+        reasons = [reason for reason in reasons if reason and "limit reached" not in reason]
+        notify.main(PAGE, problem=reasons[0] if reasons else None)
 
 
 def run_rank(options):
@@ -149,6 +201,21 @@ def run_rank(options):
         problem(step)
 
 
+def run_search(options):
+    """The search command: search some firms now, then score what was found."""
+    limit = int(options[0]) if options and options[0].isdigit() else firm_search.FIRMS_PER_RUN
+    with lock():
+        if not problem(lambda: firm_search.main(limit)):
+            problem(rank.main)
+
+
+def run_dates(options):
+    """The dates command: look up missing closing dates now."""
+    limit = int(options[0]) if options and options[0].isdigit() else firm_search.DATES_PER_RUN
+    with lock():
+        problem(lambda: firm_search.search_dates(limit))
+
+
 def status():
     database = collect.db()
     notes = dict(database.execute("SELECT k,v FROM meta").fetchall())
@@ -158,6 +225,10 @@ def status():
     print(
         f"Last check: {notes.get('collected', 'never')}\nSources readable: {readable or 0} of {sources}\nOpen roles: {open_roles}, ranked by Claude: {ranked or 0}\nTelegram: {telegram}"
     )
+    searched, last = database.execute(
+        "SELECT count(*),max(day) FROM firm_checks WHERE firm NOT LIKE '*%'"
+    ).fetchone()
+    print(f"Firm search: {searched} firms searched so far, last on {last or 'never'}")
     try:
         rank.check_plan()
         print("Claude: signed in with your plan, no API key")
@@ -177,6 +248,10 @@ def main(args):
         run_check(command)
     elif command == "rank":
         run_rank(args[1:])
+    elif command == "search":
+        run_search(args[1:])
+    elif command == "dates":
+        run_dates(args[1:])
     elif command == "telegram":
         notify.setup()
     elif command == "message":

@@ -18,14 +18,35 @@ import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from urllib.parse import quote, urljoin, urlsplit
 
-from rules import EUROPE, NOT, TITLE, wanted
-from store import HERE, LIST_TYPES
+import browser
+from rules import EUROPE, TITLE, is_internship
+from store import HERE, LIST_TYPES, SHORT_ADVERT
 from web_client import Blocked, Busy, get, get_json, text
 
-WORKDAY_SEARCHES = ("intern", "internship", "off-cycle", "summer analyst", "intern London", "intern Milan")
+WORKDAY_SEARCHES = ("internship", "intern", "summer analyst", "off-cycle")  # exact matches come first
 WORKDAY_PAGE_SIZE = 20
+STUDENT_FILTER = re.compile(
+    r"\bintern(ship)?s?\b|early careers?|\bstudents?\b|campus|becari|est[aá]gi|\bstage\b|stagiair", re.I
+)
+INTERN_FILTER = re.compile(r"\bintern(ship)?s?\b|becari|est[aá]gi|\bstage\b|stagiair", re.I)
+STAFF_FILTER = re.compile(r"non-?intern|campus recruit|student (loan|services)", re.I)
+NOT_FOR_STUDENTS = re.compile(r"ausbildung|apprentice|referendar|\bph\.?d|duales studium", re.I)
+MAX_STUDENT_FILTERS = 3
 ORACLE_PAGE_SIZE = 50
 GOLDMAN_PAGE_SIZE = 50
+LANGUAGE = re.compile(r"[a-z]{2}([-_][a-z]{2})?", re.I)  # "en", "it_IT" or "pt-br"
+MAX_BROWSER_PAGES = 3
+MAX_JOB_PAGES = 3  # how many further pages of a firm's own site to open
+SOCIAL_SITES = re.compile(r"(facebook|linkedin|twitter|//x|\.x|xing|whatsapp|youtube|instagram)\.com/", re.I)
+STUDENT_PAGE = re.compile(
+    r"\bintern(ship)?s?\b|student|graduate|early careers?|young talent|tirocini|\bstage\b|estudiantes|becas|pr[aá]cticas|est[aá]gio|praktik|studenti",
+    re.I,
+)
+VACANCY_PAGE = re.compile(
+    r"vacanc|open(ings| positions| roles)|current (jobs|roles|opportunit)|(view|see|search|all) (all )?(jobs|roles)|job (search|board|list|opening)|our openings|posizioni aperte|offerte di lavoro|lavora con noi|ofertas|stellenangebote|joburi|vagas|join us|work with us|\bcareers?\b",
+    re.I,
+)
+NEWS_PAGE = re.compile(r"news|blog|press|article|stories|insights?/|privacy|cookie|login", re.I)
 GOLDMAN_MAX_PAGES = 15
 MAX_RESULTS = 200  # per search, so that one huge site cannot keep us busy forever
 EJOBS_CITIES = ("bucuresti", "cluj-napoca", "iasi")
@@ -58,7 +79,7 @@ def _json_ld_objects(data):
 
 def page_text(url):
     """The text of one advert page."""
-    source = get(url)
+    source, end = get(url), ""
     # Best source: the hidden job description that many sites add for search engines
     blocks = re.findall(r"(?s)<script[^>]+application/ld\+json[^>]*>(.*?)</script>", source)
     for block in blocks:
@@ -70,10 +91,12 @@ def page_text(url):
             if isinstance(entry, dict) and entry.get("@type") == "JobPosting":
                 closing = entry.get("validThrough")
                 end = f"\nApplication deadline: {closing}" if closing else ""
-                return text(entry.get("description")) + end
+                advert = text(entry.get("description"))
+                if len(advert) >= SHORT_ADVERT:  # some sites leave this part empty
+                    return advert + end
     # Otherwise the main part of the page, or the whole page
     main_part = re.search(r"(?is)<main\b.*?</main>", source)
-    return text(main_part[0] if main_part else source)
+    return text(main_part[0] if main_part else source) + end
 
 
 def _page_reader(url):
@@ -99,6 +122,7 @@ def greenhouse(board):
             (item.get("location") or {}).get("name"),
             item["absolute_url"],
             posted=(item.get("first_published") or "")[:10],
+            deadline=(item.get("application_deadline") or "")[:10],
             more=details_of(item["id"]),
         )
         roles.append(role)
@@ -175,14 +199,28 @@ def _workday_details(api, path):
         info = get_json(api + path)["jobPostingInfo"]
         end = f"\nApplication deadline: {info['endDate']}" if info.get("endDate") else ""
         places = [info.get("location") or ""] + (info.get("additionalLocations") or [])
+        # offices often have names such as "Madison Ave Corp", so add the country
+        places.append((info.get("country") or {}).get("descriptor") or "")
         return dict(
             posted=info.get("startDate") or "",
             deadline=(info.get("endDate") or "")[:10],
             desc=text(info.get("jobDescription")) + end,
-            loc="; ".join(places),
+            loc="; ".join(place for place in places if place),
         )
 
     return more
+
+
+def _student_filters(facets):
+    """Workday's own filters for interns and early careers. They also find "Becario" or "Estágio"."""
+    found = []
+    for facet in facets or []:
+        for value in facet.get("values") or []:
+            name = value.get("descriptor") or ""
+            if value.get("id") and STUDENT_FILTER.search(name) and not STAFF_FILTER.search(name):
+                is_for_interns = bool(INTERN_FILTER.search(name))
+                found.append(({facet["facetParameter"]: [value["id"]]}, is_for_interns))
+    return found[:MAX_STUDENT_FILTERS]
 
 
 def workday(board):
@@ -190,13 +228,21 @@ def workday(board):
     host = f"https://{company}.{server}.myworkdayjobs.com"
     api = f"{host}/wday/cxs/{company}/{site}"
     seen = {}  # path -> role, because different searches find the same adverts
-    for search in WORKDAY_SEARCHES:
-        offset = 0
+
+    def read(search="", filters=None, all_interns=False):
+        """Read one search, page by page. Returns the filters that the site offers."""
+        offset, facets = 0, []
         while offset < MAX_RESULTS:
-            query = {"appliedFacets": {}, "limit": WORKDAY_PAGE_SIZE, "offset": offset, "searchText": search}
+            query = {
+                "appliedFacets": filters or {},
+                "limit": WORKDAY_PAGE_SIZE,
+                "offset": offset,
+                "searchText": search,
+            }
             data = get_json(f"{api}/jobs", query)
+            facets = facets or data.get("facets")
             postings = data.get("jobPostings") or []
-            new_and_wanted = 0
+            internships = 0
             for posting in postings:
                 path = posting.get("externalPath")
                 if not path:
@@ -204,20 +250,33 @@ def workday(board):
                 loc = posting.get("locationsText") or ""
                 if re.match(r"\d+ Locations", loc):
                     loc = ""  # several places: check in the details
-                if path not in seen and wanted({"title": posting.get("title") or "", "loc": loc}):
-                    new_and_wanted += 1
-
+                title = posting.get("title") or ""
+                # count them all, because the European ones can be behind a page of American ones
+                internships += is_internship(title)
+                if all_interns and not is_internship(title) and not NOT_FOR_STUDENTS.search(title):
+                    title += " (internship)"  # the firm says so, even if the title does not
+                if path in seen and filters:
+                    continue
+                parts = path.split("/")
                 seen[path] = make_role(
-                    posting.get("title"),
-                    loc or path.split("/")[2].replace("-", " "),  # the address names the main place
+                    title,
+                    # the address names the main place, if it has one
+                    loc or (parts[2].replace("-", " ") if len(parts) > 3 else ""),
                     f"{host}/{site}{path}",
                     posted=_days_ago_to_date(posting.get("postedOn")),
                     more=_workday_details(api, path),
                 )
             offset += WORKDAY_PAGE_SIZE
-            # stop once a page is the last one, or has nothing new for us
-            if len(postings) < WORKDAY_PAGE_SIZE or new_and_wanted == 0:
+            # stop once a page is the last one, or no longer about internships
+            if len(postings) < WORKDAY_PAGE_SIZE or not (internships or filters):
                 break
+        return facets
+
+    filters = []
+    for search in WORKDAY_SEARCHES:
+        filters = filters or _student_filters(read(search))
+    for chosen, for_interns in filters:
+        read(filters=chosen, all_interns=for_interns)
     return list(seen.values())
 
 
@@ -249,6 +308,7 @@ def oracle(board):
                 "; ".join(places),
                 f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{job_id}",
                 posted=item.get("PostedDate"),
+                deadline=(item.get("PostingEndDate") or "")[:10],
                 more=_oracle_details(host, site, job_id),
             )
             roles.append(role)
@@ -346,6 +406,7 @@ def recruitee(board):
             item["careers_url"],
             text((item.get("description") or "") + (item.get("requirements") or "")),
             (item.get("published_at") or "")[:10],
+            deadline=(item.get("close_at") or "")[:10],
         )
         roles.append(role)
     return roles
@@ -447,32 +508,242 @@ def _title_from_address(link, title):
     return slug.replace("-", " ").replace("_", " ").strip().capitalize()
 
 
-def page(board):
-    """A firm's own careers page: any link that looks like an internship."""
-    found = {}
-    addresses = board.split(" ")
-    last_error, pages_read = None, 0
-    for base in addresses:
+def _links(source, base):
+    """All links on a page as (address, text)."""
+    for link, inside in re.findall(r'(?s)<a\b[^>]*?href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', source):
         try:
-            source = get(base)
-            pages_read += 1
+            address = urljoin(base, html.unescape(link)).split("#")[0]
+        except ValueError:  # a broken address
+            continue
+        if address.startswith("http") and not SOCIAL_SITES.search(address):
+            yield address, re.sub(r"\s+", " ", text(inside))
+
+
+def _is_empty(source):
+    """True if a page hardly has any text or links until its scripts have run."""
+    return len(text(source)) < 1500 or len(re.findall(r"<a\b[^>]*href", source)) < 12
+
+
+def _open_page(url, tries):
+    """Returns (HTML, True if the page is only complete in a browser and could not be opened there)."""
+    source = get(url)
+    if not _is_empty(source):
+        return source, False
+    if not browser.program() or not tries:
+        return source, False
+    tries.pop()
+    try:
+        return browser.rendered(url), False
+    except (Blocked, Busy):
+        return source, True
+
+
+def _same_firm(first, second):
+    """True for two addresses of one site, such as www.firm.com and careers.firm.com."""
+    ends = [urlsplit(address).netloc.lower().split(":")[0].split(".") for address in (first, second)]
+    length = 3 if ends[0][-2:-1] in (["co"], ["com"]) else 2  # firm.co.uk
+    return ends[0][-length:] == ends[1][-length:]
+
+
+def _plain_address(address):
+    """The address without its language, so that /en/jobs/1 and /it_IT/jobs/1 count as one."""
+    parts = urlsplit(address)
+    path = "/".join(part for part in parts.path.lower().split("/") if part and not LANGUAGE.fullmatch(part))
+    return re.sub(r"^ww\w*\.", "", parts.netloc.lower()) + "/" + path + "?" + parts.query
+
+
+def _job_pages(links, addresses):
+    """The links that most likely lead to the job list, best ones first."""
+    scores = {}
+    for address, words in links:
+        same_site = any(_same_firm(address, known) for known in addresses)
+        if address in addresses or not same_site or is_internship(words) and len(words.split()) > 3:
+            continue
+        if re.search(r"\.(pdf|docx?|jpe?g|png|zip)$", address, re.I):
+            continue
+        place = words[:80] + " " + urlsplit(address).path.replace("-", " ").replace("_", " ")
+        score = 3 * bool(STUDENT_PAGE.search(place)) + 2 * bool(VACANCY_PAGE.search(place))
+        if score and not NEWS_PAGE.search(place):
+            scores[address] = max(score, scores.get(address, 0))
+    pages, seen = [], {_plain_address(address) for address in addresses}
+    for address in sorted(scores, key=lambda address: -scores[address]):
+        if _plain_address(address) not in seen:
+            seen.add(_plain_address(address))
+            pages.append(address)
+    return pages[:MAX_JOB_PAGES]
+
+
+def _boards_of_firms():
+    """The job boards in boards.json: a partner's logo or link must not give us another firm's jobs."""
+    with open(os.path.join(HERE, "boards.json")) as file:
+        return {(board["type"], board["ref"].lower().removeprefix("eu:")) for board in json.load(file)}
+
+
+def _job_systems(sources):
+    """The job systems these pages point to, as {(reader, board)}."""
+    found = set()
+    for source in sources:
+        for reader, pattern in JOB_SYSTEMS:
+            for board in re.findall(pattern, html.unescape(source).replace("\\/", "/"), re.I):
+                if board.lower() not in NOT_A_BOARD and not re.match(r"(static|images|assets)", board, re.I):
+                    found.add((reader, board.lower() if reader is not ashby else board))
+    return found
+
+
+def _internship_links(links, addresses):
+    """The links that look like one internship each, as {address: role}."""
+    found = {}
+    for link, title in links:
+        if len(title.split()) < 4:  # links that only say "Learn more" or "Apply": use the address instead
+            title = _title_from_address(link, title)
+        if not (8 <= len(title) <= 220) or link in addresses:
+            continue
+        if is_internship(title) and len(title.split()) >= 3:
+            found[link] = make_role(title[:160], "", link, more=_page_reader(link))
+    return found
+
+
+def page(board):
+    """A firm's own careers page: read it, then the job pages and the job system it links to."""
+    addresses = board.split(" ")
+    found, sources, links = {}, [], []
+    last_error, incomplete = None, False
+    tries = [1] * MAX_BROWSER_PAGES  # the browser is slow, so each firm gets a few pages
+    for address in addresses:
+        try:
+            source, unfinished = _open_page(address, tries)
         except (Blocked, Busy, OSError) as error:
             last_error = error
             continue  # one dead link must not hide the firm's other pages
-        for link, inside in re.findall(r'(?s)<a\b[^>]*?href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', source):
-            title = re.sub(r"\s+", " ", text(inside))
-            link = urljoin(base, html.unescape(link)).split("#")[0]
-            if len(title.split()) < 4:  # links that only say "Learn more" or "Apply": use the address instead
-                title = _title_from_address(link, title)
-            if re.search(r"(facebook|linkedin|twitter|x|xing|whatsapp|youtube|instagram)\.com/", link):
-                continue  # share buttons
-            if not (8 <= len(title) <= 220) or not link.startswith("http") or link in addresses:
-                continue
-            if TITLE.search(NOT.sub(" ", title)) and len(title.split()) >= 3:
-                found[link] = make_role(title[:160], "", link, more=_page_reader(link))
-    if not pages_read:
+        incomplete = incomplete or unfinished
+        sources.append(source)
+        links += _links(source, address)
+    if not sources:
         raise last_error
+    found.update(_internship_links(links, addresses))
+
+    job_pages = _job_pages(links, addresses)
+    for address in job_pages:  # the list is often one click deeper
+        try:
+            source, unfinished = _open_page(address, tries)
+        except (Blocked, Busy, OSError):
+            continue
+        incomplete = incomplete or unfinished
+        sources.append(source)
+        found.update(_internship_links(list(_links(source, address)), addresses))
+
+    taken = _boards_of_firms()
+    systems = [
+        (read, name) for read, name in _job_systems(sources) if (read.__name__, name.lower()) not in taken
+    ]
+    if len(systems) == 1:  # several different ones belong to other firms, such as the ones a fund owns
+        reader, system = systems[0]
+        try:
+            found.update({role["url"]: role for role in reader(system)})
+        except (Blocked, Busy, OSError, ValueError, KeyError):
+            pass
+    if not found and not systems and not incomplete and tries and browser.program():
+        address = (job_pages or addresses)[0]  # last try: part of the page may need its scripts
+        try:
+            found.update(_internship_links(list(_links(browser.rendered(address), address)), addresses))
+        except (Blocked, Busy):
+            incomplete = True
+    if not found and incomplete and browser.program():
+        raise Busy("page could not be opened completely, will try again next time")
+    different = {}  # one advert can be there in several languages: keep the first
+    for address, role in found.items():
+        different.setdefault(_plain_address(address), role)
+    return list(different.values())
+
+
+def bamboohr(board):
+    roles = []
+    for item in get_json(f"https://{board}.bamboohr.com/careers/list")["result"]:
+        location, other = item.get("location") or {}, item.get("atsLocation") or {}
+        places = [location.get("city"), location.get("state"), other.get("city"), other.get("country")]
+        title, contract = item["jobOpeningName"], item.get("employmentStatusLabel") or ""
+        if is_internship(contract) and not is_internship(title):
+            title += " (internship)"
+        url = f"https://{board}.bamboohr.com/careers/{item['id']}"
+        roles.append(make_role(title, ", ".join(filter(None, places)), url, more=_bamboohr_details(url)))
+    return roles
+
+
+def _bamboohr_details(url):
+    return lambda: text(get_json(url + "/detail")["result"]["jobOpening"].get("description"))
+
+
+def intervieweb(board):
+    """The job system of many Italian banks."""
+    source = get(f"https://{board}.intervieweb.it/it/career")
+    found = {}
+    pattern = rf'(?s)<a\b[^>]*?href="(https://{re.escape(board)}\.intervieweb\.it/jobs/[^"]+)"[^>]*>(.*?)</a>'
+    matches = list(re.finditer(pattern, source))
+    for number, match in enumerate(matches):
+        link, title = html.unescape(match[1]), text(match[2])
+        if link in found or not title:  # the second link of each advert only says "Apply"
+            continue
+        end = matches[number + 1].start() if number + 1 < len(matches) else match.end() + 3000
+        place = re.search(r"Sede\s*\n?\s*([^\n]+)", text(source[match.end() : end]))
+        found[link] = make_role(title, place[1] if place else "Italy", link, more=_intervieweb_details(link))
     return list(found.values())
+
+
+def _intervieweb_details(link):
+    """The hidden description has the closing date, but only the page itself has the requirements."""
+
+    def more():
+        page_words = text(get(link))
+        start = page_words.find("\nRequisiti")
+        return page_text(link) + (page_words[start : start + 2500] if start > 0 else "")
+
+    return more
+
+
+def advert_text(url):
+    """The text of an advert from any site, for adverts that were not read properly the first time."""
+    workday_parts = re.match(r"(https://([\w-]+)\.wd\d+\.myworkdayjobs\.com)/([^/]+)(/job/.+)", url)
+    if workday_parts:
+        host, company, site, path = workday_parts.groups()
+        return _workday_details(f"{host}/wday/cxs/{company}/{site}", path)()["desc"]
+    if re.search(r"\.intervieweb\.it/jobs/", url):
+        return _intervieweb_details(url)()
+    return page_text(url)
+
+
+# ---------- Santander's student programmes ----------
+def santander(board):
+    """Its programmes are on santander.com and say when they open, so a new opening date is a new role."""
+    overview = (
+        "https://www.santander.com/en/careers/where-you-want-to-create-an-impact/santander-future-talent"
+    )
+    addresses = {link for link, _ in _links(get(overview), overview) if overview + "/" in link}
+    roles = []
+    for link in sorted(addresses):
+        if not re.search(r"summer|intern|trainee|insight|work-experience", link) or re.search(
+            r"/us-|chile|brasil", link
+        ):
+            continue
+        advert = text(get(link))
+        opening = re.search(
+            r"([^\n]+)\nApplication opening date: *([^\n]+)\n(.*?)(?=\nLegal\n|\Z)", advert, re.S
+        )
+        if not opening:
+            continue
+        title, opens, about = opening.groups()
+        places = {
+            place[0].title(): None for place in EUROPE.finditer(about.replace("Porto Alegre", ""))
+        }  # a dict keeps their order
+        if re.search(r"\bUK\b", about):
+            places["London, UK"] = None
+        if not places:  # only in Mexico, Brazil, ...
+            continue
+        status = re.sub(r"\W+", "-", opens.lower()).strip("-")
+        about = f"{title}. Applications open: {opens}.\n{about}"
+        roles.append(
+            make_role(f"{title} (opens: {opens})", ", ".join(places), f"{link}?opens={status}", about)
+        )
+    return roles
 
 
 def ejobs(board):
@@ -503,7 +774,7 @@ def _our_firms():
         return {_simple_name(firm): firm for firm in json.load(file)}
 
 
-def _firm_name(name):
+def firm_name(name):
     """Our spelling of a firm from someone else's list."""
     names = _our_firms()
     name = re.sub(r", (LLP|LLC|Inc\.?|Ltd\.?)$", "", name).strip()
@@ -543,7 +814,7 @@ def veleta(board):
             item["apply_link"],
             posted=(item.get("opens") or "")[:10],
             deadline=closes,
-            firm=_firm_name(item["firm"]),
+            firm=firm_name(item["firm"]),
             more=_listed(item["apply_link"], meta),
         )
         roles.append(role)
@@ -572,7 +843,7 @@ def quantlist(board):
             loc,
             url,
             posted=posted,
-            firm=_firm_name(firm),
+            firm=firm_name(firm),
             more=_listed(url, meta),
         )
         roles.append(role)
@@ -636,6 +907,37 @@ def trackr(board):
     return roles
 
 
+# The job systems that page() can go on to by itself, and how to find a firm's board in a link
+JOB_SYSTEMS = (
+    (greenhouse, r"(?:job-)?boards(?:\.eu)?\.greenhouse\.io/(?:embed/job_board(?:/js)?\?for=)?([\w-]+)"),
+    (lever, r"jobs\.lever\.co/([\w-]+)"),
+    (ashby, r"jobs\.ashbyhq\.com/([\w.-]+)"),
+    (workable, r"apply\.workable\.com/([\w-]+)"),
+    (teamtailor, r"//([\w-]+)\.teamtailor\.com"),
+    (personio, r"//([\w-]+)\.jobs\.personio\.(?:de|com)"),
+    (recruitee, r"//([\w-]+)\.recruitee\.com"),
+    (breezy, r"//([\w-]+)\.breezy\.hr"),
+    (bamboohr, r"//([\w-]+)\.bamboohr\.com"),
+    (intervieweb, r"//([\w-]+)\.intervieweb\.it"),
+)
+NOT_A_BOARD = {
+    "www",
+    "embed",
+    "api",
+    "app",
+    "j",
+    "assets",
+    "cdn",
+    "static",
+    "content",
+    "resources",
+    "help",
+    "support",
+    "images",
+    "career",
+}
+
+
 # ---------- the table of readers ----------
 _ALL_READERS = (
     greenhouse,
@@ -653,6 +955,9 @@ _ALL_READERS = (
     personio,
     talnet,
     goldman,
+    bamboohr,
+    intervieweb,
+    santander,
     page,
     ejobs,
     trackr,

@@ -1,16 +1,107 @@
-const $=i=>document.getElementById(i),tb=$('rows');
-if(tb){let rows=[...tb.querySelectorAll('.j')],last=null,timer,cat='';const chips=[...document.querySelectorAll('#cats button')];
-const G=['Closing in the next 7 days','Closing later','No closing date stated (can close any day)'],vb=[...document.querySelectorAll('#views button')];let view=document.body.dataset.tab||location.search.includes('low')?'all':'best';
-const fit=(a,b)=>b.dataset.s-a.dataset.s||(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||a.dataset.f.localeCompare(b.dataset.f),end=(a,b)=>(a.dataset.d||'9').localeCompare(b.dataset.d||'9')||fit(a,b);
-const V={best:[()=>1,fit],all:[()=>1,fit],week:[e=>e.dataset.g==='0',end],close:[()=>1,end],wide:[e=>e.dataset.w==='1',fit],new:[e=>+e.dataset.a<=3,(a,b)=>a.dataset.a-b.dataset.a||fit(a,b)]};
-function draw(){const q=$('q').value.toLowerCase(),c=$('c').value,k=$('k').value,urgent=view==='week'||view==='new'||view==='wide',m=urgent?0:+$('m').value;$('m').disabled=urgent;
-const f=rows.filter(e=>e.dataset.t.includes(q)&&(!c||c.split('|').some(x=>e.dataset.p.includes(x)))&&(!k||e.dataset.k===k)),w=f.filter(e=>+e.dataset.s>=m&&V[view][0](e)),v=w.filter(e=>!cat||e.dataset.c===cat).sort(V[view][1]);
-chips.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.c===cat);b.lastElementChild.textContent=w.filter(e=>!b.dataset.c||e.dataset.c===b.dataset.c).length});
-vb.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===view);const s=b.querySelector('span');if(s)s.textContent=f.filter(V[b.dataset.v][0]).length});
-const out=[];let g=null;for(const e of v){if(view==='close'&&e.dataset.g!==g){g=e.dataset.g;const r=document.createElement('tr'),d=r.insertCell(),n=document.createElement('span');r.className='g';d.colSpan=9;d.textContent=G[g];n.textContent=v.filter(x=>x.dataset.g===g).length;d.append(n);out.push(r)}out.push(e)}
-if(!v.length){const r=document.createElement('tr'),d=r.insertCell();d.colSpan=9;d.textContent='No roles here right now.';out.push(r)}
-tb.replaceChildren(...out);$('n').textContent=v.length+' of '+rows.length+' roles'}
-const save=(id,state)=>fetch('/state',{method:'POST',headers:{'Content-Type':'application/json','X-Token':document.body.dataset.x},body:JSON.stringify({id,state})}).then(r=>{if(!r.ok)throw 0});
-chips.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.c;draw()}));vb.forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;draw()}));['q','c','k','m'].forEach(i=>$(i).addEventListener('input',draw));
-tb.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const j=b.closest('.j');b.disabled=true;try{await save(j.dataset.id,b.dataset.s);rows=rows.filter(x=>x!==j);last=j;draw();$('um').textContent=j.dataset.f+': '+(b.dataset.s==='applied'?'marked as applied':b.dataset.s==='no'?'moved to Not interested':'moved back to Undecided');$('u').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('u').hidden=true,8000)}catch(_){alert('Not saved. Reload the page and try again.')}b.disabled=false});
-$('ub').addEventListener('click',async()=>{try{await save(last.dataset.id,document.body.dataset.tab);rows.push(last);$('u').hidden=true;draw()}catch(_){alert('Not saved. Reload the page and try again.')}});draw()}
+// The page works in three parts: lists of roles (For you, All roles), the filters, and My applications.
+const $ = id => document.getElementById(id);
+const NEW_DAYS = 3;
+
+// Tell the Pi about a decision. The token proves that the request comes from this page.
+async function save(id, state) {
+  const answer = await fetch('/state', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Token': document.body.dataset.x },
+    body: JSON.stringify({ id, state }),
+  });
+  if (!answer.ok) throw new Error('not saved');
+}
+const notSaved = () => alert('Not saved. Reload the page and try again.');
+
+// ---------- the order of the roles ----------
+const closes = role => role.dataset.closes || '9'; // no date sorts after every date
+const byFit = (a, b) => b.dataset.score - a.dataset.score || closes(a).localeCompare(closes(b)) || a.dataset.firm.localeCompare(b.dataset.firm);
+const ORDERS = {
+  fit: byFit,
+  closes: (a, b) => closes(a).localeCompare(closes(b)) || byFit(a, b),
+  new: (a, b) => a.dataset.age - b.dataset.age || byFit(a, b),
+  wide: byFit,
+};
+
+// ---------- the filters of "All roles" ----------
+const FILTERS = ['q', 'when', 'where', 'area', 'kind', 'order', 'long'];
+const hasFilters = Boolean($('q'));
+
+function matches(role) {
+  const { text, when, place, area, kind, long, age, wide } = role.dataset;
+  const order = $('order').value;
+  if (!text.includes($('q').value.trim().toLowerCase())) return false;
+  if ($('when').value && !when.split(' ').includes($('when').value)) return false;
+  if ($('where').value && !$('where').value.split('|').some(name => place.includes(name))) return false;
+  if ($('area').value && area !== $('area').value) return false;
+  if ($('kind').value && kind !== $('kind').value) return false;
+  if (order === 'new' && +age > NEW_DAYS) return false;
+  if (order === 'wide' && wide !== '1') return false;
+  // whoever searches for a name or asks for events wants to see all of them
+  return long === '0' || $('long').checked || $('q').value.trim() || $('area').value === 'Events';
+}
+
+// ---------- one list ----------
+const lists = [...document.querySelectorAll('.list')].map(box => {
+  const step = +box.dataset.shown;
+  const list = { box, step, limit: step, roles: [...box.children], empty: box.nextElementSibling, more: box.nextElementSibling.nextElementSibling };
+  list.more.addEventListener('click', () => { list.limit += step; draw(list); });
+  return list;
+});
+
+function draw(list) {
+  const found = hasFilters ? list.roles.filter(matches).sort(ORDERS[$('order').value]) : list.roles;
+  list.box.replaceChildren(...found.slice(0, list.limit));
+  list.empty.hidden = found.length > 0;
+  list.more.hidden = found.length <= list.limit;
+  if (hasFilters) $('n').textContent = `${found.length} of ${list.roles.length} roles`;
+}
+
+// ---------- Save, Skip and Undo ----------
+const DONE = { saved: 'saved under My applications', applied: 'marked as applied', no: 'skipped' };
+let last, timer;
+
+for (const list of lists) {
+  list.box.addEventListener('click', async event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const role = button.closest('.j');
+    button.disabled = true;
+    try {
+      await save(role.dataset.id, button.dataset.s);
+      last = { list, role, index: list.roles.indexOf(role) };
+      list.roles.splice(last.index, 1);
+      draw(list);
+      $('um').textContent = `${role.dataset.firm}: ${DONE[button.dataset.s]}`;
+      $('u').hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { $('u').hidden = true; }, 8000);
+    } catch { notSaved(); }
+    button.disabled = false;
+  });
+}
+
+$('ub').addEventListener('click', async () => {
+  try {
+    await save(last.role.dataset.id, '');
+    last.list.roles.splice(last.index, 0, last.role);
+    $('u').hidden = true;
+    draw(last.list);
+  } catch { notSaved(); }
+});
+
+if (hasFilters) {
+  // a link such as ?tab=all&when=term opens the page with that filter already set
+  const wanted = new URLSearchParams(location.search);
+  for (const id of ['q', 'when', 'where', 'area', 'kind']) if (wanted.get(id)) $(id).value = wanted.get(id);
+  for (const id of FILTERS) $(id).addEventListener('input', () => { lists[0].limit = lists[0].step; draw(lists[0]); });
+}
+lists.forEach(draw);
+
+// ---------- My applications ----------
+document.querySelectorAll('.move select').forEach(menu => menu.addEventListener('change', async () => {
+  try {
+    await save(menu.closest('.card').dataset.id, menu.value);
+    location.reload();
+  } catch { menu.value = menu.dataset.was; notSaved(); }
+}));

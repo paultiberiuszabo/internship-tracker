@@ -1,3284 +1,3284 @@
 [
-{
-"firm": "PwC",
-"type": "workday",
-"ref": "pwc/wd3/Global_Campus_Careers"
-},
-{
-"firm": "Compass Lexecon",
-"type": "workday",
-"ref": "fticonsulting/wd108/CompassLexeconCareers"
-},
-{
-"firm": "Citi",
-"type": "workday",
-"ref": "citi/wd5/2"
-},
-{
-"firm": "London Stock Exchange Group",
-"type": "workday",
-"ref": "lseg/wd3/Careers"
-},
-{
-"firm": "ING",
-"type": "page",
-"ref": "https://careers.ing.com/en/search-jobs/intern"
-},
-{
-"firm": "Santander",
-"type": "workday",
-"ref": "santander/wd3/SantanderCareers"
-},
-{
-"firm": "NN Romania",
-"type": "workday",
-"ref": "nngroup/wd3/WDExternal"
-},
-{
-"firm": "BMO Capital Markets",
-"type": "workday",
-"ref": "bmo/wd3/External"
-},
-{
-"firm": "Trinity Life Sciences",
-"type": "workday",
-"ref": "trinitylifesciences/wd108/Trinity"
-},
-{
-"firm": "AQR Capital Management",
-"type": "greenhouse",
-"ref": "aqr"
-},
-{
-"firm": "Radix Trading",
-"type": "greenhouse",
-"ref": "radixuniversity"
-},
-{
-"firm": "BMLL",
-"type": "workable",
-"ref": "bmlltech"
-},
-{
-"firm": "Weatherbys Private Bank",
-"type": "workable",
-"ref": "weatherbys-bank"
-},
-{
-"firm": "TRM",
-"type": "ashby",
-"ref": "trm-labs"
-},
-{
-"firm": "Tudor Investment Corporation",
-"type": "greenhouse",
-"ref": "tudorgroup"
-},
-{
-"firm": "Graham Capital Management",
-"type": "greenhouse",
-"ref": "grahamcapitalmanagement"
-},
-{
-"firm": "Capula Investment Management",
-"type": "workable",
-"ref": "capula-investment-management-ltd"
-},
-{
-"firm": "Kantox",
-"type": "workable",
-"ref": "kantox"
-},
-{
-"firm": "Flowdesk",
-"type": "workable",
-"ref": "flowdesk"
-},
-{
-"firm": "Flowdesk",
-"type": "greenhouse",
-"ref": "flowdesk"
-},
-{
-"firm": "PAI Partners",
-"type": "recruitee",
-"ref": "paipartnerssas"
-},
-{
-"firm": "Axpo",
-"type": "teamtailor",
-"ref": "axpogroup"
-},
-{
-"firm": "EY",
-"type": "successfactors",
-"ref": "careers.ey.com/ey",
-"also": [
-"EY-Parthenon"
-]
-},
-{
-"firm": "Intesa Sanpaolo",
-"type": "successfactors",
-"ref": "jobs.intesasanpaolo.com"
-},
-{
-"firm": "EBRD",
-"type": "successfactors",
-"ref": "jobs.ebrd.com"
-},
-{
-"firm": "SMBC",
-"type": "successfactors",
-"ref": "careers.smbcgroup.com"
-},
-{
-"firm": "RWE",
-"type": "successfactors",
-"ref": "jobs.rwe.com"
-},
-{
-"firm": "GIC",
-"type": "successfactors",
-"ref": "careers.gic.com.sg"
-},
-{
-"firm": "BCR (Erste)",
-"type": "successfactors",
-"ref": "erstegroup-careers.com/bcr"
-},
-{
-"firm": "Raiffeisen Bank Romania",
-"type": "successfactors",
-"ref": "jobs.rbinternational.com"
-},
-{
-"firm": "Nexi",
-"type": "oracle",
-"ref": "fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
-},
-{
-"firm": "Lazard",
-"type": "oracle",
-"ref": "icbpjb.fa.ocs.oraclecloud.com/CX_1001"
-},
-{
-"firm": "Lazard",
-"type": "oracle",
-"ref": "icbpjb.fa.ocs.oraclecloud.com/LazardStudentCareers"
-},
-{
-"firm": "J.P. Morgan",
-"type": "oracle",
-"ref": "jpmc.fa.oraclecloud.com/CX_1001"
-},
-{
-"firm": "Nuveen",
-"type": "workday",
-"ref": "tiaa/wd1/Search"
-},
-{
-"firm": "Generali",
-"type": "workday",
-"ref": "generaliespana/wd3/Generali_Portal_Externo"
-},
-{
-"firm": "Morgan Stanley",
-"type": "talnet",
-"ref": "morganstanley.tal.net/brand-2"
-},
-{
-"firm": "Goldman Sachs",
-"type": "goldman",
-"ref": "campus"
-},
-{
-"firm": "BNP Paribas",
-"type": "page",
-"ref": "https://group.bnpparibas/en/careers/all-job-offers/italy https://group.bnpparibas/en/careers/all-job-offers/spain https://group.bnpparibas/en/careers/all-job-offers/romania https://group.bnpparibas/en/careers/all-job-offers/united-kingdom https://group.bnpparibas/en/careers/all-job-offers/portugal https://group.bnpparibas/en/careers/all-job-offers/netherlands https://group.bnpparibas/en/careers/all-job-offers/germany https://group.bnpparibas/en/careers/all-job-offers/trainee-internship"
-},
-{
-"firm": "Rothschild & Co",
-"type": "page",
-"ref": "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/"
-},
-{
-"firm": "UniCredit",
-"type": "page",
-"ref": "https://careers.unicredit.eu/en_GB/jobsuche/SearchJobs/internship https://careers.unicredit.eu/en_GB/jobsuche/SearchJobs/stage"
-},
-{
-"firm": "Deloitte",
-"type": "page",
-"ref": "https://apply.deloitte.com/en_US/careers/SearchJobs/intern"
-},
-{
-"firm": "UBS",
-"type": "page",
-"ref": "https://www.ubs.com/global/en/careers/early-careers.html https://www.ubs.com/global/en/careers/early-careers/summer-internship-program.html"
-},
-{
-"firm": "Boston Consulting Group",
-"type": "page",
-"ref": "https://careers.bcg.com/global/en/locations/hungary-romania/bud-strategy-cup https://careers.bcg.com/global/en/students"
-},
-{
-"firm": "Banca Transilvania",
-"type": "page",
-"ref": "https://cariere.bancatransilvania.ro/"
-},
-{
-"firm": "Bain & Company",
-"type": "page",
-"ref": "https://www.bain.com/careers/recruiting/london-recruiting/"
-},
-{
-"firm": "Hercle",
-"type": "page",
-"ref": "https://hercle.com/"
-},
-{
-"firm": "Mediobanca",
-"type": "page",
-"ref": "https://www.mediobanca.com/en/work-with-us/index.html"
-},
-{
-"firm": "Euronext (Borsa Italiana)",
-"type": "page",
-"ref": "https://www.euronext.com/en/about/careers/internship-borsa-italiana"
-},
-{
-"firm": "Addepar",
-"type": "greenhouse",
-"ref": "addepar1"
-},
-{
-"firm": "Adyen",
-"type": "greenhouse",
-"ref": "adyen"
-},
-{
-"firm": "Airbnb",
-"type": "greenhouse",
-"ref": "airbnb"
-},
-{
-"firm": "Airwallex",
-"type": "ashby",
-"ref": "airwallex"
-},
-{
-"firm": "AJ Bell",
-"type": "smartrecruiters",
-"ref": "AJBell1"
-},
-{
-"firm": "Akuna Capital",
-"type": "greenhouse",
-"ref": "akunacapital"
-},
-{
-"firm": "Alan",
-"type": "pinpoint",
-"ref": "alan"
-},
-{
-"firm": "Alan",
-"type": "ashby",
-"ref": "alan"
-},
-{
-"firm": "Alantra",
-"type": "workday",
-"ref": "alantra/wd3/Alantra"
-},
-{
-"firm": "AlixPartners",
-"type": "pinpoint",
-"ref": "alixpartners"
-},
-{
-"firm": "AlixPartners",
-"type": "greenhouse",
-"ref": "alixpartners"
-},
-{
-"firm": "AllianceBernstein",
-"type": "workday",
-"ref": "abglobal/wd1/alliancebernsteincareers"
-},
-{
-"firm": "Alpaca",
-"type": "greenhouse",
-"ref": "alpaca"
-},
-{
-"firm": "AlphaSights",
-"type": "greenhouse",
-"ref": "alphasightsresumedrop"
-},
-{
-"firm": "Amber Group",
-"type": "ashby",
-"ref": "amber"
-},
-{
-"firm": "Analysys Mason",
-"type": "pinpoint",
-"ref": "analysysmason"
-},
-{
-"firm": "Analysys Mason",
-"type": "smartrecruiters",
-"ref": "AnalysysMason1"
-},
-{
-"firm": "Ankura",
-"type": "workday",
-"ref": "ankura/wd5/Ankura"
-},
-{
-"firm": "Anthropic",
-"type": "greenhouse",
-"ref": "anthropic"
-},
-{
-"firm": "Apollo Global Management",
-"type": "workday",
-"ref": "athene/wd5/Apollo_Careers"
-},
-{
-"firm": "Aquatic Capital Management",
-"type": "greenhouse",
-"ref": "aquaticcapitalmanagement"
-},
-{
-"firm": "Ardea Partners",
-"type": "ashby",
-"ref": "ardea-partners"
-},
-{
-"firm": "Ardian",
-"type": "workday",
-"ref": "ardian/wd103/ArdianCareers"
-},
-{
-"firm": "Ares Management",
-"type": "workday",
-"ref": "aresmgmt/wd1/External"
-},
-{
-"firm": "AustralianSuper",
-"type": "oracle",
-"ref": "ejjl.fa.ap1.oraclecloud.com/CX_1"
-},
-{
-"firm": "B2C2",
-"type": "greenhouse",
-"ref": "b2c2"
-},
-{
-"firm": "Bain Capital",
-"type": "workday",
-"ref": "baincapital/wd1/External_Public"
-},
-{
-"firm": "Barclays",
-"type": "workday",
-"ref": "barclays/wd3/External_Career_Site_Barclays"
-},
-{
-"firm": "Baringa",
-"type": "greenhouse",
-"ref": "baringa"
-},
-{
-"firm": "Barings",
-"type": "workday",
-"ref": "barings/wd1/Barings"
-},
-{
-"firm": "BBVA",
-"type": "workday",
-"ref": "bbva/wd3/BBVA"
-},
-{
-"firm": "BC Partners",
-"type": "recruitee",
-"ref": "bcpartners"
-},
-{
-"firm": "BGF",
-"type": "breezy",
-"ref": "bgf"
-},
-{
-"firm": "Bill",
-"type": "greenhouse",
-"ref": "billcom"
-},
-{
-"firm": "Binance",
-"type": "smartrecruiters",
-"ref": "binance"
-},
-{
-"firm": "Binance",
-"type": "greenhouse",
-"ref": "binance"
-},
-{
-"firm": "Binance",
-"type": "lever",
-"ref": "binance"
-},
-{
-"firm": "BioCatch",
-"type": "lever",
-"ref": "biocatch"
-},
-{
-"firm": "Bitpanda",
-"type": "greenhouse",
-"ref": "bitpanda"
-},
-{
-"firm": "BlackRock",
-"type": "workday",
-"ref": "blackrock/wd1/BlackRock_Professional"
-},
-{
-"firm": "Blackstone",
-"type": "smartrecruiters",
-"ref": "Blackstone1"
-},
-{
-"firm": "Blackstone",
-"type": "workday",
-"ref": "blackstone/wd1/Blackstone_Campus_Careers"
-},
-{
-"firm": "Blackstone",
-"type": "workday",
-"ref": "blackstone/wd1/Blackstone_Careers"
-},
-{
-"firm": "Block",
-"type": "greenhouse",
-"ref": "block"
-},
-{
-"firm": "Blockchain.com",
-"type": "greenhouse",
-"ref": "blockchain"
-},
-{
-"firm": "BlockTech",
-"type": "ashby",
-"ref": "blocktech"
-},
-{
-"firm": "BNY",
-"type": "oracle",
-"ref": "eofe.fa.us2.oraclecloud.com/BNY-Careers"
-},
-{
-"firm": "Brex",
-"type": "greenhouse",
-"ref": "brex"
-},
-{
-"firm": "Bridgewater Associates",
-"type": "greenhouse",
-"ref": "bridgewater89"
-},
-{
-"firm": "Brookfield",
-"type": "workday",
-"ref": "brookfield/wd5/brookfield"
-},
-{
-"firm": "BTG Pactual",
-"type": "greenhouse",
-"ref": "btgpactual"
-},
-{
-"firm": "BTG Pactual",
-"type": "greenhouse",
-"ref": "btgpactualchile"
-},
-{
-"firm": "BTG Pactual",
-"type": "greenhouse",
-"ref": "btgpactualla"
-},
-{
-"firm": "BTIG",
-"type": "greenhouse",
-"ref": "btig27"
-},
-{
-"firm": "Burford Capital",
-"type": "successfactors",
-"ref": "careers.burfordcapital.com"
-},
-{
-"firm": "BVNK",
-"type": "greenhouse",
-"ref": "bvnk"
-},
-{
-"firm": "Bybit",
-"type": "greenhouse",
-"ref": "bybit"
-},
-{
-"firm": "Cambridge Associates",
-"type": "workday",
-"ref": "cambridgeassociates/wd5/Cambridge_Associates"
-},
-{
-"firm": "Capital Group",
-"type": "workday",
-"ref": "capgroup/wd1/capitalgroupcareers"
-},
-{
-"firm": "Capital One",
-"type": "workday",
-"ref": "capitalone/wd12/Capital_One"
-},
-{
-"firm": "Carlyle",
-"type": "workday",
-"ref": "carlyle/wd1/Carlyle"
-},
-{
-"firm": "Carta",
-"type": "greenhouse",
-"ref": "carta"
-},
-{
-"firm": "Castleton Commodities International",
-"type": "workday",
-"ref": "osv-cci/wd1/CCICareers"
-},
-{
-"firm": "Caxton Associates",
-"type": "workable",
-"ref": "caxton"
-},
-{
-"firm": "Cboe Global Markets",
-"type": "workday",
-"ref": "cboe/wd1/External_Career_CBOE"
-},
-{
-"firm": "Celonis",
-"type": "greenhouse",
-"ref": "celonis"
-},
-{
-"firm": "Centrica",
-"type": "workday",
-"ref": "centrica/wd3/Centrica"
-},
-{
-"firm": "Charles River Associates",
-"type": "greenhouse",
-"ref": "charlesriverassociates"
-},
-{
-"firm": "Chatham Financial",
-"type": "smartrecruiters",
-"ref": "chathamfinancial"
-},
-{
-"firm": "Chatham Financial",
-"type": "workday",
-"ref": "chathamfinancial/wd501/ChathamFinancial"
-},
-{
-"firm": "Checkout.com",
-"type": "ashby",
-"ref": "checkout.com"
-},
-{
-"firm": "Chicago Trading Company",
-"type": "greenhouse",
-"ref": "chicagotradingcampus"
-},
-{
-"firm": "CIBC",
-"type": "workday",
-"ref": "cibc/wd3/search"
-},
-{
-"firm": "Cinven",
-"type": "pinpoint",
-"ref": "cinven"
-},
-{
-"firm": "Citco",
-"type": "oracle",
-"ref": "fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
-},
-{
-"firm": "Clarksons",
-"type": "successfactors",
-"ref": "careers.clarksons.com"
-},
-{
-"firm": "Coinbase",
-"type": "greenhouse",
-"ref": "coinbase"
-},
-{
-"firm": "Control Risks",
-"type": "workable",
-"ref": "control-risks-6"
-},
-{
-"firm": "Copper.co",
-"type": "greenhouse",
-"ref": "copperco",
-"also": [
-"Copper"
-]
-},
-{
-"firm": "CPP Investments",
-"type": "workday",
-"ref": "cppib/wd10/cppinvestments"
-},
-{
-"firm": "Da Vinci",
-"type": "greenhouse",
-"ref": "davinciderivatives"
-},
-{
-"firm": "Databricks",
-"type": "greenhouse",
-"ref": "databricks"
-},
-{
-"firm": "Dataiku",
-"type": "smartrecruiters",
-"ref": "dataiku"
-},
-{
-"firm": "Dataiku",
-"type": "greenhouse",
-"ref": "dataiku"
-},
-{
-"firm": "DC Advisory",
-"type": "workable",
-"ref": "dcadvisory"
-},
-{
-"firm": "Deliveroo",
-"type": "greenhouse",
-"ref": "deliveroo"
-},
-{
-"firm": "Deliveroo",
-"type": "ashby",
-"ref": "deliveroo"
-},
-{
-"firm": "Deutsche Bank",
-"type": "workday",
-"ref": "db/wd3/DBWebsite"
-},
-{
-"firm": "DJE Kapital",
-"type": "personio",
-"ref": "dje-kapital-ag"
-},
-{
-"firm": "Dow Jones",
-"type": "workday",
-"ref": "dowjones/wd1/Dow_Jones_Career"
-},
-{
-"firm": "DRW",
-"type": "greenhouse",
-"ref": "drweng"
-},
-{
-"firm": "DRW",
-"type": "greenhouse",
-"ref": "drwfr"
-},
-{
-"firm": "DV Trading",
-"type": "greenhouse",
-"ref": "dvtrading"
-},
-{
-"firm": "Dymon Asia",
-"type": "greenhouse",
-"ref": "dymonasiacapitalsingaporepteltd"
-},
-{
-"firm": "Ebury",
-"type": "greenhouse",
-"ref": "ebury"
-},
-{
-"firm": "Eclipse Trading",
-"type": "greenhouse",
-"ref": "eclipsetrading"
-},
-{
-"firm": "EMERAM Capital Partners",
-"type": "personio",
-"ref": "emeram-capital-partners-gmbh"
-},
-{
-"firm": "Engineers Gate",
-"type": "greenhouse",
-"ref": "engineersgate"
-},
-{
-"firm": "ExodusPoint Capital Management",
-"type": "greenhouse",
-"ref": "exoduspoint"
-},
-{
-"firm": "FactSet",
-"type": "workday",
-"ref": "factset/wd108/FactSetCareers"
-},
-{
-"firm": "FalconX",
-"type": "greenhouse",
-"ref": "falconx"
-},
-{
-"firm": "Fidelity Investments",
-"type": "workday",
-"ref": "fmr/wd1/FidelityCareers"
-},
-{
-"firm": "Figma",
-"type": "greenhouse",
-"ref": "figma"
-},
-{
-"firm": "Fireblocks",
-"type": "greenhouse",
-"ref": "fireblocks"
-},
-{
-"firm": "Five Rings",
-"type": "greenhouse",
-"ref": "fiveringsllc"
-},
-{
-"firm": "Flexport",
-"type": "greenhouse",
-"ref": "flexport"
-},
-{
-"firm": "Flow Traders",
-"type": "greenhouse",
-"ref": "flowtraders"
-},
-{
-"firm": "Flowdesk",
-"type": "smartrecruiters",
-"ref": "flowdesk"
-},
-{
-"firm": "Frontier Economics",
-"type": "workday",
-"ref": "frontiereconomics/wd3/Frontier_Economics_Careers"
-},
-{
-"firm": "FTI Consulting",
-"type": "workday",
-"ref": "fticonsulting/wd108/FTIConsultingCareers"
-},
-{
-"firm": "G-Research",
-"type": "workday",
-"ref": "gresearch/wd103/G-Research"
-},
-{
-"firm": "Galaxy",
-"type": "greenhouse",
-"ref": "galaxydigitalservices"
-},
-{
-"firm": "Gartner",
-"type": "workday",
-"ref": "gartner/wd5/EXT"
-},
-{
-"firm": "General Atlantic",
-"type": "greenhouse",
-"ref": "gacampus"
-},
-{
-"firm": "General Atlantic",
-"type": "greenhouse",
-"ref": "generalatlantic"
-},
-{
-"firm": "Geneva Trading",
-"type": "greenhouse",
-"ref": "genevatrading"
-},
-{
-"firm": "Grant Thornton",
-"type": "oracle",
-"ref": "ehzq.fa.us2.oraclecloud.com/CX_1"
-},
-{
-"firm": "Graviton",
-"type": "greenhouse",
-"ref": "gravitonresearchcapital"
-},
-{
-"firm": "Guggenheim Securities",
-"type": "workday",
-"ref": "guggenheim/wd1/Guggenheim_Careers"
-},
-{
-"firm": "Guggenheim Securities",
-"type": "workday",
-"ref": "guggenheim/wd1/guggenheim_careers_campus"
-},
-{
-"firm": "Guidehouse",
-"type": "workday",
-"ref": "guidehouse/wd1/External"
-},
-{
-"firm": "Guidepoint",
-"type": "greenhouse",
-"ref": "guidepoint"
-},
-{
-"firm": "Gunvor",
-"type": "workday",
-"ref": "gunvor/wd3/Gunvor_Careers"
-},
-{
-"firm": "Hamilton Lane",
-"type": "workday",
-"ref": "hamiltonlane/wd108/Search"
-},
-{
-"firm": "HarbourVest Partners",
-"type": "workday",
-"ref": "harbourvest/wd5/HVP"
-},
-{
-"firm": "Hayfin Capital Management",
-"type": "workable",
-"ref": "hayfin-capital-management"
-},
-{
-"firm": "HelloFresh",
-"type": "greenhouse",
-"ref": "hellofresh"
-},
-{
-"firm": "Houlihan Lokey",
-"type": "workday",
-"ref": "hl/wd1/Campus"
-},
-{
-"firm": "Hudson River Trading",
-"type": "greenhouse",
-"ref": "wehrtyou"
-},
-{
-"firm": "IEX",
-"type": "greenhouse",
-"ref": "iex-interns"
-},
-{
-"firm": "IK Partners",
-"type": "recruitee",
-"ref": "ikpartners"
-},
-{
-"firm": "ING",
-"type": "workday",
-"ref": "ing/wd3/ICSGBLCOR"
-},
-{
-"firm": "Inizio Ignite",
-"type": "greenhouse",
-"ref": "ashfieldadvisory"
-},
-{
-"firm": "ION Group",
-"type": "lever",
-"ref": "ion"
-},
-{
-"firm": "iSAM",
-"type": "greenhouse",
-"ref": "isam"
-},
-{
-"firm": "Jane Street",
-"type": "greenhouse",
-"ref": "janestreet"
-},
-{
-"firm": "Julius Baer",
-"type": "workday",
-"ref": "juliusbaer/wd3/External"
-},
-{
-"firm": "Jump Trading",
-"type": "greenhouse",
-"ref": "jumptrading"
-},
-{
-"firm": "Keyrock",
-"type": "ashby",
-"ref": "keyrock"
-},
-{
-"firm": "Lazard",
-"type": "oracle",
-"ref": "icbpjb.fa.ocs.oraclecloud.com/LazardProfessionalCareers",
-"also": [
-"Lazard Asset Management"
-]
-},
-{
-"firm": "Ledger",
-"type": "ashby",
-"ref": "ledger"
-},
-{
-"firm": "Lendable",
-"type": "ashby",
-"ref": "lendable"
-},
-{
-"firm": "Lexington Partners",
-"type": "greenhouse",
-"ref": "lexingtonpartners"
-},
-{
-"firm": "Lincoln International",
-"type": "greenhouse",
-"ref": "lincolninternational"
-},
-{
-"firm": "LionTree",
-"type": "greenhouse",
-"ref": "liontree"
-},
-{
-"firm": "Lloyds Banking Group",
-"type": "workday",
-"ref": "lbg/wd3/LBG_Careers"
-},
-{
-"firm": "M&G",
-"type": "workday",
-"ref": "mgpru/wd3/mandgprudential"
-},
-{
-"firm": "Mako",
-"type": "greenhouse",
-"ref": "mako"
-},
-{
-"firm": "Man Group",
-"type": "greenhouse",
-"ref": "mangroup"
-},
-{
-"firm": "Man Group",
-"type": "workday",
-"ref": "mangroupplc/wd3/Man_Group_Careers"
-},
-{
-"firm": "MarketAxess",
-"type": "greenhouse",
-"ref": "marketaxesscorporation"
-},
-{
-"firm": "Marshall Wace",
-"type": "greenhouse",
-"ref": "mw-tech-grad"
-},
-{
-"firm": "Marshall Wace",
-"type": "greenhouse",
-"ref": "mwinternshipprogram"
-},
-{
-"firm": "Marshall Wace",
-"type": "greenhouse",
-"ref": "mwnaintern"
-},
-{
-"firm": "Mastercard",
-"type": "workday",
-"ref": "mastercard/wd1/CorporateCareers"
-},
-{
-"firm": "Maven Securities",
-"type": "greenhouse",
-"ref": "mavensecuritiesholdingltd"
-},
-{
-"firm": "Maven Securities",
-"type": "ashby",
-"ref": "maven"
-},
-{
-"firm": "Mercury",
-"type": "greenhouse",
-"ref": "mercury"
-},
-{
-"firm": "MFS",
-"type": "workday",
-"ref": "mfs/wd1/MFS-Careers"
-},
-{
-"firm": "Millennium",
-"type": "workable",
-"ref": "millennium-5"
-},
-{
-"firm": "Mirakl",
-"type": "greenhouse",
-"ref": "mirakl"
-},
-{
-"firm": "Mizuho",
-"type": "workday",
-"ref": "mizuhogroup/wd102/External"
-},
-{
-"firm": "Moelis",
-"type": "workday",
-"ref": "moelis/wd1/Experienced-Hires"
-},
-{
-"firm": "Mollie",
-"type": "ashby",
-"ref": "mollie"
-},
-{
-"firm": "Morgan Stanley",
-"type": "workday",
-"ref": "ms/wd5/External"
-},
-{
-"firm": "Morgan Stanley",
-"type": "successfactors",
-"ref": "careers.morganstanley.com.cn"
-},
-{
-"firm": "Moss",
-"type": "ashby",
-"ref": "moss"
-},
-{
-"firm": "MUFG",
-"type": "workday",
-"ref": "mufgub/wd3/MUFG-Careers"
-},
-{
-"firm": "Nomura",
-"type": "successfactors",
-"ref": "careers.nomura.com"
-},
-{
-"firm": "Nordea",
-"type": "successfactors",
-"ref": "careers.nordea.com"
-},
-{
-"firm": "Northern Trust",
-"type": "workday",
-"ref": "ntrs/wd1/northerntrust"
-},
-{
-"firm": "Notion",
-"type": "ashby",
-"ref": "notion"
-},
-{
-"firm": "Oak Hill Advisors",
-"type": "greenhouse",
-"ref": "oakhilladvisors"
-},
-{
-"firm": "OKX",
-"type": "greenhouse",
-"ref": "okx"
-},
-{
-"firm": "Old Mission",
-"type": "ashby",
-"ref": "old-mission-capital"
-},
-{
-"firm": "OMERS",
-"type": "workday",
-"ref": "omers/wd3/OMERS_External"
-},
-{
-"firm": "OpenAI",
-"type": "ashby",
-"ref": "openai"
-},
-{
-"firm": "Orbis",
-"type": "workday",
-"ref": "vhr-orbis/wd3/Orbis_Careers"
-},
-{
-"firm": "Orbis",
-"type": "successfactors",
-"ref": "jobs.orbis.de"
-},
-{
-"firm": "PA Consulting",
-"type": "smartrecruiters",
-"ref": "PAConsulting"
-},
-{
-"firm": "Palantir",
-"type": "smartrecruiters",
-"ref": "palantir"
-},
-{
-"firm": "Palantir",
-"type": "lever",
-"ref": "palantir"
-},
-{
-"firm": "Payoneer",
-"type": "greenhouse",
-"ref": "payoneer"
-},
-{
-"firm": "PayPal",
-"type": "workday",
-"ref": "paypal/wd1/jobs"
-},
-{
-"firm": "PDT Partners",
-"type": "greenhouse",
-"ref": "pdtpartners"
-},
-{
-"firm": "Pennylane",
-"type": "ashby",
-"ref": "pennylane"
-},
-{
-"firm": "Perplexity",
-"type": "ashby",
-"ref": "perplexity"
-},
-{
-"firm": "Pigment",
-"type": "lever",
-"ref": "pigment"
-},
-{
-"firm": "Piper Sandler",
-"type": "workday",
-"ref": "pipersandler/wd501/Piper_Sandler_Careers"
-},
-{
-"firm": "PJT Partners",
-"type": "workday",
-"ref": "pjtpartners/wd1/Careers"
-},
-{
-"firm": "PJT Partners",
-"type": "workday",
-"ref": "pjtpartners/wd1/Students"
-},
-{
-"firm": "Plaid",
-"type": "ashby",
-"ref": "plaid"
-},
-{
-"firm": "Point72",
-"type": "greenhouse",
-"ref": "point72"
-},
-{
-"firm": "PSP Investments",
-"type": "workday",
-"ref": "investpsp/wd3/psp_careers"
-},
-{
-"firm": "Qonto",
-"type": "ashby",
-"ref": "qonto"
-},
-{
-"firm": "Quadrature Capital",
-"type": "greenhouse",
-"ref": "quadraturecapital"
-},
-{
-"firm": "Qube Research & Technologies",
-"type": "greenhouse",
-"ref": "quberesearchandtechnologies"
-},
-{
-"firm": "Raine",
-"type": "lever",
-"ref": "raine"
-},
-{
-"firm": "Raisin",
-"type": "greenhouse",
-"ref": "raisin"
-},
-{
-"firm": "Ramp",
-"type": "greenhouse",
-"ref": "ramp"
-},
-{
-"firm": "Ramp",
-"type": "ashby",
-"ref": "ramp"
-},
-{
-"firm": "Raymond James",
-"type": "workday",
-"ref": "raymondjames/wd1/RaymondJamesCareers"
-},
-{
-"firm": "Raymond James",
-"type": "workday",
-"ref": "raymondjames/wd1/RaymondJamesEarlyCareers"
-},
-{
-"firm": "Ripple",
-"type": "greenhouse",
-"ref": "ripple"
-},
-{
-"firm": "Robinhood",
-"type": "greenhouse",
-"ref": "robin_hood"
-},
-{
-"firm": "Robinhood",
-"type": "greenhouse",
-"ref": "robinhood"
-},
-{
-"firm": "Roland Berger",
-"type": "smartrecruiters",
-"ref": "RolandBerger"
-},
-{
-"firm": "Rothschild & Co",
-"type": "workday",
-"ref": "rothschildandco/wd3/Rothschildandco_Lateral"
-},
-{
-"firm": "Rystad Energy",
-"type": "workable",
-"ref": "rystad-energy"
-},
-{
-"firm": "S&P Global",
-"type": "workday",
-"ref": "spgi/wd5/SPGI_Careers"
-},
-{
-"firm": "Scalable Capital",
-"type": "smartrecruiters",
-"ref": "ScalableGmbH"
-},
-{
-"firm": "Scalable Capital",
-"type": "workable",
-"ref": "scalable"
-},
-{
-"firm": "Scale AI",
-"type": "greenhouse",
-"ref": "scaleai"
-},
-{
-"firm": "Schroders",
-"type": "pinpoint",
-"ref": "schroders"
-},
-{
-"firm": "Schroders",
-"type": "oracle",
-"ref": "ekbq.fa.em2.oraclecloud.com/CX_2"
-},
-{
-"firm": "Scotiabank",
-"type": "successfactors",
-"ref": "jobs.scotiabank.com"
-},
-{
-"firm": "Selini Capital",
-"type": "greenhouse",
-"ref": "selinicapital"
-},
-{
-"firm": "Shell",
-"type": "workday",
-"ref": "shell/wd3/ShellCareers"
-},
-{
-"firm": "Soros Fund Management",
-"type": "greenhouse",
-"ref": "familyoffice"
-},
-{
-"firm": "Squarepoint Capital",
-"type": "greenhouse",
-"ref": "squarepointcapital"
-},
-{
-"firm": "Standard Bank",
-"type": "smartrecruiters",
-"ref": "StandardBankGroup"
-},
-{
-"firm": "Standard Bank",
-"type": "workday",
-"ref": "standard/wd1/Search"
-},
-{
-"firm": "Standard Chartered",
-"type": "successfactors",
-"ref": "jobs.standardchartered.com"
-},
-{
-"firm": "State Street",
-"type": "workday",
-"ref": "statestreet/wd1/Global"
-},
-{
-"firm": "StepStone Group",
-"type": "greenhouse",
-"ref": "stepstone"
-},
-{
-"firm": "Stifel",
-"type": "smartrecruiters",
-"ref": "stifel"
-},
-{
-"firm": "Stripe",
-"type": "greenhouse",
-"ref": "stripe"
-},
-{
-"firm": "SumUp",
-"type": "greenhouse",
-"ref": "sumup"
-},
-{
-"firm": "Temasek",
-"type": "successfactors",
-"ref": "jobs.temasek.com.sg"
-},
-{
-"firm": "Tencent",
-"type": "workday",
-"ref": "tencent/wd1/Tencent_Careers"
-},
-{
-"firm": "Teneo",
-"type": "greenhouse",
-"ref": "teneolinkedin"
-},
-{
-"firm": "Teza Technologies",
-"type": "ashby",
-"ref": "teza-technologies"
-},
-{
-"firm": "The Brattle Group",
-"type": "greenhouse",
-"ref": "thebrattlegroup"
-},
-{
-"firm": "Third Bridge",
-"type": "smartrecruiters",
-"ref": "ThirdBridge"
-},
-{
-"firm": "Third Bridge",
-"type": "greenhouse",
-"ref": "thirdbridge"
-},
-{
-"firm": "Thunes",
-"type": "greenhouse",
-"ref": "thunes"
-},
-{
-"firm": "Tower Research Capital",
-"type": "greenhouse",
-"ref": "towerresearchcapital"
-},
-{
-"firm": "TP ICAP",
-"type": "workday",
-"ref": "tp/wd107/TP-ICAP"
-},
-{
-"firm": "TPG",
-"type": "greenhouse",
-"ref": "tpgcareers"
-},
-{
-"firm": "Trading 212",
-"type": "ashby",
-"ref": "trading212"
-},
-{
-"firm": "TransMarket Group",
-"type": "greenhouse",
-"ref": "transmarketgroup"
-},
-{
-"firm": "Trexquant",
-"type": "workable",
-"ref": "trexquant"
-},
-{
-"firm": "Uber",
-"type": "smartrecruiters",
-"ref": "uber"
-},
-{
-"firm": "Uber",
-"type": "oracle",
-"ref": "iaziqy.fa.ocs.oraclecloud.com/UberCareers"
-},
-{
-"firm": "Upvest",
-"type": "ashby",
-"ref": "upvest"
-},
-{
-"firm": "Vanguard",
-"type": "workday",
-"ref": "vanguard/wd5/vanguard_external"
-},
-{
-"firm": "Viking Global Investors",
-"type": "greenhouse",
-"ref": "vikingglobalinvestors"
-},
-{
-"firm": "Virtu Financial",
-"type": "greenhouse",
-"ref": "virtu"
-},
-{
-"firm": "Visa",
-"type": "workday",
-"ref": "visa/wd5/Visa"
-},
-{
-"firm": "Warburg Pincus",
-"type": "greenhouse",
-"ref": "warburgpincusllc"
-},
-{
-"firm": "Wells Fargo",
-"type": "workday",
-"ref": "wf/wd1/WellsFargoJobs"
-},
-{
-"firm": "William Blair",
-"type": "greenhouse",
-"ref": "williamblair"
-},
-{
-"firm": "Wincent",
-"type": "ashby",
-"ref": "wincent"
-},
-{
-"firm": "Wintermute",
-"type": "lever",
-"ref": "wintermute-trading"
-},
-{
-"firm": "Winton",
-"type": "greenhouse",
-"ref": "winton"
-},
-{
-"firm": "Wise",
-"type": "smartrecruiters",
-"ref": "Wise"
-},
-{
-"firm": "Wise",
-"type": "greenhouse",
-"ref": "wise"
-},
-{
-"firm": "Wolt",
-"type": "greenhouse",
-"ref": "woltisrael"
-},
-{
-"firm": "Wood Mackenzie",
-"type": "workday",
-"ref": "woodmac/wd3/woodmaccareers"
-},
-{
-"firm": "WorldQuant",
-"type": "greenhouse",
-"ref": "worldquant"
-},
-{
-"firm": "Xantium",
-"type": "greenhouse",
-"ref": "xantium"
-},
-{
-"firm": "XTX Markets",
-"type": "greenhouse",
-"ref": "xtxmarketstechnologies"
-},
-{
-"firm": "UiPath",
-"type": "ashby",
-"ref": "uipath"
-},
-{
-"firm": "Satispay",
-"type": "ashby",
-"ref": "satispay"
-},
-{
-"firm": "Scalapay",
-"type": "greenhouse",
-"ref": "scalapaysrl"
-},
-{
-"firm": "Euronext (Borsa Italiana)",
-"type": "workday",
-"ref": "hrhub/wd3/Euronext_Career_Page"
-},
-{
-"firm": "Marex",
-"type": "breezy",
-"ref": "marex"
-},
-{
-"firm": "Moneyfarm",
-"type": "workable",
-"ref": "moneyfarm"
-},
-{
-"firm": "Crypto.com",
-"type": "lever",
-"ref": "crypto"
-},
-{
-"firm": "TravelPerk",
-"type": "pinpoint",
-"ref": "travelperk"
-},
-{
-"firm": "Typeform",
-"type": "greenhouse",
-"ref": "typeform"
-},
-{
-"firm": "Monzo",
-"type": "greenhouse",
-"ref": "monzo"
-},
-{
-"firm": "Starling Bank",
-"type": "workable",
-"ref": "starling-bank"
-},
-{
-"firm": "N26",
-"type": "greenhouse",
-"ref": "n26"
-},
-{
-"firm": "Trade Republic",
-"type": "greenhouse",
-"ref": "traderepublicbank"
-},
-{
-"firm": "Partners Group",
-"type": "successfactors",
-"ref": "jobs.partnersgroup.com"
-},
-{
-"firm": "Pleo",
-"type": "ashby",
-"ref": "pleo"
-},
-{
-"firm": "Triton Partners",
-"type": "workday",
-"ref": "tritonpartners/wd3/External"
-},
-{
-"firm": "Alpha FMC",
-"type": "greenhouse",
-"ref": "alphafmc"
-},
-{
-"firm": "Battery Ventures",
-"type": "greenhouse",
-"ref": "batteryventures"
-},
-{
-"firm": "Financial Technology Partners",
-"type": "greenhouse",
-"ref": "financialtechnologypartners"
-},
-{
-"firm": "Forvis Mazars",
-"type": "greenhouse",
-"ref": "forvismazars"
-},
-{
-"firm": "GSA Capital",
-"type": "greenhouse",
-"ref": "gsacapital"
-},
-{
-"firm": "Insight Partners",
-"type": "greenhouse",
-"ref": "insight"
-},
-{
-"firm": "Orchard Global",
-"type": "greenhouse",
-"ref": "orchard"
-},
-{
-"firm": "Quantbot Technologies",
-"type": "greenhouse",
-"ref": "quantbot-technologies"
-},
-{
-"firm": "Amber Group",
-"type": "lever",
-"ref": "ambergroup"
-},
-{
-"firm": "Oliver Wyman",
-"type": "lever",
-"ref": "oliverwyman"
-},
-{
-"firm": "Apollo Global Management",
-"type": "ashby",
-"ref": "apollo"
-},
-{
-"firm": "Orchard Global",
-"type": "ashby",
-"ref": "orchard"
-},
-{
-"firm": "Graviton",
-"type": "smartrecruiters",
-"ref": "graviton"
-},
-{
-"firm": "Legal & General",
-"type": "smartrecruiters",
-"ref": "legalandgeneral"
-},
-{
-"firm": "StepStone Group",
-"type": "smartrecruiters",
-"ref": "stepstonegroup"
-},
-{
-"firm": "TP ICAP",
-"type": "smartrecruiters",
-"ref": "tpicap"
-},
-{
-"firm": "Aberdeen Group",
-"type": "workday",
-"ref": "abrdn/wd3/abrdn"
-},
-{
-"firm": "Aberdeen Group",
-"type": "workday",
-"ref": "abrdn/wd3/AberdeenEarlyCareer"
-},
-{
-"firm": "Accuracy",
-"type": "page",
-"ref": "https://www.accuracy.com/careers/why-choose-us/ https://www.accuracy.com/careers/joining-accuracy/"
-},
-{
-"firm": "AIMCo",
-"type": "workday",
-"ref": "aimco/wd10/AIMCoCareers"
-},
-{
-"firm": "Albourne Partners",
-"type": "page",
-"ref": "https://www.albourne.com/albourne/careers https://www.albourne.com https://www.albourne.com/albourne/team https://www.albourne.com/albourne/openprotocol"
-},
-{
-"firm": "Algebris",
-"type": "page",
-"ref": "https://www.algebris.com/careers/ https://www.algebris.com/market-views/the-algebris-view-financials-opportunities-for-active-stock-pickers/ https://www.algebris.com/market-views/global-credit-bullets-central-banks-diverging-paths-and-broadening-opportunities/ https://www.algebris.com/category/policy-research/"
-},
-{
-"firm": "Amazon",
-"type": "page",
-"ref": "https://www.amazon.jobs"
-},
-{
-"firm": "American Express",
-"type": "page",
-"ref": "https://americanexpress.com/en-us/careers https://americanexpress.com/en-us/careers https://careers.americanexpress.com/?inav=footer_careers https://careers.americanexpress.com/en/sites/CX_1/my-profile/sign-in"
-},
-{
-"firm": "AmplifyME",
-"type": "page",
-"ref": "https://amplifyme.com/blog/tag/careers https://amplifyme.com/blog/early-careers-hiring-in-2027 https://amplifyme.com/blog/dare-bianca-sabatini-early-careers-manager https://amplifyme.com/blog/london-summer-internship-in-markets-banking-quant"
-},
-{
-"firm": "Antin Infrastructure Partners",
-"type": "teamtailor",
-"ref": "antininfrastructurepartners-1655458195"
-},
-{
-"firm": "Arbuthnot Latham",
-"type": "page",
-"ref": "https://careers.arbuthnotlatham.co.uk/ https://arbuthnotlatham.co.uk/meet-our-people https://careers.arbuthnotlatham.co.uk/working-for-us/early-careers.aspx https://careers.arbuthnotlatham.co.uk/working-for-us"
-},
-{
-"firm": "Baird",
-"type": "page",
-"ref": "http://www.bairdcareers.com/ https://www.bairdcareers.com/ https://www.bairdwealth.com/careers-and-more/retailinvestor/ http://www.bairdcareers.com/internships/"
-},
-{
-"firm": "Balyasny Asset Management",
-"type": "page",
-"ref": "https://www.bamfunds.com/careers https://www.bamfunds.com/careers/internships https://www.bamfunds.com/careers/early-career https://www.bamfunds.com/news-and-insights/from-intern-to-full-time-engineer"
-},
-{
-"firm": "Bending Spoons",
-"type": "page",
-"ref": "https://bendingspoons.com/careers https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=home&utm_content=footer_link https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=home&utm_content=prefooter_CTA https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=careers&utm_content=nav_link"
-},
-{
-"firm": "Berenberg",
-"type": "page",
-"ref": "https://careers.berenberg.com/de https://careers.berenberg.com/de/early-careers/ausbildung https://careers.berenberg.com/de/early-careers/duales-studium https://careers.berenberg.com/de/early-careers/praktikumsmoglichkeiten/summer-internship-programm"
-},
-{
-"firm": "BlueOrchard",
-"type": "page",
-"ref": "https://www.blueorchard.com/careers/ https://blueorchard.bamboohr.com/careers/300"
-},
-{
-"firm": "Caledonia Investments",
-"type": "page",
-"ref": "https://www.caledonia.com/about/our-people/ https://www.caledonia.com/about/our-intern-programme/ https://www.caledonia.com/news-views/latest-external-research/"
-},
-{
-"firm": "Campbell Lutyens",
-"type": "page",
-"ref": "https://www.lazard.com/careers/ https://www.lazard.com/careers/inside-lazard/ https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardProfessionalCareers https://www.lazard.com/research-insights/"
-},
-{
-"firm": "Centerview Partners",
-"type": "page",
-"ref": "https://www.centerviewpartners.com/careers https://www.prnewswire.com/news-releases/vault-releases-2026-rankings-of-best-investment-banking-firms-to-work-for-302808182.html https://www.prnewswire.com/news-releases/business-technology-latest-news/internet-technology-list/ https://www.prnewswire.com/news-releases/consumer-technology-latest-news/cloud-computing-internet-of-things-list/"
-},
-{
-"firm": "CITIC CLSA",
-"type": "workday",
-"ref": "citicclsa/wd3/External"
-},
-{
-"firm": "Clayton, Dubilier & Rice",
-"type": "page",
-"ref": "https://www.cdr.com/working-at-cdr https://www.cdr.com/job-applicant-privacy-notice"
-},
-{
-"firm": "Climate Investment",
-"type": "page",
-"ref": "https://www.climateinvestment.com/about-us https://www.climateinvestment.com/about-us/careers https://jobs.climateinvestment.com/companies"
-},
-{
-"firm": "Corient",
-"type": "workday",
-"ref": "ci/wd3/CORIENT_EXTERNAL_CAREER-SITE"
-},
-{
-"firm": "Crédit Agricole",
-"type": "page",
-"ref": "https://www.ca-cib.com/en/career https://www.ca-cib.com/en/careers/why-join-us https://jobs.ca-cib.com/homepage.aspx?LCID=2057 https://www.ca-cib.com/en/about-us/compliance-rules/reliance-international-dealer-exemption-canada-securities-business"
-},
-{
-"firm": "CVC",
-"type": "page",
-"ref": "https://www.cvc.com/about/our-people/ https://www.cvc.com/about/working-at-cvc/ https://www.cvc.com/strategies/strategic-opportunities/ https://www.cvc.com/media/news/2026/cdn77-agrees-partnership-with-cvc-for-the-next-stage-of-its-infrastructure-growth/"
-},
-{
-"firm": "D. E. Shaw",
-"type": "page",
-"ref": "https://www.deshaw.com/careers https://www.deshaw.com/careers/benefits https://www.deshaw.com/careers/internships https://www.deshaw.com/careers/internal-communications-associate-5902"
-},
-{
-"firm": "Dare",
-"type": "page",
-"ref": "https://www.dare.global/careers/ https://careers.dare.global/"
-},
-{
-"firm": "Davidson Kempner Capital Management",
-"type": "page",
-"ref": "https://www.davidsonkempner.com/careers https://www.davidsonkempner.com/people https://job-boards.greenhouse.io/1456754456yhgbhfg/jobs/6757249002?gh_src=03e8b4102us https://www.davidsonkempner.com/people?department=research"
-},
-{
-"firm": "Deel",
-"type": "page",
-"ref": "https://deel.com/careers/ https://deel.com/job-description-templates/ https://deel.com/solutions/open-api/ https://deel.com/job-description-templates/scrum-master"
-},
-{
-"firm": "Deutsche Beteiligungs AG",
-"type": "page",
-"ref": "https://www.dbag.com/careers/ https://www.dbag.com/newsroom/detail/exploit-new-opportunities/ https://www.dbag.com/shareholder-relations/corporate-governance/internal-regulations-for-the-supervisory-board/ https://dbag.careers.hibob.com/jobs"
-},
-{
-"firm": "EDF Trading",
-"type": "workday",
-"ref": "edftrading/wd1/EDFTrading"
-},
-{
-"firm": "EQT",
-"type": "greenhouse",
-"ref": "eqtpartners"
-},
-{
-"firm": "Equiteq",
-"type": "page",
-"ref": "https://www.equiteq.com/careers https://www.equiteq.com/careers/students-graduates https://www.equiteq.com/careers/experienced-professionals https://equiteq.careers.hibob.com/jobs"
-},
-{
-"firm": "Equitix",
-"type": "page",
-"ref": "https://equitix.com/about/careers/"
-},
-{
-"firm": "Evercore",
-"type": "talnet",
-"ref": "evercore.tal.net/brand-5"
-},
-{
-"firm": "Evercore",
-"type": "talnet",
-"ref": "evercore.tal.net/brand-4"
-},
-{
-"firm": "Evercore",
-"type": "talnet",
-"ref": "evercore.tal.net/brand-6"
-},
-{
-"firm": "Fitch Ratings",
-"type": "page",
-"ref": "https://careers.fitch.group https://www.fitch.group/careers https://careers.fitch.group/go/View-All-Jobs/8883701/ https://careers.fitch.group/content/Early-Talent/?locale=en_US"
-},
-{
-"firm": "GP Bullhound",
-"type": "page",
-"ref": "https://www.gpbullhound.com/careers/ https://www.gpbullhound.com/jobs/"
-},
-{
-"firm": "Greenhill",
-"type": "page",
-"ref": "https://www.greenhill.com/americas/careers https://www.greenhill.com/americas/who-we-are/our-people https://www.greenhill.com/americas/banking/mizuho-greenhill-international-presence https://www.greenhill.com/americas/research"
-},
-{
-"firm": "Harris Williams",
-"type": "workday",
-"ref": "pnc/wd5/HarrisWilliams"
-},
-{
-"firm": "Hellman & Friedman",
-"type": "page",
-"ref": "https://hf.com/meet-the-hf-team/ https://www.hf.com/meet-the-hf-team/"
-},
-{
-"firm": "Hg",
-"type": "page",
-"ref": "https://www.hgcapital.com/people"
-},
-{
-"firm": "HSBC",
-"type": "page",
-"ref": "https://www.hsbc.com/careers https://www.hsbc.com/careers/find-a-job https://www.hsbc.com/careers/life-at-hsbc https://www.hsbc.com/who-we-are/hsbc-and-digital/hsbc-patents-and-research-papers"
-},
-{
-"firm": "IBM",
-"type": "page",
-"ref": "https://ibm.com/careers https://ibm.com/careers https://www.ibm.com/careers/blog https://www.ibm.com/careers/areas"
-},
-{
-"firm": "ICE",
-"type": "page",
-"ref": "https://www.ice.com/careers https://www.ice.com/careers/intern"
-},
-{
-"firm": "IMC Trading",
-"type": "greenhouse",
-"ref": "imc"
-},
-{
-"firm": "InfraRed Capital Partners",
-"type": "page",
-"ref": "https://www.ircp.com/talent/early-careers/ https://www.ircp.com/talent/ https://www.ircp.com/talent/job-vacancies/"
-},
-{
-"firm": "Inverto",
-"type": "page",
-"ref": "https://inverto.com/en/careers/ https://inverto.com/en/careers/blog/ https://inverto.com/en/careers/faqs/ https://inverto.com/en/careers/career-opportunities/"
-},
-{
-"firm": "Investindustrial",
-"type": "page",
-"ref": "https://www.investindustrial.com/who-we-are/People-1.html"
-},
-{
-"firm": "IQT",
-"type": "page",
-"ref": "https://www.iqt.org/careers"
-},
-{
-"firm": "Jain Global",
-"type": "workday",
-"ref": "jainglobal/wd5/LinkedInCareerSite"
-},
-{
-"firm": "Jefferies",
-"type": "talnet",
-"ref": "jefferies.tal.net/brand-4"
-},
-{
-"firm": "Kearney",
-"type": "workday",
-"ref": "kearney/wd504/External"
-},
-{
-"firm": "King Street Capital Management",
-"type": "page",
-"ref": "https://www.kingstreet.com/Culture_Careers"
-},
-{
-"firm": "KKR",
-"type": "page",
-"ref": "https://www.kkr.com/careers https://www.kkr.com/careers/citizenship https://www.kkr.com/careers/student-careers https://www.kkr.com/careers/student-careers/student-career-opportunities"
-},
-{
-"firm": "Korn Ferry",
-"type": "talnet",
-"ref": "kornferry.tal.net/brand-4"
-},
-{
-"firm": "Kroll",
-"type": "page",
-"ref": "https://careers.kroll.com/en https://careers.kroll.com/en/listing-page?keyword=&location=&experiencelevel=EarlyCareers https://careers.kroll.com/listing-page?keyword=&location="
-},
-{
-"firm": "L'Oréal",
-"type": "page",
-"ref": "https://careers.loreal.com https://careers.loreal.com https://careers.loreal.com/ https://careers.loreal.com/en"
-},
-{
-"firm": "LaSalle",
-"type": "workday",
-"ref": "jll/wd1/lasallecareers"
-},
-{
-"firm": "Livingstone Partners",
-"type": "page",
-"ref": "https://livingstonepartners.com/en/about-us/work-at-livingstone/ https://livingstonepartners.com/en/insights/agricultural-automation-ma/ https://livingstonepartners.com/en/services/ma-sell-side/ https://livingstonepartners.com/en/position/investment-banking-summer-analyst/"
-},
-{
-"firm": "LMR Partners",
-"type": "page",
-"ref": "https://www.lmrpartners.com/careers"
-},
-{
-"firm": "Macquarie",
-"type": "page",
-"ref": "https://www.macquarie.com/careers.html https://recruitment.macquarie.com/careers https://www.macquarie.com/nl/en/careers.html https://www.macquarie.com/fr/en/careers/graduates-and-interns.html"
-},
-{
-"firm": "Moody's",
-"type": "page",
-"ref": "https://careers.moodys.com/ https://careers.moodys.com/en/early-careers https://careers.moodys.com/en/category/early-career-opportunities-and-programs-jobs/49841/9442032/1 https://careers.moodys.com/en/saved-jobs"
-},
-{
-"firm": "NatWest Markets",
-"type": "page",
-"ref": "https://www.natwestgroup.com/careers-at-natwest-group.html https://www.natwestgroup.com/who-we-are/working-at-natwest-group.html https://www.natwestgroup.com/who-we-are/working-at-natwest-group/health-and-safety.html https://www.natwestgroup.com/who-we-are/our-brands/rbs-international.html"
-},
-{
-"firm": "Oliver Wyman",
-"type": "workday",
-"ref": "mmc/wd1/MMC",
-"also": [
-"NERA Economic Consulting"
-]
-},
-{
-"firm": "Norges Bank",
-"type": "page",
-"ref": "https://www.nbim.no/en/about-us/career/ https://www.nbim.no/en/about-us/career/graduate-programme/ https://www.nbim.no/en/about-us/career/summer-internship/ https://www.nbim.no/en/about-us/career/people-culture-and-diversity/meet-our-people/meet-our-former-summer-interns/"
-},
-{
-"firm": "Oxera",
-"type": "teamtailor",
-"ref": "oxera"
-},
-{
-"firm": "P&G",
-"type": "page",
-"ref": "https://www.pgcareers.com https://www.pgcareers.com/ https://www.pgcareers.com/eu/en https://www.pgcareers.com/eu/search-results"
-},
-{
-"firm": "Panmure Liberum",
-"type": "page",
-"ref": "https://www.panmureliberum.com/careers https://www.panmureliberum.com/careers/ https://www.panmureliberum.com/people https://research.panmureliberum.com/"
-},
-{
-"firm": "Permira",
-"type": "page",
-"ref": "https://www.permira.com/people https://www.permira.com/people/meet-our-people https://www.permira.com/people/life-at-permira"
-},
-{
-"firm": "PGIM",
-"type": "page",
-"ref": "https://www.pgim.com/us/en/institutional/about/careers https://www.pgim.com/content/pgim/us/en/institutional/about/careers https://www.pgim.com/us/en/institutional/insights/markets-in-motion/fed-debate-heats-up-amid-resilient-jobs-growth https://www.pgim.com/us/en/institutional/investments/strategies/equity/quantitative-equity/international-equity-eafe"
-},
-{
-"firm": "PIMCO",
-"type": "workday",
-"ref": "pimco/wd1/pimco-careers"
-},
-{
-"firm": "Plural Strategy",
-"type": "greenhouse",
-"ref": "pluralstrategygroup"
-},
-{
-"firm": "Principal Asset Management",
-"type": "page",
-"ref": "https://www.principal.com/about-us/careers https://www.principal.com/about-us/careers/principal-financial-network"
-},
-{
-"firm": "Record Financial Group",
-"type": "page",
-"ref": "https://recordfg.com/careers/ https://recordfg.com/sustainability/our-people/"
-},
-{
-"firm": "Redburn",
-"type": "page",
-"ref": "https://www.redburnatlantic.com/en/careers/ https://www.redburnatlantic.com/en/careers/working-here/ https://www.redburnatlantic.com/en/careers/colleague-stories/ https://www.redburnatlantic.com/en/asset-management/open-architecture/"
-},
-{
-"firm": "Rede Partners",
-"type": "page",
-"ref": "https://www.rede-partners.com/people"
-},
-{
-"firm": "Rokos Capital Management",
-"type": "page",
-"ref": "https://www.rokoscapital.com/careers https://www.rokoscapital.com"
-},
-{
-"firm": "Schonfeld Strategic Advisors",
-"type": "greenhouse",
-"ref": "schonfeld"
-},
-{
-"firm": "Sculptor Capital Management",
-"type": "workday",
-"ref": "sculptor/wd12/Sculptor_External_Career_Site"
-},
-{
-"firm": "Silver Lake",
-"type": "page",
-"ref": "https://www.silverlake.com/people/"
-},
-{
-"firm": "Silver Point Capital",
-"type": "page",
-"ref": "https://www.silverpointcapital.com/careers/ https://www.silverpointcapital.com/our-strategies/credit-market-opportunities/ https://www.silverpointcapital.com/privacy-notice-for-job-applicants-and-employees/"
-},
-{
-"firm": "Sixth Street",
-"type": "workday",
-"ref": "sixthstreet/wd1/sixthstreetcareers"
-},
-{
-"firm": "Société Générale",
-"type": "oracle",
-"ref": "fa-erng-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
-},
-{
-"firm": "St James's Place",
-"type": "page",
-"ref": "https://sjp.co.uk/careers/ https://clientsites.sanctuarygraduates.co.uk/sjp2026/?ref=SJPWebsite https://sjp.co.uk/careers/students-and-graduates/ https://sjp.co.uk/careers/students-and-graduates/internships/"
-},
-{
-"firm": "Summa Equity",
-"type": "page",
-"ref": "https://summaequity.com/company/career/ https://summaequity.com/company/careers/ https://summaequity.com/strategy/active-ownership/ https://summaequity.com/company/internship/"
-},
-{
-"firm": "Susquehanna International Group",
-"type": "page",
-"ref": "https://www.sig.com/careers/ https://www.sig.com/careers/quant/ https://www.sig.com/careers/interns-co-ops/"
-},
-{
-"firm": "TD Securities",
-"type": "workday",
-"ref": "td/wd3/TD_Bank_Careers"
-},
-{
-"firm": "TikTok",
-"type": "page",
-"ref": "https://careers.tiktok.com?lang=en https://lifeattiktok.com/earlycareers https://careers.tiktok.com/position/application https://careers.tiktok.com/earlycareers"
-},
-{
-"firm": "Trill Impact",
-"type": "page",
-"ref": "https://www.trillimpact.com/career https://www.trillimpact.com/buyout-internship-sthlm https://www.trillimpact.com/buyout-internship"
-},
-{
-"firm": "Two Sigma",
-"type": "page",
-"ref": "https://careers.twosigma.com https://careers.twosigma.com/ https://www.twosigma.com/careers/ https://careers.twosigma.com/careers/InternshipsAndEarlyCareers"
-},
-{
-"firm": "Verition Fund Management",
-"type": "greenhouse",
-"ref": "veritiongroupllc"
-},
-{
-"firm": "Verition Fund Management",
-"type": "greenhouse",
-"ref": "veritiongroupllcinternships"
-},
-{
-"firm": "Waterland Private Equity",
-"type": "page",
-"ref": "https://www.waterlandpe.com/careers/ https://www.waterlandpe.com/about-us/people/ https://www.waterlandpe.com/career/3-3-private-equity-internship/ https://www.waterlandpe.com/career/stage-paris/"
-},
-{
-"firm": "Zeus Capital",
-"type": "page",
-"ref": "https://zeuscapital.co.uk/about-us/careers/ https://zeuscapital.co.uk/news/zeus-launches-fund/ https://zeuscapital.co.uk/news/zeus-2027-internship/ https://zeuscapital.co.uk/equities/"
-},
-{
-"firm": "ZS",
-"type": "page",
-"ref": "https://zs.com/careers https://jobs.zs.com/all/jobs https://zs.com/careers/events https://zs.com/capabilities/research-and-development"
-},
-{
-"firm": "BRD",
-"type": "page",
-"ref": "https://www.brd.ro/cariere https://careers.societegenerale.com/en https://www.brd.ro/despre-brd/cariere/dezvolta-te/stagii-brd https://www.brd.ro/persoane-fizice/carduri-si-conturi/transferuri/transferuri-nationale-si-internationale"
-},
-{
-"firm": "National Bank of Romania",
-"type": "page",
-"ref": "https://www.bnr.ro/24208-zilele-carierei-in-bnr https://www.bnr.ro/1203-proces-de-recrutare-si-selectie https://www.bnr.ro/1219-relatii-internationale https://www.bnr.ro/1224-organisme-internationale"
-},
-{
-"firm": "Bucharest Stock Exchange",
-"type": "page",
-"ref": "https://www.bvb.ro/AboutUs/Careers https://www.bvb.ro/AboutUs/InternationalRelations https://www.bvb.ro/FinancialInstruments/Markets/AdvancedSearch https://www.bvb.ro/AboutUs/VacantPositions"
-},
-{
-"firm": "Libra Internet Bank",
-"type": "page",
-"ref": "https://www.librabank.ro/Cariere https://www.librabank.ro/info-cariere https://www.librabank.ro/Cariere?utm_source=LB&utm_medium=online-box-hp&utm_term=link&utm_content=box-hp&utm_campaign=joburi-hp https://www.librabank.ro/rapoarte-Libra-Internet-Bank"
-},
-{
-"firm": "BRK Financial Group",
-"type": "page",
-"ref": "https://www.brk.ro/despre-noi/cariere/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/avantaje-online-intern/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/comisioane-online-intern/"
-},
-{
-"firm": "TradeVille",
-"type": "page",
-"ref": "https://tradeville.ro/cariere"
-},
-{
-"firm": "GapMinder",
-"type": "page",
-"ref": "https://gapminder.vc/hiring-in-the-age-of-ai-why-scaling-a-company-no-longer-means-hiring-more-people/ https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces"
-},
-{
-"firm": "Banco BPM",
-"type": "page",
-"ref": "https://gruppo.bancobpm.it/lavora-con-noi/ https://gruppo.bancobpm.it/persone-e-valori/lavora-con-noi/curriculum/"
-},
-{
-"firm": "BPER",
-"type": "oracle",
-"ref": "fa-ewnv-saasfaprod1.fa.ocs.oraclecloud.com/BPER-Lavora-Con-Noi"
-},
-{
-"firm": "FinecoBank",
-"type": "page",
-"ref": "https://about.finecobank.com/it/careers/"
-},
-{
-"firm": "Azimut",
-"type": "page",
-"ref": "https://www.azimut-group.com/careers https://www.azimut-group.com/international-presence"
-},
-{
-"firm": "Equita",
-"type": "page",
-"ref": "https://www.equita.eu/it/careers.html https://www.equita.eu/it/investor-relations/internal-dealing.html https://www.equita.eu/it/equity-research-area/index.html"
-},
-{
-"firm": "Cassa Depositi e Prestiti",
-"type": "page",
-"ref": "https://www.cdp.it/pages/it/lavora-con-noi/ https://www.cdp.it/pages/it/news/analisi-e-scenari/pubblicazioni/sfide-e-opportunita-per-la-navalmeccanica-italiana-nel-nuovo-scenario-globale?contentId=TNK181542"
-},
-{
-"firm": "Eurizon",
-"type": "page",
-"ref": "https://www.eurizoncapital.com/it-IT/chi-siamo/lavora-con-noi https://www.eurizoncapital.com/it-IT/analisi-mercati/investimenti-in-europa-opportunita-e-asset-class"
-},
-{
-"firm": "Exor",
-"type": "page",
-"ref": "https://www.exor.com/pages/exor/governance/management"
-},
-{
-"firm": "Conio",
-"type": "page",
-"ref": "https://www.conio.com/en/jobs https://www.conio.com/en/jobs/open-positions https://www.conio.com/en/jobs/open-positions/cybersecurity-engineer https://www.conio.com/en/jobs/open-positions/compliance-specialist"
-},
-{
-"firm": "Young Platform",
-"type": "page",
-"ref": "https://www.youngplatform.com/en/jobs/"
-},
-{
-"firm": "Banca Sella",
-"type": "workday",
-"ref": "sellagroup/wd3/ID01"
-},
-{
-"firm": "Banca Akros",
-"type": "page",
-"ref": "https://www.bancaakros.it/lavora-con-noi/ https://www.bancaakros.it/in-primo-piano/comunicazioni-corporate/comunicati-stampa/insieme-ogni-sfida-e-unopportunita-la-nuova-immagine-di-banca-akros/ https://www.bancaakros.it/la-nostra-offerta/research/ https://www.bancaakros.it/la-nostra-offerta/research/sponsored-research/"
-},
-{
-"firm": "Intermonte",
-"type": "page",
-"ref": "https://intermonte.it/it/chi-siamo/key-people/management.html https://intermonte.it/static/upload/co0/co001-012-codice-interno-comportamento_def.pdf"
-},
-{
-"firm": "Eni",
-"type": "oracle",
-"ref": "fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com/CX_1004"
-},
-{
-"firm": "Enel",
-"type": "page",
-"ref": "https://www.enel.com/careers/teams https://jobs.enel.com/en_US/careers https://www.enel.com/careers/culture https://jobs.enel.com/en_US/careers/Students"
-},
-{
-"firm": "A2A",
-"type": "oracle",
-"ref": "hdeh.fa.em3.oraclecloud.com/CX_1"
-},
-{
-"firm": "CaixaBank",
-"type": "page",
-"ref": "https://caixabankcareers.com/ https://caixabankcareers.com/?locale=es_ES https://caixabankcareers.com/search/?q=&locationsearch= https://caixabankcareers.com/search/"
-},
-{
-"firm": "iBanFirst",
-"type": "page",
-"ref": "https://ibanfirst.com/careers https://ibanfirst.com/solutions/industries/manage-international-investments https://ibanfirst.com/platform/international-payment-tracking"
-},
-{
-"firm": "GVC Gaesco",
-"type": "page",
-"ref": "https://gvcgaesco.es/es/trabaje-con-nosotros"
-},
-{
-"firm": "Nauta",
-"type": "page",
-"ref": "https://www.nautacapital.com/careers http://eepurl.com/duawyD"
-},
-{
-"firm": "Suma Capital",
-"type": "page",
-"ref": "https://sumacapital.com/talento/ https://sumacapital.com/wp-content/uploads/2025/10/Protocolo-Sistema-Interno-de-Informacion_v5-23102025.pdf"
-},
-{
-"firm": "Glovo",
-"type": "page",
-"ref": "https://jobs.glovoapp.com https://careers.glovoapp.com/saved-jobs/ https://careers.glovoapp.com/jobs-at-glovo/"
-},
-{
-"firm": "Factorial",
-"type": "page",
-"ref": "https://careers.factorialhr.com https://careers.factorialhr.com/ https://careers.factorialhr.com/complaints https://factorialhr.com/internal-information-system-and-defense-of-the-informant"
-},
-{
-"firm": "RSM",
-"type": "page",
-"ref": "https://www.rsmuk.com/careers/early-careers https://www.rsmuk.com/careers/jobs?type=searchbox&filter.role-type=job-type:school-leaver,job-type:work-experience,job-type:placement,job-type:graduate,job-type:internship https://www.rsmuk.com/careers/early-careers/graduates https://www.rsmuk.com/careers/early-careers/internships-and-placements"
-},
-{
-"firm": "Allianz",
-"type": "page",
-"ref": "https://careers.allianz.com https://careers.allianz.com/ https://careers.allianz.com/search-results"
-},
-{
-"firm": "Amundi",
-"type": "page",
-"ref": "https://amundi.com/join-us https://amundi.com/our-people https://amundi.com/our-job-board https://amundi.com/our-student-experience-amundi"
-},
-{
-"firm": "Rabobank",
-"type": "page",
-"ref": "https://www.rabobank.jobs https://www.rabobank.jobs https://www.rabobank.jobs/en/faq/ https://www.rabobank.jobs/en/contact/"
-},
-{
-"firm": "Tikehau Capital",
-"type": "page",
-"ref": "https://www.tikehaucapital.com/en/careers https://www.tikehaucapital.com/en/careers/work-at-tikehau https://tikehau-capital-career.talentview.io/en?source=site_entreprise&coopt=on"
-},
-{
-"firm": "Bridge",
-"type": "page",
-"ref": "https://stripe.com/jobs/search?tags=Bridge https://stripe.com/careers https://stripe.com/careers/search"
-},
-{
-"firm": "Capgemini",
-"type": "page",
-"ref": "https://www.capgemini.com/careers/ https://www.capgemini.com/careers/join-us/ https://www.capgemini.com/careers/career-paths/ https://www.capgemini.com/insights/initiatives-and-research-with-wef/"
-},
-{
-"firm": "KPMG",
-"type": "page",
-"ref": "https://kpmg.com/uk/en/careers.html https://kpmg.com/uk/en/careers.html"
-},
-{
-"firm": "Nationwide",
-"type": "page",
-"ref": "https://nationwide-jobs.co.uk"
-},
-{
-"firm": "OC&C",
-"type": "page",
-"ref": "https://www.occstrategy.com/en/careers/ https://www.occstrategy.com/careers/careers-at-occ/ https://www.occstrategy.com/en/careers/careers-at-occ/ https://www.occstrategy.com/wp-content/uploads/2025/10/06549-OCC-UK-Graduate-Recruitment-brochure-2025-dl4.pdf"
-},
-{
-"firm": "BDO",
-"type": "page",
-"ref": "https://bdo.co.uk/en-gb/careers https://careers.bdo.co.uk/?source=BDOCorpSite&utm_source=BDOCorpSite&utm_medium=HomepageTakeover&utm_content=2024_Corporate_Site_Takeover https://bdo.co.uk/en-gb/our-people https://bdo.co.uk/graduates"
-},
-{
-"firm": "Bank of America",
-"type": "talnet",
-"ref": "bankcampuscareers.tal.net/brand-4"
-},
-{
-"firm": "Brevan Howard",
-"type": "page",
-"ref": "https://careers.brevanhoward.com https://careers.brevanhoward.com/gb/en/home https://careers.brevanhoward.com/gb/en/early-careers https://careers.brevanhoward.com/search-results"
-},
-{
-"firm": "Capstone",
-"type": "greenhouse",
-"ref": "capstoneinvestmentadvisors"
-},
-{
-"firm": "Forvis Mazars",
-"type": "workday",
-"ref": "forvismazarsuk/wd107/FM_1"
-},
-{
-"firm": "Simon-Kucher",
-"type": "page",
-"ref": "https://simon-kucher.com/en/careers https://simon-kucher.com/index%2Ephp/en/careers https://simon-kucher.com/index%2Ephp/en/careers/people-stories https://simon-kucher.com/en/industries/technology-media-telecom/software-internet-technology"
-},
-{
-"firm": "Advent International",
-"type": "page",
-"ref": "https://www.adventinternational.com/investment-strategy/advent-global-opportunities/ https://www.adventinternational.com/ https://investors.adventinternational.com/ https://www.adventinternational.com/our-team/?_sft_function_type_tax=advent-global-opportunities"
-},
-{
-"firm": "Apple",
-"type": "page",
-"ref": "https://jobs.apple.com https://jobs.apple.com https://jobs.apple.com/ro-ro/search https://jobs.apple.com/careers/ro/index.html"
-},
-{
-"firm": "Aspect Capital",
-"type": "page",
-"ref": "https://aspectcapital.com/careers/ https://aspectcapital.com/careers/opportunities/ https://aspectcapital.com/careers/team/business-development-research-interns-with-aspect/ https://aspectcapital.com/careers/team/research-internships-with-aspect-capital/"
-},
-{
-"firm": "Berkeley Research Group",
-"type": "workday",
-"ref": "thinkbrg/wd5/BRG_External_Career_Site"
-},
-{
-"firm": "Fidelity International",
-"type": "talnet",
-"ref": "fidelityinternational.tal.net/brand-5"
-},
-{
-"firm": "Fidelity International",
-"type": "workday",
-"ref": "fil/wd3/001"
-},
-{
-"firm": "Nordic Capital",
-"type": "page",
-"ref": "https://www.nordiccapital.com/team/ https://www.nordiccapital.com/insights/press-releases/nordic-capital-talent-recognised-in-pei-s-list-of-future-leaders-of-private-equity-2026/ https://www.nordiccapital.com/contact/copenhagen/"
-},
-{
-"firm": "Strategy&",
-"type": "page",
-"ref": "https://strategyand.pwc.com/gx/en/join-us.html https://www.strategyand.pwc.com/gx/en/join-us.html https://strategyand.pwc.com https://www.strategyand.pwc.com/m1/en/careers.html"
-},
-{
-"firm": "Vista Equity Partners",
-"type": "page",
-"ref": "https://www.vistaequitypartners.com/careers/ https://www.vistaequitypartners.com/careers/vista-career-opportunities/ https://vistaequitypartners.getro.com/jobs https://www.vistaequitypartners.com/people/rachel-arnold/"
-},
-{
-"firm": "Optiver",
-"type": "page",
-"ref": "https://www.optiver.com/join-us/jobs/ https://www.optiver.com/join-us/events/ https://www.optiver.com/join-us/students/ https://www.optiver.com/join-us/jobs/technology/amsterdam/graduate-asic-front-end-design-engineer/"
-},
-{
-"firm": "Moelis",
-"type": "talnet",
-"ref": "moelis-careers.tal.net/brand-4"
-},
-{
-"firm": "L.E.K. Consulting",
-"type": "talnet",
-"ref": "lek.tal.net/brand-2"
-},
-{
-"firm": "L.E.K. Consulting",
-"type": "talnet",
-"ref": "lek.tal.net/brand-3"
-},
-{
-"firm": "Robeco",
-"type": "workday",
-"ref": "robeco/wd3/robecoexternalcareers"
-},
-{
-"firm": "NIBC",
-"type": "workday",
-"ref": "nibcatwork/wd3/External"
-},
-{
-"firm": "Triodos Bank",
-"type": "successfactors",
-"ref": "careers.triodos.com"
-},
-{
-"firm": "bunq",
-"type": "recruitee",
-"ref": "bunq"
-},
-{
-"firm": "Bitvavo",
-"type": "ashby",
-"ref": "bitvavo"
-},
-{
-"firm": "Backbase",
-"type": "greenhouse",
-"ref": "workatbackbase"
-},
-{
-"firm": "Finom",
-"type": "lever",
-"ref": "eu:pnlfin"
-},
-{
-"firm": "Egeria",
-"type": "recruitee",
-"ref": "egeria"
-},
-{
-"firm": "STX Group",
-"type": "greenhouse",
-"ref": "stxgroup"
-},
-{
-"firm": "Vitol",
-"type": "smartrecruiters",
-"ref": "Vitol"
-},
-{
-"firm": "Trafigura",
-"type": "workday",
-"ref": "trafigura/wd3/TrafiguraCareerSite"
-},
-{
-"firm": "Prosus",
-"type": "ashby",
-"ref": "prosus"
-},
-{
-"firm": "Booking.com",
-"type": "smartrecruiters",
-"ref": "Bookingcom1"
-},
-{
-"firm": "Euroclear",
-"type": "oracle",
-"ref": "don.fa.em2.oraclecloud.com/CX_1003"
-},
-{
-"firm": "Fourthline",
-"type": "greenhouse",
-"ref": "fourthline"
-},
-{
-"firm": "Solaris",
-"type": "greenhouse",
-"ref": "solarisbank"
-},
-{
-"firm": "Moonfare",
-"type": "greenhouse",
-"ref": "moonfare"
-},
-{
-"firm": "Mambu",
-"type": "pinpoint",
-"ref": "mambu"
-},
-{
-"firm": "Billie",
-"type": "ashby",
-"ref": "billie"
-},
-{
-"firm": "Pliant",
-"type": "ashby",
-"ref": "pliant"
-},
-{
-"firm": "Taxfix",
-"type": "ashby",
-"ref": "taxfix.com"
-},
-{
-"firm": "Project A",
-"type": "greenhouse",
-"ref": "project_a_ventures_management_gmbh"
-},
-{
-"firm": "Rocket Internet",
-"type": "smartrecruiters",
-"ref": "rocketinternet"
-},
-{
-"firm": "Zalando",
-"type": "workday",
-"ref": "zalando/wd3/ZalandoSiteWD"
-},
-{
-"firm": "Delivery Hero",
-"type": "smartrecruiters",
-"ref": "DeliveryHero"
-},
-{
-"firm": "Payrails",
-"type": "ashby",
-"ref": "payrails"
-},
-{
-"firm": "re:cap",
-"type": "ashby",
-"ref": "re-cap"
-},
-{
-"firm": "GetYourGuide",
-"type": "ashby",
-"ref": "getyourguide"
-},
-{
-"firm": "Enpal",
-"type": "ashby",
-"ref": "enpal"
-},
-{
-"firm": "First Abu Dhabi Bank",
-"type": "oracle",
-"ref": "ehjd.fa.em2.oraclecloud.com/fabCareers"
-},
-{
-"firm": "Masdar",
-"type": "smartrecruiters",
-"ref": "masdar"
-},
-{
-"firm": "Emirates NBD",
-"type": "oracle",
-"ref": "fa-evlo-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
-},
-{
-"firm": "Mashreq",
-"type": "oracle",
-"ref": "hcld.fa.em2.oraclecloud.com/CX_1"
-},
-{
-"firm": "Tabby",
-"type": "pinpoint",
-"ref": "tabby"
-},
-{
-"firm": "Tamara",
-"type": "greenhouse",
-"ref": "tamara"
-},
-{
-"firm": "Ziina",
-"type": "ashby",
-"ref": "ziina"
-},
-{
-"firm": "Careem",
-"type": "greenhouse",
-"ref": "careem"
-},
-{
-"firm": "GSR",
-"type": "greenhouse",
-"ref": "gsrmarkets"
-},
-{
-"firm": "Iberdrola",
-"type": "workday",
-"ref": "iberdrola/wd3/Iberdrola"
-},
-{
-"firm": "Amadeus",
-"type": "workday",
-"ref": "amadeus/wd502/jobs"
-},
-{
-"firm": "Fever",
-"type": "greenhouse",
-"ref": "feverup"
-},
-{
-"firm": "Cabify",
-"type": "greenhouse",
-"ref": "cabify"
-},
-{
-"firm": "seQura",
-"type": "recruitee",
-"ref": "sequra"
-},
-{
-"firm": "Belvo",
-"type": "ashby",
-"ref": "belvo"
-},
-{
-"firm": "Wallapop",
-"type": "greenhouse",
-"ref": "wallapop"
-},
-{
-"firm": "Galp",
-"type": "successfactors",
-"ref": "jobs.galp.com"
-},
-{
-"firm": "Jerónimo Martins",
-"type": "successfactors",
-"ref": "careers.jeronimomartins.com"
-},
-{
-"firm": "Feedzai",
-"type": "greenhouse",
-"ref": "feedzai"
-},
-{
-"firm": "Anchorage Digital",
-"type": "lever",
-"ref": "anchorage"
-},
-{
-"firm": "Coverflex",
-"type": "teamtailor",
-"ref": "coverflex"
-},
-{
-"firm": "Talkdesk",
-"type": "greenhouse",
-"ref": "talkdesk2"
-},
-{
-"firm": "Kraken",
-"type": "ashby",
-"ref": "kraken.com"
-},
-{
-"firm": "OpenPayd",
-"type": "lever",
-"ref": "OpenPayd"
-},
-{
-"firm": "Kyriba",
-"type": "workday",
-"ref": "kyriba/wd5/Kyriba-Careers"
-},
-{
-"firm": "Nium",
-"type": "lever",
-"ref": "nium"
-},
-{
-"firm": "Circle",
-"type": "workday",
-"ref": "circle/wd1/Circle"
-},
-{
-"firm": "ADIB",
-"type": "oracle",
-"ref": "hciq.fa.em2.oraclecloud.com/CX"
-},
-{
-"firm": "Majid Al Futtaim",
-"type": "page",
-"ref": "https://www.majidalfuttaim.com/en/people-and-careers https://careers.majidalfuttaim.com/global/en/home?utm_campaign=Careers&utm_medium=referal&utm_source=corporate_website https://careers.majidalfuttaim.com/global/en/early-talent https://www.majidalfuttaim.com/en/redirects/brands/careers.majidalfuttaim.com"
-},
-{
-"firm": "azValor",
-"type": "page",
-"ref": "https://www.azvalor.com/en/work-with-us/ https://www.azvalor.com/en/investment-funds/internacional-fi/ https://www.azvalor.com/en/sicavs/international-luxembourg-clase-i/ https://www.azvalor.com/en/sicavs/international-luxembourg-clase-r/"
-},
-{
-"firm": "Puig",
-"type": "page",
-"ref": "https://careers.puig.com/en https://careers.puig.com/students-and-graduates https://puig.app.lumapps.com/home/internal-job-opportunities"
-},
-{
-"firm": "Banking Circle",
-"type": "page",
-"ref": "https://www.bankingcircle.com/careers https://www.bankingcircle.com/careers/ https://candidate.hr-manager.net/vacancies/list.aspx?_sp=e4dd7a55-6604-4200-813b-e81d02e7d401.1736302803034&customer=bankingcircle_tr"
-},
-{
-"firm": "Rivean Capital",
-"type": "page",
-"ref": "https://riveancapital.com/working-with-us/"
-},
-{
-"firm": "Commercial Bank of Dubai",
-"type": "page",
-"ref": "https://www.cbd.ae/home/contact-us/careers https://www.cbd.ae/personal/investments-transfers/investments https://www.cbd.ae/personal/investments-transfers/transfers/international-transfers-(swift) https://www.cbd.ae/personal/insurance/life-insurance-savings-plan/orient-international-term-plan"
-},
-{
-"firm": "Stake",
-"type": "page",
-"ref": "https://www.getstake.com/careers"
-},
-{
-"firm": "Banca March",
-"type": "page",
-"ref": "https://www.bancamarch.es/en/people/ https://www.bancamarch.es/en/people/euro-account/ https://www.bancamarch.es/en/about-us/work-with-us/ https://www.bancamarch.es/en/businesses/advice-for-businesses/international-business/"
-},
-{
-"firm": "Mapfre",
-"type": "page",
-"ref": "https://www.mapfre.com/talento/ https://www.mapfre.com/talento/que-esperamos-de-ti/ https://www.mapfre.com/talento/plan-de-universidades/ https://jobs.mapfre.com/search/?searchby=location&createNewAlert=false&q=&locationsearch=&geolocation=&optionsFacetsDD_country=&optionsFacetsDD_facility=&optionsFacetsDD_department=&optionsFacetsDD_location=&optionsFacetsDD_customfield5="
-},
-{
-"firm": "Cellnex",
-"type": "page",
-"ref": "https://www.cellnex.com/es/talento/ https://www.cellnex.com/es/soluciones/recintos-deportivos-campus/"
-},
-{
-"firm": "Armilar",
-"type": "page",
-"ref": "https://www.armilar.com/jobs https://www.armilar.com/articles/frank-reaches-eu2-9-million-in-total-investment-to-trade-insurance-brokers-paperwork-for-time-with-clients"
-},
-{
-"firm": "dLocal",
-"type": "page",
-"ref": "https://www.dlocal.com/careers/"
-},
-{
-"firm": "Deep Blue Capital",
-"type": "page",
-"ref": "https://deepbluecap.com/vacancies/"
-},
-{
-"firm": "Hub71",
-"type": "page",
-"ref": "https://www.hub71.com/talent https://www.hub71.com/talent/internships https://jobs.hub71.com/jobs"
-},
-{
-"firm": "EDP",
-"type": "page",
-"ref": "https://jobs.edp.com/ https://www.edp.com/en/careers https://www.edp.com/en/careers/inside-edp https://jobs.edp.com"
-},
-{
-"firm": "Zodia Markets",
-"type": "page",
-"ref": "https://zodiamarkets.careers.hibob.com/jobs"
-},
-{
-"firm": "All Options",
-"type": "page",
-"ref": "https://www.alloptions.nl/careers https://www.alloptions-international.com/careers/ https://www.alloptions-international.com https://www.alloptions-international.com/vacancies/graduate-quantitative-trader-2/"
-},
-{
-"firm": "Oaklins",
-"type": "page",
-"ref": "https://www.oaklins.com/ro/en/careers/"
-},
-{
-"firm": "Hypoport",
-"type": "page",
-"ref": "https://www.hypoport.nl/career/ https://karriere.hypoport.de/?ref=28 https://karriere.hypoport.de/jobs/"
-},
-{
-"firm": "Topi",
-"type": "personio",
-"ref": "topi"
-},
-{
-"firm": "ADIA",
-"type": "page",
-"ref": "https://www.adia.ae https://www.adia.ae/en/people"
-},
-{
-"firm": "ADGM",
-"type": "oracle",
-"ref": "fa-eukk-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
-},
-{
-"firm": "SHUAA Capital",
-"type": "page",
-"ref": "https://www.shuaa.com/careers https://www.shuaa.com/who-we-are/our-people https://www.shuaa.com/who-we-are/our-people/"
-},
-{
-"firm": "Fajr Capital",
-"type": "page",
-"ref": "https://www.fajrcapital.com/careers"
-},
-{
-"firm": "DP World",
-"type": "oracle",
-"ref": "ehpv.fa.em2.oraclecloud.com/CX_1"
-},
-{
-"firm": "Fasset",
-"type": "page",
-"ref": "https://www.fasset.com/careers/ https://fasset.bamboohr.com/careers"
-},
-{
-"firm": "Century Financial",
-"type": "page",
-"ref": "https://www.century.ae/en/careers/ https://www.century.ae/en/research/ https://www.century.ae/en/how-to-start-trading/"
-},
-{
-"firm": "Dubai Holding",
-"type": "page",
-"ref": "https://www.dubaiholding.com/en/our-people https://www.dubaiholding.com/en/our-people/leadership https://www.dubaiholding.com/en/our-people/work-with-us"
-},
-{
-"firm": "AZ Capital",
-"type": "page",
-"ref": "https://www.azcapital.com/talento https://www.azcapital.com/en/talento https://www.azcapital.com/internacional https://www.azcapital.com/sistema-interno-de-informacion"
-},
-{
-"firm": "Magnum Capital",
-"type": "page",
-"ref": "https://www.magnumpartners.com/portfolio/digital-talent/"
-},
-{
-"firm": "Azora",
-"type": "page",
-"ref": "https://www.azora.com/en/talent-and-careers/"
-},
-{
-"firm": "Bestinver",
-"type": "page",
-"ref": "https://www.bestinver.es/empleo/ https://www.bestinver.es/fondos-de-inversion/bestinver-internacional/"
-},
-{
-"firm": "BME (SIX)",
-"type": "page",
-"ref": "https://www.bolsasymercados.es/es/sobre-bme/empleo.html https://jobs.six-group.com/search/?createNewAlert=false&q=&optionsFacetsDD_customfield2=&optionsFacetsDD_country=ES&optionsFacetsDD_customfield1=&locale=es_ES"
-},
-{
-"firm": "Afi",
-"type": "page",
-"ref": "https://www.afi.es/trabaja-con-nosotros https://www.afi.es/temas/talento-y-formacion https://www.afi.es/clientes/organismos-internacionales https://www.afi.es/presencia-internacional"
-},
-{
-"firm": "Repsol",
-"type": "workday",
-"ref": "repsol/wd3/es"
-},
-{
-"firm": "Abac Capital",
-"type": "page",
-"ref": "https://www.abaccapital.com/en/team/"
-},
-{
-"firm": "Naturgy",
-"type": "page",
-"ref": "https://www.naturgy.com/trabaja-con-nosotros/"
-},
-{
-"firm": "Caixa Geral de Depósitos",
-"type": "page",
-"ref": "https://recrutamento.cgd.pt/ https://www.cgd.pt/Institucional/Noticias/Pages/Open-Day-1edicao-2024.aspx"
-},
-{
-"firm": "Van Lanschot Kempen",
-"type": "page",
-"ref": "https://careers.vanlanschotkempen.com/en-nl https://careers.vanlanschotkempen.com/en-nl/vacancies"
-},
-{
-"firm": "Transtrend",
-"type": "page",
-"ref": "https://transtrend.com/en/join-us/ https://transtrend.com/en/werken-bij/ https://transtrend.com/en/sustainability/people_community/ https://transtrend.com/en/werken-bij/privacy-sollicitanten/"
-},
-{
-"firm": "Main Capital Partners",
-"type": "page",
-"ref": "https://main.nl/vacancies/"
-},
-{
-"firm": "Aegon",
-"type": "workday",
-"ref": "transamerica/wd5/AegonAM"
-},
-{
-"firm": "Vivid Money",
-"type": "personio",
-"ref": "vivid"
-},
-{
-"firm": "Mubadala",
-"type": "page",
-"ref": "https://www.mubadala.com/en/careers https://www.mubadala.com/en/news/mubadala-and-together-ai-partner-to-explore-ai-infrastructure-opportunities-in-the-uae https://www.mubadala.com/en/careers/student https://www.mubadala.com/en/news/mubadala-and-taraf-partner-with-kerzner-international-to-introduce-one-and-only-private-residences-on-al-maryah-island"
-},
-{
-"firm": "Abu Dhabi Securities Exchange",
-"type": "page",
-"ref": "https://www.adx.ae/en/about-adx/contact-us/job-opportunities-at-adx https://www.adx.ae/en/resources/research/investment-insights"
-},
-{
-"firm": "Dubai Islamic Bank",
-"type": "page",
-"ref": "https://www.dib.ae/work-with-us https://www.dib.ae/work-with-us/dream-job https://www.dib.ae/people-of-determination https://www.dib.ae/about-us/news/2026/12/13/dib-marks-55-years-of-uae-unity--setting-the-stage-for-its-new-emirati-covered-card?type=news"
-},
-{
-"firm": "Arqaam Capital",
-"type": "page",
-"ref": "https://www.arqaamcapital.com/careers/ https://www.arqaamcapital.com/research/"
-},
-{
-"firm": "EFG Hermes",
-"type": "page",
-"ref": "https://careers.efghldg.com/ https://www.efghldg.com/en/media/authorised-spokespeople https://www.efghldg.com/en/our-services/research"
-},
-{
-"firm": "Sarwa",
-"type": "page",
-"ref": "https://careers.sarwa.co https://careers.sarwa.co/jobs/8704018-senior-backend-engineer-ai-workflows-internal-tooling https://careers.sarwa.co/jobs https://careers.sarwa.co/jobs/8845534-don-t-see-a-posting-for-your-field-of-preference-apply-here"
-},
-{
-"firm": "Bankinter",
-"type": "page",
-"ref": "https://www.bankinter.com/banca/en/nav/young-people https://www.bankinter.com/banca/en/search https://www.bankinter.com/banca/en/open-your-account"
-},
-{
-"firm": "GBS Finance",
-"type": "page",
-"ref": "https://www.gbsfinance.com/about-us/careers/"
-},
-{
-"firm": "Bit2Me",
-"type": "page",
-"ref": "https://empleo.bit2me.com/jobs https://empleo.bit2me.com/jobs/ingeniero-a-de-seguridad-de-aplicaciones-appsec-8ab095c3-3e04-4192-a1f8-e383bed0178c https://empleo.bit2me.com/jobs/tecnico-a-de-soporte-cau-junior-beca https://empleo.bit2me.com/jobs/arquitecto-a-de-soluciones-google-cloud-gcp"
-},
-{
-"firm": "Allfunds",
-"type": "page",
-"ref": "https://www.allfunds.com/en/careers"
-},
-{
-"firm": "Embat",
-"type": "page",
-"ref": "https://www.embat.io/partners https://www.embat.io/work-with-us https://embat.factorial.com/job_posting/banking-intern-embatone-339702 https://www.embat.io/treasury-management/intercompany"
-},
-{
-"firm": "Abertis",
-"type": "page",
-"ref": "https://www.abertis.com/noticias/abertis-y-fundacion-abertis-lanzan-un-nuevo-reto-global-de-innovacion-a-startups-para-reforzar-la-seguridad-de-los-trabajadores-en-las-carreteras http://open.abertis.com"
-},
-{
-"firm": "Haitong Bank",
-"type": "page",
-"ref": "https://www.haitongib.com/en/careers/ https://www.haitongib.com/en/careers/students/"
-},
-{
-"firm": "Sonae",
-"type": "page",
-"ref": "https://www.sonae.pt/pt/talento https://www.sonae.pt/pt/talento/oportunidades https://www.sonae.pt/pt/talento/programa-contacto https://jobs.brpx.com/"
-},
-{
-"firm": "Enpal",
-"type": "smartrecruiters",
-"ref": "EnpalBV"
-},
-{
-"firm": "Enpal",
-"type": "workable",
-"ref": "enpal"
-},
-{
-"firm": "Investcorp",
-"type": "page",
-"ref": "https://www.investcorp.com/our-people/ https://www.investcorp.com/owen-li-on-growth-opportunities-in-european-private-equity/ https://www.investcorp.com/christine-ma-on-ai-and-growth-opportunities-in-private-equity-technology/ https://www.investcorp.com/category/research/"
-},
-{
-"firm": "Meridia Capital",
-"type": "page",
-"ref": "https://www.meridiacapital.com/en/careers/"
-},
-{
-"firm": "Banco BiG",
-"type": "page",
-"ref": "https://vagas.big.pt/jobs https://vagas.big.pt/jobs/candidatura-espontanea-ba0c8d6c-dae9-4297-b6e0-f3d9d9817d67 https://vagas.big.pt/jobs/tecnico-it-infraestrutures https://vagas.big.pt/jobs/recepcionista-part-time-1892e8a8-ba0e-4e91-85f6-a99e9152d500"
-},
-{
-"firm": "Banco CTT",
-"type": "page",
-"ref": "https://www.bancoctt.pt/sobre-o-banco-ctt/recrutamento"
-},
-{
-"firm": "FMO",
-"type": "page",
-"ref": "https://www.fmo.nl/careers https://www.fmo.nl/procurement https://fmo.jobs.hr.cloud.sap/?locale=en_GB https://fmo.jobs.hr.cloud.sap"
-},
-{
-"firm": "Ratepay",
-"type": "page",
-"ref": "https://www.xing.com/jobs/t-ratepay-gmbh https://career.ratepay.com/?utm_source=karriereseite&utm_medium=verlinkung&utm_campaign=en&utm_term=traffic https://www.xing.com/recruiting/jobs/create?sc_cmp=oow5eb8bc92 https://www.xing.com/jobs/martinsried-new-business-partner-manager-157777785"
-},
-{
-"firm": "Arcano Partners",
-"type": "page",
-"ref": "https://talento.arcanopartners.com/ https://talento.arcanopartners.com/jobs/8516765-practicas-de-verano-arcano-partners-2027-barcelona https://talento.arcanopartners.com/jobs/8006724-practicas-de-verano-arcano-partners-2027"
-},
-{
-"firm": "Singular Bank",
-"type": "page",
-"ref": "https://www.singularbank.es/trabaja-con-nosotros/"
-},
-{
-"firm": "novobanco",
-"type": "page",
-"ref": "https://www.novobanco.pt/recrutamento https://www.novobanco.pt/recrutamento/estagios/estagios-verao https://www.novobanco.pt/particulares/contas/transferencias-internacionais https://www.novobanco.pt/particulares/contas/servicos-internacionais-das-contas"
-},
-{
-"firm": "Oxy Capital",
-"type": "page",
-"ref": "https://oxycapital.com/join-us/ https://oxycapital.com/feedback/"
-},
-{
-"firm": "Aurelius",
-"type": "workday",
-"ref": "aureliusinvest/wd3/AURELIUS"
-},
-{
-"firm": "DTCP",
-"type": "breezy",
-"ref": "dtcp"
-},
-{
-"firm": "Peak",
-"type": "recruitee",
-"ref": "peak"
-},
-{
-"firm": "Heritage Holdings",
-"type": "greenhouse",
-"ref": "heritageholdings"
-},
-{
-"firm": "Mutares",
-"type": "teamtailor",
-"ref": "mutares"
-},
-{
-"firm": "Lakestar",
-"type": "personio",
-"ref": "lakestar"
-},
-{
-"firm": "Verdane",
-"type": "personio",
-"ref": "verdane"
-},
-{
-"firm": "Founders Factory",
-"type": "ashby",
-"ref": "founders-factory"
-},
-{
-"firm": "Picus Capital",
-"type": "page",
-"ref": "https://careers.picuscap.com/"
-},
-{
-"firm": "Holland Capital",
-"type": "page",
-"ref": "https://hollandcapital.nl/category/vacancies/"
-},
-{
-"firm": "LGT Capital Partners",
-"type": "page",
-"ref": "https://www.lgtcp.com/career"
-},
-{
-"firm": "Nextalia",
-"type": "page",
-"ref": "https://nextalia.com/careers/"
-},
-{
-"firm": "Clessidra",
-"type": "page",
-"ref": "https://www.clessidragroup.it/lavora-con-noi/"
-},
-{
-"firm": "HPE Growth",
-"type": "page",
-"ref": "https://www.hpegrowth.com/careers"
-},
-{
-"firm": "August Equity",
-"type": "page",
-"ref": "https://www.augustequity.com/working-at-august/"
-},
-{
-"firm": "Active Capital Company",
-"type": "page",
-"ref": "https://www.activecapitalcompany.com/jobs"
-},
-{
-"firm": "Graphite Capital",
-"type": "page",
-"ref": "https://www.graphitecapital.com/working-with-us/"
-},
-{
-"firm": "Ambienta",
-"type": "page",
-"ref": "https://www.ambientasgr.com/careers"
-},
-{
-"firm": "Epiris",
-"type": "page",
-"ref": "https://epiris.co.uk/careers/"
-},
-{
-"firm": "Lince Capital",
-"type": "page",
-"ref": "https://lince-capital.com/recrutamento/"
-},
-{
-"firm": "Iberis Capital",
-"type": "page",
-"ref": "https://iberiscapital.com/careers/"
-},
-{
-"firm": "Karmijn Kapitaal",
-"type": "page",
-"ref": "https://jobs.karmijnkapitaal.nl/jobs"
-},
-{
-"firm": "Antler",
-"type": "page",
-"ref": "https://careers.antler.co/jobs"
-},
-{
-"firm": "Tamburi Investment Partners",
-"type": "page",
-"ref": "https://tipspa.it/contatti/lavora-con-noi/"
-},
-{
-"firm": "Tenzing",
-"type": "page",
-"ref": "https://tenzing.pe/careers/"
-},
-{
-"firm": "Trackr (UK finance tracker)",
-"type": "trackr",
-"ref": "uk-finance-2027"
-},
-{
-"firm": "Veleta Finance (UK tracker)",
-"type": "veleta",
-"ref": "uk-2027"
-},
-{
-"firm": "Quant internships list (GitHub)",
-"type": "quantlist",
-"ref": "2027"
-},
-{
-"firm": "eJobs.ro (Romania)",
-"type": "ejobs",
-"ref": "romania"
-}
+ {
+  "firm": "PwC",
+  "type": "workday",
+  "ref": "pwc/wd3/Global_Campus_Careers"
+ },
+ {
+  "firm": "Compass Lexecon",
+  "type": "workday",
+  "ref": "fticonsulting/wd108/CompassLexeconCareers"
+ },
+ {
+  "firm": "Citi",
+  "type": "workday",
+  "ref": "citi/wd5/2"
+ },
+ {
+  "firm": "London Stock Exchange Group",
+  "type": "workday",
+  "ref": "lseg/wd3/Careers"
+ },
+ {
+  "firm": "ING",
+  "type": "page",
+  "ref": "https://careers.ing.com/en/search-jobs/intern"
+ },
+ {
+  "firm": "Santander",
+  "type": "workday",
+  "ref": "santander/wd3/SantanderCareers"
+ },
+ {
+  "firm": "Santander",
+  "type": "santander",
+  "ref": "programmes"
+ },
+ {
+  "firm": "NN Romania",
+  "type": "workday",
+  "ref": "nngroup/wd3/WDExternal"
+ },
+ {
+  "firm": "BMO Capital Markets",
+  "type": "workday",
+  "ref": "bmo/wd3/External"
+ },
+ {
+  "firm": "Trinity Life Sciences",
+  "type": "workday",
+  "ref": "trinitylifesciences/wd108/Trinity"
+ },
+ {
+  "firm": "AQR Capital Management",
+  "type": "greenhouse",
+  "ref": "aqr"
+ },
+ {
+  "firm": "Radix Trading",
+  "type": "greenhouse",
+  "ref": "radixuniversity"
+ },
+ {
+  "firm": "BMLL",
+  "type": "workable",
+  "ref": "bmlltech"
+ },
+ {
+  "firm": "Weatherbys Private Bank",
+  "type": "workable",
+  "ref": "weatherbys-bank"
+ },
+ {
+  "firm": "TRM",
+  "type": "ashby",
+  "ref": "trm-labs"
+ },
+ {
+  "firm": "Tudor Investment Corporation",
+  "type": "greenhouse",
+  "ref": "tudorgroup"
+ },
+ {
+  "firm": "Graham Capital Management",
+  "type": "greenhouse",
+  "ref": "grahamcapitalmanagement"
+ },
+ {
+  "firm": "Capula Investment Management",
+  "type": "workable",
+  "ref": "capula-investment-management-ltd"
+ },
+ {
+  "firm": "Kantox",
+  "type": "workable",
+  "ref": "kantox"
+ },
+ {
+  "firm": "Flowdesk",
+  "type": "workable",
+  "ref": "flowdesk"
+ },
+ {
+  "firm": "Flowdesk",
+  "type": "greenhouse",
+  "ref": "flowdesk"
+ },
+ {
+  "firm": "PAI Partners",
+  "type": "recruitee",
+  "ref": "paipartnerssas"
+ },
+ {
+  "firm": "Axpo",
+  "type": "teamtailor",
+  "ref": "axpogroup"
+ },
+ {
+  "firm": "EY",
+  "type": "successfactors",
+  "ref": "careers.ey.com/ey",
+  "also": [
+   "EY-Parthenon"
+  ]
+ },
+ {
+  "firm": "Intesa Sanpaolo",
+  "type": "successfactors",
+  "ref": "jobs.intesasanpaolo.com"
+ },
+ {
+  "firm": "EBRD",
+  "type": "successfactors",
+  "ref": "jobs.ebrd.com"
+ },
+ {
+  "firm": "SMBC",
+  "type": "successfactors",
+  "ref": "careers.smbcgroup.com"
+ },
+ {
+  "firm": "RWE",
+  "type": "successfactors",
+  "ref": "jobs.rwe.com"
+ },
+ {
+  "firm": "GIC",
+  "type": "successfactors",
+  "ref": "careers.gic.com.sg"
+ },
+ {
+  "firm": "BCR (Erste)",
+  "type": "successfactors",
+  "ref": "erstegroup-careers.com/bcr"
+ },
+ {
+  "firm": "Raiffeisen Bank Romania",
+  "type": "successfactors",
+  "ref": "jobs.rbinternational.com"
+ },
+ {
+  "firm": "Nexi",
+  "type": "oracle",
+  "ref": "fa-ewwx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Lazard",
+  "type": "oracle",
+  "ref": "icbpjb.fa.ocs.oraclecloud.com/CX_1001"
+ },
+ {
+  "firm": "Lazard",
+  "type": "oracle",
+  "ref": "icbpjb.fa.ocs.oraclecloud.com/LazardStudentCareers"
+ },
+ {
+  "firm": "J.P. Morgan",
+  "type": "oracle",
+  "ref": "jpmc.fa.oraclecloud.com/CX_1001"
+ },
+ {
+  "firm": "Nuveen",
+  "type": "workday",
+  "ref": "tiaa/wd1/Search"
+ },
+ {
+  "firm": "Generali",
+  "type": "workday",
+  "ref": "generaliespana/wd3/Generali_Portal_Externo"
+ },
+ {
+  "firm": "Morgan Stanley",
+  "type": "talnet",
+  "ref": "morganstanley.tal.net/brand-2"
+ },
+ {
+  "firm": "Goldman Sachs",
+  "type": "goldman",
+  "ref": "campus"
+ },
+ {
+  "firm": "BNP Paribas",
+  "type": "page",
+  "ref": "https://group.bnpparibas/en/careers/all-job-offers/italy https://group.bnpparibas/en/careers/all-job-offers/spain https://group.bnpparibas/en/careers/all-job-offers/romania https://group.bnpparibas/en/careers/all-job-offers/united-kingdom https://group.bnpparibas/en/careers/all-job-offers/portugal https://group.bnpparibas/en/careers/all-job-offers/netherlands https://group.bnpparibas/en/careers/all-job-offers/germany https://group.bnpparibas/en/careers/all-job-offers/trainee-internship"
+ },
+ {
+  "firm": "Rothschild & Co",
+  "type": "page",
+  "ref": "https://www.rothschildandco.com/en/careers/students-and-graduates/opportunities/"
+ },
+ {
+  "firm": "UniCredit",
+  "type": "page",
+  "ref": "https://careers.unicredit.eu/en_GB/jobsuche/SearchJobs/internship https://careers.unicredit.eu/en_GB/jobsuche/SearchJobs/stage"
+ },
+ {
+  "firm": "Deloitte",
+  "type": "page",
+  "ref": "https://apply.deloitte.com/en_US/careers/SearchJobs/intern"
+ },
+ {
+  "firm": "UBS",
+  "type": "page",
+  "ref": "https://www.ubs.com/global/en/careers/early-careers.html https://www.ubs.com/global/en/careers/early-careers/summer-internship-program.html"
+ },
+ {
+  "firm": "Boston Consulting Group",
+  "type": "page",
+  "ref": "https://careers.bcg.com/global/en/locations/hungary-romania/bud-strategy-cup https://careers.bcg.com/global/en/students"
+ },
+ {
+  "firm": "Banca Transilvania",
+  "type": "page",
+  "ref": "https://cariere.bancatransilvania.ro/"
+ },
+ {
+  "firm": "Bain & Company",
+  "type": "page",
+  "ref": "https://www.bain.com/careers/recruiting/london-recruiting/"
+ },
+ {
+  "firm": "Hercle",
+  "type": "page",
+  "ref": "https://hercle.com/"
+ },
+ {
+  "firm": "Mediobanca",
+  "type": "page",
+  "ref": "https://www.mediobanca.com/en/work-with-us/index.html"
+ },
+ {
+  "firm": "Euronext (Borsa Italiana)",
+  "type": "page",
+  "ref": "https://www.euronext.com/en/about/careers/internship-borsa-italiana"
+ },
+ {
+  "firm": "Addepar",
+  "type": "greenhouse",
+  "ref": "addepar1"
+ },
+ {
+  "firm": "Adyen",
+  "type": "greenhouse",
+  "ref": "adyen"
+ },
+ {
+  "firm": "Airbnb",
+  "type": "greenhouse",
+  "ref": "airbnb"
+ },
+ {
+  "firm": "Airwallex",
+  "type": "ashby",
+  "ref": "airwallex"
+ },
+ {
+  "firm": "AJ Bell",
+  "type": "smartrecruiters",
+  "ref": "AJBell1"
+ },
+ {
+  "firm": "Akuna Capital",
+  "type": "greenhouse",
+  "ref": "akunacapital"
+ },
+ {
+  "firm": "Alan",
+  "type": "pinpoint",
+  "ref": "alan"
+ },
+ {
+  "firm": "Alan",
+  "type": "ashby",
+  "ref": "alan"
+ },
+ {
+  "firm": "Alantra",
+  "type": "workday",
+  "ref": "alantra/wd3/Alantra"
+ },
+ {
+  "firm": "AlixPartners",
+  "type": "pinpoint",
+  "ref": "alixpartners"
+ },
+ {
+  "firm": "AlixPartners",
+  "type": "greenhouse",
+  "ref": "alixpartners"
+ },
+ {
+  "firm": "AllianceBernstein",
+  "type": "workday",
+  "ref": "abglobal/wd1/alliancebernsteincareers"
+ },
+ {
+  "firm": "Alpaca",
+  "type": "greenhouse",
+  "ref": "alpaca"
+ },
+ {
+  "firm": "AlphaSights",
+  "type": "greenhouse",
+  "ref": "alphasightsresumedrop"
+ },
+ {
+  "firm": "Amber Group",
+  "type": "ashby",
+  "ref": "amber"
+ },
+ {
+  "firm": "Analysys Mason",
+  "type": "pinpoint",
+  "ref": "analysysmason"
+ },
+ {
+  "firm": "Analysys Mason",
+  "type": "smartrecruiters",
+  "ref": "AnalysysMason1"
+ },
+ {
+  "firm": "Ankura",
+  "type": "workday",
+  "ref": "ankura/wd5/Ankura"
+ },
+ {
+  "firm": "Anthropic",
+  "type": "greenhouse",
+  "ref": "anthropic"
+ },
+ {
+  "firm": "Apollo Global Management",
+  "type": "workday",
+  "ref": "athene/wd5/Apollo_Careers"
+ },
+ {
+  "firm": "Aquatic Capital Management",
+  "type": "greenhouse",
+  "ref": "aquaticcapitalmanagement"
+ },
+ {
+  "firm": "Ardea Partners",
+  "type": "ashby",
+  "ref": "ardea-partners"
+ },
+ {
+  "firm": "Ardian",
+  "type": "workday",
+  "ref": "ardian/wd103/ArdianCareers"
+ },
+ {
+  "firm": "Ares Management",
+  "type": "workday",
+  "ref": "aresmgmt/wd1/External"
+ },
+ {
+  "firm": "AustralianSuper",
+  "type": "oracle",
+  "ref": "ejjl.fa.ap1.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "B2C2",
+  "type": "greenhouse",
+  "ref": "b2c2"
+ },
+ {
+  "firm": "Bain Capital",
+  "type": "workday",
+  "ref": "baincapital/wd1/External_Public"
+ },
+ {
+  "firm": "Barclays",
+  "type": "workday",
+  "ref": "barclays/wd3/External_Career_Site_Barclays"
+ },
+ {
+  "firm": "Baringa",
+  "type": "greenhouse",
+  "ref": "baringa"
+ },
+ {
+  "firm": "Barings",
+  "type": "workday",
+  "ref": "barings/wd1/Barings"
+ },
+ {
+  "firm": "BBVA",
+  "type": "workday",
+  "ref": "bbva/wd3/BBVA"
+ },
+ {
+  "firm": "BC Partners",
+  "type": "recruitee",
+  "ref": "bcpartners"
+ },
+ {
+  "firm": "BGF",
+  "type": "breezy",
+  "ref": "bgf"
+ },
+ {
+  "firm": "Bill",
+  "type": "greenhouse",
+  "ref": "billcom"
+ },
+ {
+  "firm": "Binance",
+  "type": "smartrecruiters",
+  "ref": "binance"
+ },
+ {
+  "firm": "Binance",
+  "type": "greenhouse",
+  "ref": "binance"
+ },
+ {
+  "firm": "Binance",
+  "type": "lever",
+  "ref": "binance"
+ },
+ {
+  "firm": "BioCatch",
+  "type": "lever",
+  "ref": "biocatch"
+ },
+ {
+  "firm": "Bitpanda",
+  "type": "greenhouse",
+  "ref": "bitpanda"
+ },
+ {
+  "firm": "BlackRock",
+  "type": "workday",
+  "ref": "blackrock/wd1/BlackRock_Professional"
+ },
+ {
+  "firm": "Blackstone",
+  "type": "smartrecruiters",
+  "ref": "Blackstone1"
+ },
+ {
+  "firm": "Blackstone",
+  "type": "workday",
+  "ref": "blackstone/wd1/Blackstone_Campus_Careers"
+ },
+ {
+  "firm": "Blackstone",
+  "type": "workday",
+  "ref": "blackstone/wd1/Blackstone_Careers"
+ },
+ {
+  "firm": "Block",
+  "type": "greenhouse",
+  "ref": "block"
+ },
+ {
+  "firm": "Blockchain.com",
+  "type": "greenhouse",
+  "ref": "blockchain"
+ },
+ {
+  "firm": "BlockTech",
+  "type": "ashby",
+  "ref": "blocktech"
+ },
+ {
+  "firm": "BNY",
+  "type": "oracle",
+  "ref": "eofe.fa.us2.oraclecloud.com/BNY-Careers"
+ },
+ {
+  "firm": "Brex",
+  "type": "greenhouse",
+  "ref": "brex"
+ },
+ {
+  "firm": "Bridgewater Associates",
+  "type": "greenhouse",
+  "ref": "bridgewater89"
+ },
+ {
+  "firm": "Brookfield",
+  "type": "workday",
+  "ref": "brookfield/wd5/brookfield"
+ },
+ {
+  "firm": "BTG Pactual",
+  "type": "greenhouse",
+  "ref": "btgpactual"
+ },
+ {
+  "firm": "BTG Pactual",
+  "type": "greenhouse",
+  "ref": "btgpactualchile"
+ },
+ {
+  "firm": "BTG Pactual",
+  "type": "greenhouse",
+  "ref": "btgpactualla"
+ },
+ {
+  "firm": "BTIG",
+  "type": "greenhouse",
+  "ref": "btig27"
+ },
+ {
+  "firm": "Burford Capital",
+  "type": "successfactors",
+  "ref": "careers.burfordcapital.com"
+ },
+ {
+  "firm": "BVNK",
+  "type": "greenhouse",
+  "ref": "bvnk"
+ },
+ {
+  "firm": "Bybit",
+  "type": "greenhouse",
+  "ref": "bybit"
+ },
+ {
+  "firm": "Cambridge Associates",
+  "type": "workday",
+  "ref": "cambridgeassociates/wd5/Cambridge_Associates"
+ },
+ {
+  "firm": "Capital Group",
+  "type": "workday",
+  "ref": "capgroup/wd1/capitalgroupcareers"
+ },
+ {
+  "firm": "Capital One",
+  "type": "workday",
+  "ref": "capitalone/wd12/Capital_One"
+ },
+ {
+  "firm": "Carlyle",
+  "type": "workday",
+  "ref": "carlyle/wd1/Carlyle"
+ },
+ {
+  "firm": "Carta",
+  "type": "greenhouse",
+  "ref": "carta"
+ },
+ {
+  "firm": "Castleton Commodities International",
+  "type": "workday",
+  "ref": "osv-cci/wd1/CCICareers"
+ },
+ {
+  "firm": "Caxton Associates",
+  "type": "workable",
+  "ref": "caxton"
+ },
+ {
+  "firm": "Cboe Global Markets",
+  "type": "workday",
+  "ref": "cboe/wd1/External_Career_CBOE"
+ },
+ {
+  "firm": "Celonis",
+  "type": "greenhouse",
+  "ref": "celonis"
+ },
+ {
+  "firm": "Centrica",
+  "type": "workday",
+  "ref": "centrica/wd3/Centrica"
+ },
+ {
+  "firm": "Charles River Associates",
+  "type": "greenhouse",
+  "ref": "charlesriverassociates"
+ },
+ {
+  "firm": "Chatham Financial",
+  "type": "smartrecruiters",
+  "ref": "chathamfinancial"
+ },
+ {
+  "firm": "Chatham Financial",
+  "type": "workday",
+  "ref": "chathamfinancial/wd501/ChathamFinancial"
+ },
+ {
+  "firm": "Checkout.com",
+  "type": "ashby",
+  "ref": "checkout.com"
+ },
+ {
+  "firm": "Chicago Trading Company",
+  "type": "greenhouse",
+  "ref": "chicagotradingcampus"
+ },
+ {
+  "firm": "CIBC",
+  "type": "workday",
+  "ref": "cibc/wd3/search"
+ },
+ {
+  "firm": "Cinven",
+  "type": "pinpoint",
+  "ref": "cinven"
+ },
+ {
+  "firm": "Citco",
+  "type": "oracle",
+  "ref": "fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Clarksons",
+  "type": "successfactors",
+  "ref": "careers.clarksons.com"
+ },
+ {
+  "firm": "Coinbase",
+  "type": "greenhouse",
+  "ref": "coinbase"
+ },
+ {
+  "firm": "Control Risks",
+  "type": "workable",
+  "ref": "control-risks-6"
+ },
+ {
+  "firm": "Copper.co",
+  "type": "greenhouse",
+  "ref": "copperco",
+  "also": [
+   "Copper"
+  ]
+ },
+ {
+  "firm": "CPP Investments",
+  "type": "workday",
+  "ref": "cppib/wd10/cppinvestments"
+ },
+ {
+  "firm": "Da Vinci",
+  "type": "greenhouse",
+  "ref": "davinciderivatives"
+ },
+ {
+  "firm": "Databricks",
+  "type": "greenhouse",
+  "ref": "databricks"
+ },
+ {
+  "firm": "Dataiku",
+  "type": "smartrecruiters",
+  "ref": "dataiku"
+ },
+ {
+  "firm": "Dataiku",
+  "type": "greenhouse",
+  "ref": "dataiku"
+ },
+ {
+  "firm": "DC Advisory",
+  "type": "workable",
+  "ref": "dcadvisory"
+ },
+ {
+  "firm": "Deliveroo",
+  "type": "greenhouse",
+  "ref": "deliveroo"
+ },
+ {
+  "firm": "Deliveroo",
+  "type": "ashby",
+  "ref": "deliveroo"
+ },
+ {
+  "firm": "Deutsche Bank",
+  "type": "workday",
+  "ref": "db/wd3/DBWebsite"
+ },
+ {
+  "firm": "DJE Kapital",
+  "type": "personio",
+  "ref": "dje-kapital-ag"
+ },
+ {
+  "firm": "Dow Jones",
+  "type": "workday",
+  "ref": "dowjones/wd1/Dow_Jones_Career"
+ },
+ {
+  "firm": "DRW",
+  "type": "greenhouse",
+  "ref": "drweng"
+ },
+ {
+  "firm": "DRW",
+  "type": "greenhouse",
+  "ref": "drwfr"
+ },
+ {
+  "firm": "DV Trading",
+  "type": "greenhouse",
+  "ref": "dvtrading"
+ },
+ {
+  "firm": "Dymon Asia",
+  "type": "greenhouse",
+  "ref": "dymonasiacapitalsingaporepteltd"
+ },
+ {
+  "firm": "Ebury",
+  "type": "greenhouse",
+  "ref": "ebury"
+ },
+ {
+  "firm": "Eclipse Trading",
+  "type": "greenhouse",
+  "ref": "eclipsetrading"
+ },
+ {
+  "firm": "EMERAM Capital Partners",
+  "type": "personio",
+  "ref": "emeram-capital-partners-gmbh"
+ },
+ {
+  "firm": "Engineers Gate",
+  "type": "greenhouse",
+  "ref": "engineersgate"
+ },
+ {
+  "firm": "ExodusPoint Capital Management",
+  "type": "greenhouse",
+  "ref": "exoduspoint"
+ },
+ {
+  "firm": "FactSet",
+  "type": "workday",
+  "ref": "factset/wd108/FactSetCareers"
+ },
+ {
+  "firm": "FalconX",
+  "type": "greenhouse",
+  "ref": "falconx"
+ },
+ {
+  "firm": "Fidelity Investments",
+  "type": "workday",
+  "ref": "fmr/wd1/FidelityCareers"
+ },
+ {
+  "firm": "Figma",
+  "type": "greenhouse",
+  "ref": "figma"
+ },
+ {
+  "firm": "Fireblocks",
+  "type": "greenhouse",
+  "ref": "fireblocks"
+ },
+ {
+  "firm": "Five Rings",
+  "type": "greenhouse",
+  "ref": "fiveringsllc"
+ },
+ {
+  "firm": "Flexport",
+  "type": "greenhouse",
+  "ref": "flexport"
+ },
+ {
+  "firm": "Flow Traders",
+  "type": "greenhouse",
+  "ref": "flowtraders"
+ },
+ {
+  "firm": "Flowdesk",
+  "type": "smartrecruiters",
+  "ref": "flowdesk"
+ },
+ {
+  "firm": "Frontier Economics",
+  "type": "workday",
+  "ref": "frontiereconomics/wd3/Frontier_Economics_Careers"
+ },
+ {
+  "firm": "FTI Consulting",
+  "type": "workday",
+  "ref": "fticonsulting/wd108/FTIConsultingCareers"
+ },
+ {
+  "firm": "G-Research",
+  "type": "workday",
+  "ref": "gresearch/wd103/G-Research"
+ },
+ {
+  "firm": "Galaxy",
+  "type": "greenhouse",
+  "ref": "galaxydigitalservices"
+ },
+ {
+  "firm": "Gartner",
+  "type": "workday",
+  "ref": "gartner/wd5/EXT"
+ },
+ {
+  "firm": "General Atlantic",
+  "type": "greenhouse",
+  "ref": "gacampus"
+ },
+ {
+  "firm": "General Atlantic",
+  "type": "greenhouse",
+  "ref": "generalatlantic"
+ },
+ {
+  "firm": "Geneva Trading",
+  "type": "greenhouse",
+  "ref": "genevatrading"
+ },
+ {
+  "firm": "Grant Thornton",
+  "type": "oracle",
+  "ref": "ehzq.fa.us2.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Graviton",
+  "type": "greenhouse",
+  "ref": "gravitonresearchcapital"
+ },
+ {
+  "firm": "Guggenheim Securities",
+  "type": "workday",
+  "ref": "guggenheim/wd1/Guggenheim_Careers"
+ },
+ {
+  "firm": "Guggenheim Securities",
+  "type": "workday",
+  "ref": "guggenheim/wd1/guggenheim_careers_campus"
+ },
+ {
+  "firm": "Guidehouse",
+  "type": "workday",
+  "ref": "guidehouse/wd1/External"
+ },
+ {
+  "firm": "Guidepoint",
+  "type": "greenhouse",
+  "ref": "guidepoint"
+ },
+ {
+  "firm": "Gunvor",
+  "type": "workday",
+  "ref": "gunvor/wd3/Gunvor_Careers"
+ },
+ {
+  "firm": "Hamilton Lane",
+  "type": "workday",
+  "ref": "hamiltonlane/wd108/Search"
+ },
+ {
+  "firm": "HarbourVest Partners",
+  "type": "workday",
+  "ref": "harbourvest/wd5/HVP"
+ },
+ {
+  "firm": "Hayfin Capital Management",
+  "type": "workable",
+  "ref": "hayfin-capital-management"
+ },
+ {
+  "firm": "HelloFresh",
+  "type": "greenhouse",
+  "ref": "hellofresh"
+ },
+ {
+  "firm": "Houlihan Lokey",
+  "type": "workday",
+  "ref": "hl/wd1/Campus"
+ },
+ {
+  "firm": "Hudson River Trading",
+  "type": "greenhouse",
+  "ref": "wehrtyou"
+ },
+ {
+  "firm": "IEX",
+  "type": "greenhouse",
+  "ref": "iex-interns"
+ },
+ {
+  "firm": "IK Partners",
+  "type": "recruitee",
+  "ref": "ikpartners"
+ },
+ {
+  "firm": "ING",
+  "type": "workday",
+  "ref": "ing/wd3/ICSGBLCOR"
+ },
+ {
+  "firm": "Inizio Ignite",
+  "type": "greenhouse",
+  "ref": "ashfieldadvisory"
+ },
+ {
+  "firm": "ION Group",
+  "type": "lever",
+  "ref": "ion"
+ },
+ {
+  "firm": "iSAM",
+  "type": "greenhouse",
+  "ref": "isam"
+ },
+ {
+  "firm": "Jane Street",
+  "type": "greenhouse",
+  "ref": "janestreet"
+ },
+ {
+  "firm": "Julius Baer",
+  "type": "workday",
+  "ref": "juliusbaer/wd3/External"
+ },
+ {
+  "firm": "Jump Trading",
+  "type": "greenhouse",
+  "ref": "jumptrading"
+ },
+ {
+  "firm": "Keyrock",
+  "type": "ashby",
+  "ref": "keyrock"
+ },
+ {
+  "firm": "Lazard",
+  "type": "oracle",
+  "ref": "icbpjb.fa.ocs.oraclecloud.com/LazardProfessionalCareers",
+  "also": [
+   "Lazard Asset Management"
+  ]
+ },
+ {
+  "firm": "Ledger",
+  "type": "ashby",
+  "ref": "ledger"
+ },
+ {
+  "firm": "Lendable",
+  "type": "ashby",
+  "ref": "lendable"
+ },
+ {
+  "firm": "Lexington Partners",
+  "type": "greenhouse",
+  "ref": "lexingtonpartners"
+ },
+ {
+  "firm": "Lincoln International",
+  "type": "greenhouse",
+  "ref": "lincolninternational"
+ },
+ {
+  "firm": "LionTree",
+  "type": "greenhouse",
+  "ref": "liontree"
+ },
+ {
+  "firm": "Lloyds Banking Group",
+  "type": "workday",
+  "ref": "lbg/wd3/LBG_Careers"
+ },
+ {
+  "firm": "M&G",
+  "type": "workday",
+  "ref": "mgpru/wd3/mandgprudential"
+ },
+ {
+  "firm": "Mako",
+  "type": "greenhouse",
+  "ref": "mako"
+ },
+ {
+  "firm": "Man Group",
+  "type": "greenhouse",
+  "ref": "mangroup"
+ },
+ {
+  "firm": "Man Group",
+  "type": "workday",
+  "ref": "mangroupplc/wd3/Man_Group_Careers"
+ },
+ {
+  "firm": "MarketAxess",
+  "type": "greenhouse",
+  "ref": "marketaxesscorporation"
+ },
+ {
+  "firm": "Marshall Wace",
+  "type": "greenhouse",
+  "ref": "mw-tech-grad"
+ },
+ {
+  "firm": "Marshall Wace",
+  "type": "greenhouse",
+  "ref": "mwinternshipprogram"
+ },
+ {
+  "firm": "Marshall Wace",
+  "type": "greenhouse",
+  "ref": "mwnaintern"
+ },
+ {
+  "firm": "Mastercard",
+  "type": "workday",
+  "ref": "mastercard/wd1/CorporateCareers"
+ },
+ {
+  "firm": "Maven Securities",
+  "type": "greenhouse",
+  "ref": "mavensecuritiesholdingltd"
+ },
+ {
+  "firm": "Maven Securities",
+  "type": "ashby",
+  "ref": "maven"
+ },
+ {
+  "firm": "Mercury",
+  "type": "greenhouse",
+  "ref": "mercury"
+ },
+ {
+  "firm": "MFS",
+  "type": "workday",
+  "ref": "mfs/wd1/MFS-Careers"
+ },
+ {
+  "firm": "Millennium",
+  "type": "workable",
+  "ref": "millennium-5"
+ },
+ {
+  "firm": "Mirakl",
+  "type": "greenhouse",
+  "ref": "mirakl"
+ },
+ {
+  "firm": "Mizuho",
+  "type": "workday",
+  "ref": "mizuhogroup/wd102/External"
+ },
+ {
+  "firm": "Moelis",
+  "type": "workday",
+  "ref": "moelis/wd1/Experienced-Hires"
+ },
+ {
+  "firm": "Mollie",
+  "type": "ashby",
+  "ref": "mollie"
+ },
+ {
+  "firm": "Morgan Stanley",
+  "type": "workday",
+  "ref": "ms/wd5/External"
+ },
+ {
+  "firm": "Morgan Stanley",
+  "type": "successfactors",
+  "ref": "careers.morganstanley.com.cn"
+ },
+ {
+  "firm": "Moss",
+  "type": "ashby",
+  "ref": "moss"
+ },
+ {
+  "firm": "MUFG",
+  "type": "workday",
+  "ref": "mufgub/wd3/MUFG-Careers"
+ },
+ {
+  "firm": "Nomura",
+  "type": "successfactors",
+  "ref": "careers.nomura.com"
+ },
+ {
+  "firm": "Nordea",
+  "type": "successfactors",
+  "ref": "careers.nordea.com"
+ },
+ {
+  "firm": "Northern Trust",
+  "type": "workday",
+  "ref": "ntrs/wd1/northerntrust"
+ },
+ {
+  "firm": "Notion",
+  "type": "ashby",
+  "ref": "notion"
+ },
+ {
+  "firm": "Oak Hill Advisors",
+  "type": "greenhouse",
+  "ref": "oakhilladvisors"
+ },
+ {
+  "firm": "OKX",
+  "type": "greenhouse",
+  "ref": "okx"
+ },
+ {
+  "firm": "Old Mission",
+  "type": "ashby",
+  "ref": "old-mission-capital"
+ },
+ {
+  "firm": "OMERS",
+  "type": "workday",
+  "ref": "omers/wd3/OMERS_External"
+ },
+ {
+  "firm": "OpenAI",
+  "type": "ashby",
+  "ref": "openai"
+ },
+ {
+  "firm": "Orbis",
+  "type": "workday",
+  "ref": "vhr-orbis/wd3/Orbis_Careers"
+ },
+ {
+  "firm": "Orbis",
+  "type": "successfactors",
+  "ref": "jobs.orbis.de"
+ },
+ {
+  "firm": "PA Consulting",
+  "type": "smartrecruiters",
+  "ref": "PAConsulting"
+ },
+ {
+  "firm": "Palantir",
+  "type": "smartrecruiters",
+  "ref": "palantir"
+ },
+ {
+  "firm": "Palantir",
+  "type": "lever",
+  "ref": "palantir"
+ },
+ {
+  "firm": "Payoneer",
+  "type": "greenhouse",
+  "ref": "payoneer"
+ },
+ {
+  "firm": "PayPal",
+  "type": "workday",
+  "ref": "paypal/wd1/jobs"
+ },
+ {
+  "firm": "PDT Partners",
+  "type": "greenhouse",
+  "ref": "pdtpartners"
+ },
+ {
+  "firm": "Pennylane",
+  "type": "ashby",
+  "ref": "pennylane"
+ },
+ {
+  "firm": "Perplexity",
+  "type": "ashby",
+  "ref": "perplexity"
+ },
+ {
+  "firm": "Pigment",
+  "type": "lever",
+  "ref": "pigment"
+ },
+ {
+  "firm": "Piper Sandler",
+  "type": "workday",
+  "ref": "pipersandler/wd501/Piper_Sandler_Careers"
+ },
+ {
+  "firm": "PJT Partners",
+  "type": "workday",
+  "ref": "pjtpartners/wd1/Careers"
+ },
+ {
+  "firm": "PJT Partners",
+  "type": "workday",
+  "ref": "pjtpartners/wd1/Students"
+ },
+ {
+  "firm": "Plaid",
+  "type": "ashby",
+  "ref": "plaid"
+ },
+ {
+  "firm": "Point72",
+  "type": "greenhouse",
+  "ref": "point72"
+ },
+ {
+  "firm": "PSP Investments",
+  "type": "workday",
+  "ref": "investpsp/wd3/psp_careers"
+ },
+ {
+  "firm": "Qonto",
+  "type": "ashby",
+  "ref": "qonto"
+ },
+ {
+  "firm": "Quadrature Capital",
+  "type": "greenhouse",
+  "ref": "quadraturecapital"
+ },
+ {
+  "firm": "Qube Research & Technologies",
+  "type": "greenhouse",
+  "ref": "quberesearchandtechnologies"
+ },
+ {
+  "firm": "Raine",
+  "type": "lever",
+  "ref": "raine"
+ },
+ {
+  "firm": "Raisin",
+  "type": "greenhouse",
+  "ref": "raisin"
+ },
+ {
+  "firm": "Ramp",
+  "type": "greenhouse",
+  "ref": "ramp"
+ },
+ {
+  "firm": "Ramp",
+  "type": "ashby",
+  "ref": "ramp"
+ },
+ {
+  "firm": "Raymond James",
+  "type": "workday",
+  "ref": "raymondjames/wd1/RaymondJamesCareers"
+ },
+ {
+  "firm": "Raymond James",
+  "type": "workday",
+  "ref": "raymondjames/wd1/RaymondJamesEarlyCareers"
+ },
+ {
+  "firm": "Ripple",
+  "type": "greenhouse",
+  "ref": "ripple"
+ },
+ {
+  "firm": "Robinhood",
+  "type": "greenhouse",
+  "ref": "robin_hood"
+ },
+ {
+  "firm": "Robinhood",
+  "type": "greenhouse",
+  "ref": "robinhood"
+ },
+ {
+  "firm": "Roland Berger",
+  "type": "smartrecruiters",
+  "ref": "RolandBerger"
+ },
+ {
+  "firm": "Rothschild & Co",
+  "type": "workday",
+  "ref": "rothschildandco/wd3/Rothschildandco_Lateral"
+ },
+ {
+  "firm": "Rystad Energy",
+  "type": "workable",
+  "ref": "rystad-energy"
+ },
+ {
+  "firm": "S&P Global",
+  "type": "workday",
+  "ref": "spgi/wd5/SPGI_Careers"
+ },
+ {
+  "firm": "Scalable Capital",
+  "type": "smartrecruiters",
+  "ref": "ScalableGmbH"
+ },
+ {
+  "firm": "Scalable Capital",
+  "type": "workable",
+  "ref": "scalable"
+ },
+ {
+  "firm": "Scale AI",
+  "type": "greenhouse",
+  "ref": "scaleai"
+ },
+ {
+  "firm": "Schroders",
+  "type": "pinpoint",
+  "ref": "schroders"
+ },
+ {
+  "firm": "Schroders",
+  "type": "oracle",
+  "ref": "ekbq.fa.em2.oraclecloud.com/CX_2"
+ },
+ {
+  "firm": "Scotiabank",
+  "type": "successfactors",
+  "ref": "jobs.scotiabank.com"
+ },
+ {
+  "firm": "Selini Capital",
+  "type": "greenhouse",
+  "ref": "selinicapital"
+ },
+ {
+  "firm": "Shell",
+  "type": "workday",
+  "ref": "shell/wd3/ShellCareers"
+ },
+ {
+  "firm": "Soros Fund Management",
+  "type": "greenhouse",
+  "ref": "familyoffice"
+ },
+ {
+  "firm": "Squarepoint Capital",
+  "type": "greenhouse",
+  "ref": "squarepointcapital"
+ },
+ {
+  "firm": "Standard Bank",
+  "type": "smartrecruiters",
+  "ref": "StandardBankGroup"
+ },
+ {
+  "firm": "Standard Bank",
+  "type": "workday",
+  "ref": "standard/wd1/Search"
+ },
+ {
+  "firm": "Standard Chartered",
+  "type": "successfactors",
+  "ref": "jobs.standardchartered.com"
+ },
+ {
+  "firm": "State Street",
+  "type": "workday",
+  "ref": "statestreet/wd1/Global"
+ },
+ {
+  "firm": "StepStone Group",
+  "type": "greenhouse",
+  "ref": "stepstone"
+ },
+ {
+  "firm": "Stifel",
+  "type": "smartrecruiters",
+  "ref": "stifel"
+ },
+ {
+  "firm": "Stripe",
+  "type": "greenhouse",
+  "ref": "stripe"
+ },
+ {
+  "firm": "SumUp",
+  "type": "greenhouse",
+  "ref": "sumup"
+ },
+ {
+  "firm": "Temasek",
+  "type": "successfactors",
+  "ref": "jobs.temasek.com.sg"
+ },
+ {
+  "firm": "Tencent",
+  "type": "workday",
+  "ref": "tencent/wd1/Tencent_Careers"
+ },
+ {
+  "firm": "Teneo",
+  "type": "greenhouse",
+  "ref": "teneolinkedin"
+ },
+ {
+  "firm": "Teza Technologies",
+  "type": "ashby",
+  "ref": "teza-technologies"
+ },
+ {
+  "firm": "The Brattle Group",
+  "type": "greenhouse",
+  "ref": "thebrattlegroup"
+ },
+ {
+  "firm": "Third Bridge",
+  "type": "smartrecruiters",
+  "ref": "ThirdBridge"
+ },
+ {
+  "firm": "Third Bridge",
+  "type": "greenhouse",
+  "ref": "thirdbridge"
+ },
+ {
+  "firm": "Thunes",
+  "type": "greenhouse",
+  "ref": "thunes"
+ },
+ {
+  "firm": "Tower Research Capital",
+  "type": "greenhouse",
+  "ref": "towerresearchcapital"
+ },
+ {
+  "firm": "TP ICAP",
+  "type": "workday",
+  "ref": "tp/wd107/TP-ICAP"
+ },
+ {
+  "firm": "TPG",
+  "type": "greenhouse",
+  "ref": "tpgcareers"
+ },
+ {
+  "firm": "Trading 212",
+  "type": "ashby",
+  "ref": "trading212"
+ },
+ {
+  "firm": "TransMarket Group",
+  "type": "greenhouse",
+  "ref": "transmarketgroup"
+ },
+ {
+  "firm": "Trexquant",
+  "type": "workable",
+  "ref": "trexquant"
+ },
+ {
+  "firm": "Uber",
+  "type": "smartrecruiters",
+  "ref": "uber"
+ },
+ {
+  "firm": "Uber",
+  "type": "oracle",
+  "ref": "iaziqy.fa.ocs.oraclecloud.com/UberCareers"
+ },
+ {
+  "firm": "Upvest",
+  "type": "ashby",
+  "ref": "upvest"
+ },
+ {
+  "firm": "Vanguard",
+  "type": "workday",
+  "ref": "vanguard/wd5/vanguard_external"
+ },
+ {
+  "firm": "Viking Global Investors",
+  "type": "greenhouse",
+  "ref": "vikingglobalinvestors"
+ },
+ {
+  "firm": "Virtu Financial",
+  "type": "greenhouse",
+  "ref": "virtu"
+ },
+ {
+  "firm": "Visa",
+  "type": "workday",
+  "ref": "visa/wd5/Visa"
+ },
+ {
+  "firm": "Warburg Pincus",
+  "type": "greenhouse",
+  "ref": "warburgpincusllc"
+ },
+ {
+  "firm": "Wells Fargo",
+  "type": "workday",
+  "ref": "wf/wd1/WellsFargoJobs"
+ },
+ {
+  "firm": "William Blair",
+  "type": "greenhouse",
+  "ref": "williamblair"
+ },
+ {
+  "firm": "Wincent",
+  "type": "ashby",
+  "ref": "wincent"
+ },
+ {
+  "firm": "Wintermute",
+  "type": "lever",
+  "ref": "wintermute-trading"
+ },
+ {
+  "firm": "Winton",
+  "type": "greenhouse",
+  "ref": "winton"
+ },
+ {
+  "firm": "Wise",
+  "type": "smartrecruiters",
+  "ref": "Wise"
+ },
+ {
+  "firm": "Wise",
+  "type": "greenhouse",
+  "ref": "wise"
+ },
+ {
+  "firm": "Wolt",
+  "type": "greenhouse",
+  "ref": "woltisrael"
+ },
+ {
+  "firm": "Wood Mackenzie",
+  "type": "workday",
+  "ref": "woodmac/wd3/woodmaccareers"
+ },
+ {
+  "firm": "WorldQuant",
+  "type": "greenhouse",
+  "ref": "worldquant"
+ },
+ {
+  "firm": "Xantium",
+  "type": "greenhouse",
+  "ref": "xantium"
+ },
+ {
+  "firm": "XTX Markets",
+  "type": "greenhouse",
+  "ref": "xtxmarketstechnologies"
+ },
+ {
+  "firm": "UiPath",
+  "type": "ashby",
+  "ref": "uipath"
+ },
+ {
+  "firm": "Satispay",
+  "type": "ashby",
+  "ref": "satispay"
+ },
+ {
+  "firm": "Scalapay",
+  "type": "greenhouse",
+  "ref": "scalapaysrl"
+ },
+ {
+  "firm": "Euronext (Borsa Italiana)",
+  "type": "workday",
+  "ref": "hrhub/wd3/Euronext_Career_Page"
+ },
+ {
+  "firm": "Marex",
+  "type": "breezy",
+  "ref": "marex"
+ },
+ {
+  "firm": "Moneyfarm",
+  "type": "workable",
+  "ref": "moneyfarm"
+ },
+ {
+  "firm": "Crypto.com",
+  "type": "lever",
+  "ref": "crypto"
+ },
+ {
+  "firm": "TravelPerk",
+  "type": "pinpoint",
+  "ref": "travelperk"
+ },
+ {
+  "firm": "Typeform",
+  "type": "greenhouse",
+  "ref": "typeform"
+ },
+ {
+  "firm": "Monzo",
+  "type": "greenhouse",
+  "ref": "monzo"
+ },
+ {
+  "firm": "Starling Bank",
+  "type": "workable",
+  "ref": "starling-bank"
+ },
+ {
+  "firm": "N26",
+  "type": "greenhouse",
+  "ref": "n26"
+ },
+ {
+  "firm": "Trade Republic",
+  "type": "greenhouse",
+  "ref": "traderepublicbank"
+ },
+ {
+  "firm": "Partners Group",
+  "type": "successfactors",
+  "ref": "jobs.partnersgroup.com"
+ },
+ {
+  "firm": "Pleo",
+  "type": "ashby",
+  "ref": "pleo"
+ },
+ {
+  "firm": "Triton Partners",
+  "type": "workday",
+  "ref": "tritonpartners/wd3/External"
+ },
+ {
+  "firm": "Alpha FMC",
+  "type": "greenhouse",
+  "ref": "alphafmc"
+ },
+ {
+  "firm": "Battery Ventures",
+  "type": "greenhouse",
+  "ref": "batteryventures"
+ },
+ {
+  "firm": "Financial Technology Partners",
+  "type": "greenhouse",
+  "ref": "financialtechnologypartners"
+ },
+ {
+  "firm": "Forvis Mazars",
+  "type": "greenhouse",
+  "ref": "forvismazars"
+ },
+ {
+  "firm": "GSA Capital",
+  "type": "greenhouse",
+  "ref": "gsacapital"
+ },
+ {
+  "firm": "Insight Partners",
+  "type": "greenhouse",
+  "ref": "insight"
+ },
+ {
+  "firm": "Orchard Global",
+  "type": "greenhouse",
+  "ref": "orchard"
+ },
+ {
+  "firm": "Quantbot Technologies",
+  "type": "greenhouse",
+  "ref": "quantbot-technologies"
+ },
+ {
+  "firm": "Amber Group",
+  "type": "lever",
+  "ref": "ambergroup"
+ },
+ {
+  "firm": "Oliver Wyman",
+  "type": "lever",
+  "ref": "oliverwyman"
+ },
+ {
+  "firm": "Apollo Global Management",
+  "type": "ashby",
+  "ref": "apollo"
+ },
+ {
+  "firm": "Orchard Global",
+  "type": "ashby",
+  "ref": "orchard"
+ },
+ {
+  "firm": "Graviton",
+  "type": "smartrecruiters",
+  "ref": "graviton"
+ },
+ {
+  "firm": "Legal & General",
+  "type": "smartrecruiters",
+  "ref": "legalandgeneral"
+ },
+ {
+  "firm": "StepStone Group",
+  "type": "smartrecruiters",
+  "ref": "stepstonegroup"
+ },
+ {
+  "firm": "TP ICAP",
+  "type": "smartrecruiters",
+  "ref": "tpicap"
+ },
+ {
+  "firm": "Aberdeen Group",
+  "type": "workday",
+  "ref": "abrdn/wd3/abrdn"
+ },
+ {
+  "firm": "Aberdeen Group",
+  "type": "workday",
+  "ref": "abrdn/wd3/AberdeenEarlyCareer"
+ },
+ {
+  "firm": "Accuracy",
+  "type": "page",
+  "ref": "https://www.accuracy.com/careers/why-choose-us/ https://www.accuracy.com/careers/joining-accuracy/"
+ },
+ {
+  "firm": "AIMCo",
+  "type": "workday",
+  "ref": "aimco/wd10/AIMCoCareers"
+ },
+ {
+  "firm": "Albourne Partners",
+  "type": "page",
+  "ref": "https://www.albourne.com/albourne/careers https://www.albourne.com https://www.albourne.com/albourne/team https://www.albourne.com/albourne/openprotocol"
+ },
+ {
+  "firm": "Algebris",
+  "type": "page",
+  "ref": "https://www.algebris.com/careers/ https://www.algebris.com/market-views/the-algebris-view-financials-opportunities-for-active-stock-pickers/ https://www.algebris.com/market-views/global-credit-bullets-central-banks-diverging-paths-and-broadening-opportunities/ https://www.algebris.com/category/policy-research/"
+ },
+ {
+  "firm": "Amazon",
+  "type": "page",
+  "ref": "https://www.amazon.jobs"
+ },
+ {
+  "firm": "American Express",
+  "type": "page",
+  "ref": "https://americanexpress.com/en-us/careers https://americanexpress.com/en-us/careers https://careers.americanexpress.com/?inav=footer_careers https://careers.americanexpress.com/en/sites/CX_1/my-profile/sign-in"
+ },
+ {
+  "firm": "AmplifyME",
+  "type": "page",
+  "ref": "https://amplifyme.com/blog/tag/careers https://amplifyme.com/blog/early-careers-hiring-in-2027 https://amplifyme.com/blog/dare-bianca-sabatini-early-careers-manager https://amplifyme.com/blog/london-summer-internship-in-markets-banking-quant"
+ },
+ {
+  "firm": "Antin Infrastructure Partners",
+  "type": "teamtailor",
+  "ref": "antininfrastructurepartners-1655458195"
+ },
+ {
+  "firm": "Arbuthnot Latham",
+  "type": "page",
+  "ref": "https://careers.arbuthnotlatham.co.uk/ https://arbuthnotlatham.co.uk/meet-our-people https://careers.arbuthnotlatham.co.uk/working-for-us/early-careers.aspx https://careers.arbuthnotlatham.co.uk/working-for-us"
+ },
+ {
+  "firm": "Baird",
+  "type": "page",
+  "ref": "http://www.bairdcareers.com/ https://www.bairdcareers.com/ https://www.bairdwealth.com/careers-and-more/retailinvestor/ http://www.bairdcareers.com/internships/"
+ },
+ {
+  "firm": "Balyasny Asset Management",
+  "type": "page",
+  "ref": "https://www.bamfunds.com/careers https://www.bamfunds.com/careers/internships https://www.bamfunds.com/careers/early-career https://www.bamfunds.com/news-and-insights/from-intern-to-full-time-engineer"
+ },
+ {
+  "firm": "Bending Spoons",
+  "type": "page",
+  "ref": "https://bendingspoons.com/careers https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=home&utm_content=footer_link https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=home&utm_content=prefooter_CTA https://opportunities.bendingspoons.com/?utm_source=bendingspoons&utm_medium=website&utm_campaign=careers&utm_content=nav_link"
+ },
+ {
+  "firm": "Berenberg",
+  "type": "page",
+  "ref": "https://careers.berenberg.com/de https://careers.berenberg.com/de/early-careers/ausbildung https://careers.berenberg.com/de/early-careers/duales-studium https://careers.berenberg.com/de/early-careers/praktikumsmoglichkeiten/summer-internship-programm"
+ },
+ {
+  "firm": "BlueOrchard",
+  "type": "page",
+  "ref": "https://www.blueorchard.com/careers/ https://blueorchard.bamboohr.com/careers/300"
+ },
+ {
+  "firm": "Caledonia Investments",
+  "type": "page",
+  "ref": "https://www.caledonia.com/about/our-people/ https://www.caledonia.com/about/our-intern-programme/ https://www.caledonia.com/news-views/latest-external-research/"
+ },
+ {
+  "firm": "Campbell Lutyens",
+  "type": "page",
+  "ref": "https://www.lazard.com/careers/ https://www.lazard.com/careers/inside-lazard/ https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardProfessionalCareers https://www.lazard.com/research-insights/"
+ },
+ {
+  "firm": "Centerview Partners",
+  "type": "page",
+  "ref": "https://www.centerviewpartners.com/careers https://www.prnewswire.com/news-releases/vault-releases-2026-rankings-of-best-investment-banking-firms-to-work-for-302808182.html https://www.prnewswire.com/news-releases/business-technology-latest-news/internet-technology-list/ https://www.prnewswire.com/news-releases/consumer-technology-latest-news/cloud-computing-internet-of-things-list/"
+ },
+ {
+  "firm": "CITIC CLSA",
+  "type": "workday",
+  "ref": "citicclsa/wd3/External"
+ },
+ {
+  "firm": "Clayton, Dubilier & Rice",
+  "type": "page",
+  "ref": "https://www.cdr.com/working-at-cdr https://www.cdr.com/job-applicant-privacy-notice"
+ },
+ {
+  "firm": "Climate Investment",
+  "type": "page",
+  "ref": "https://www.climateinvestment.com/about-us https://www.climateinvestment.com/about-us/careers https://jobs.climateinvestment.com/companies"
+ },
+ {
+  "firm": "Corient",
+  "type": "workday",
+  "ref": "ci/wd3/CORIENT_EXTERNAL_CAREER-SITE"
+ },
+ {
+  "firm": "Crédit Agricole",
+  "type": "page",
+  "ref": "https://www.ca-cib.com/en/career https://www.ca-cib.com/en/careers/why-join-us https://jobs.ca-cib.com/homepage.aspx?LCID=2057 https://www.ca-cib.com/en/about-us/compliance-rules/reliance-international-dealer-exemption-canada-securities-business"
+ },
+ {
+  "firm": "CVC",
+  "type": "page",
+  "ref": "https://www.cvc.com/about/our-people/ https://www.cvc.com/about/working-at-cvc/ https://www.cvc.com/strategies/strategic-opportunities/ https://www.cvc.com/media/news/2026/cdn77-agrees-partnership-with-cvc-for-the-next-stage-of-its-infrastructure-growth/"
+ },
+ {
+  "firm": "D. E. Shaw",
+  "type": "page",
+  "ref": "https://www.deshaw.com/careers https://www.deshaw.com/careers/benefits https://www.deshaw.com/careers/internships https://www.deshaw.com/careers/internal-communications-associate-5902"
+ },
+ {
+  "firm": "Dare",
+  "type": "page",
+  "ref": "https://www.dare.global/careers/ https://careers.dare.global/"
+ },
+ {
+  "firm": "Davidson Kempner Capital Management",
+  "type": "page",
+  "ref": "https://www.davidsonkempner.com/careers https://www.davidsonkempner.com/people https://job-boards.greenhouse.io/1456754456yhgbhfg/jobs/6757249002?gh_src=03e8b4102us https://www.davidsonkempner.com/people?department=research"
+ },
+ {
+  "firm": "Deel",
+  "type": "page",
+  "ref": "https://deel.com/careers/ https://deel.com/job-description-templates/ https://deel.com/solutions/open-api/ https://deel.com/job-description-templates/scrum-master"
+ },
+ {
+  "firm": "Deutsche Beteiligungs AG",
+  "type": "page",
+  "ref": "https://www.dbag.com/careers/ https://www.dbag.com/newsroom/detail/exploit-new-opportunities/ https://www.dbag.com/shareholder-relations/corporate-governance/internal-regulations-for-the-supervisory-board/ https://dbag.careers.hibob.com/jobs"
+ },
+ {
+  "firm": "EDF Trading",
+  "type": "workday",
+  "ref": "edftrading/wd1/EDFTrading"
+ },
+ {
+  "firm": "EQT",
+  "type": "greenhouse",
+  "ref": "eqtpartners"
+ },
+ {
+  "firm": "Equiteq",
+  "type": "page",
+  "ref": "https://www.equiteq.com/careers https://www.equiteq.com/careers/students-graduates https://www.equiteq.com/careers/experienced-professionals https://equiteq.careers.hibob.com/jobs"
+ },
+ {
+  "firm": "Equitix",
+  "type": "page",
+  "ref": "https://equitix.com/about/careers/"
+ },
+ {
+  "firm": "Evercore",
+  "type": "talnet",
+  "ref": "evercore.tal.net/brand-5"
+ },
+ {
+  "firm": "Evercore",
+  "type": "talnet",
+  "ref": "evercore.tal.net/brand-4"
+ },
+ {
+  "firm": "Evercore",
+  "type": "talnet",
+  "ref": "evercore.tal.net/brand-6"
+ },
+ {
+  "firm": "Fitch Ratings",
+  "type": "page",
+  "ref": "https://careers.fitch.group https://www.fitch.group/careers https://careers.fitch.group/go/View-All-Jobs/8883701/ https://careers.fitch.group/content/Early-Talent/?locale=en_US"
+ },
+ {
+  "firm": "GP Bullhound",
+  "type": "page",
+  "ref": "https://www.gpbullhound.com/careers/ https://www.gpbullhound.com/jobs/"
+ },
+ {
+  "firm": "Greenhill",
+  "type": "page",
+  "ref": "https://www.greenhill.com/americas/careers https://www.greenhill.com/americas/who-we-are/our-people https://www.greenhill.com/americas/banking/mizuho-greenhill-international-presence https://www.greenhill.com/americas/research"
+ },
+ {
+  "firm": "Harris Williams",
+  "type": "workday",
+  "ref": "pnc/wd5/HarrisWilliams"
+ },
+ {
+  "firm": "Hellman & Friedman",
+  "type": "page",
+  "ref": "https://hf.com/meet-the-hf-team/ https://www.hf.com/meet-the-hf-team/"
+ },
+ {
+  "firm": "Hg",
+  "type": "page",
+  "ref": "https://www.hgcapital.com/people"
+ },
+ {
+  "firm": "HSBC",
+  "type": "page",
+  "ref": "https://www.hsbc.com/careers https://www.hsbc.com/careers/find-a-job https://www.hsbc.com/careers/life-at-hsbc https://www.hsbc.com/who-we-are/hsbc-and-digital/hsbc-patents-and-research-papers"
+ },
+ {
+  "firm": "IBM",
+  "type": "page",
+  "ref": "https://ibm.com/careers https://ibm.com/careers https://www.ibm.com/careers/blog https://www.ibm.com/careers/areas"
+ },
+ {
+  "firm": "ICE",
+  "type": "page",
+  "ref": "https://www.ice.com/careers https://www.ice.com/careers/intern"
+ },
+ {
+  "firm": "IMC Trading",
+  "type": "greenhouse",
+  "ref": "imc"
+ },
+ {
+  "firm": "InfraRed Capital Partners",
+  "type": "page",
+  "ref": "https://www.ircp.com/talent/early-careers/ https://www.ircp.com/talent/ https://www.ircp.com/talent/job-vacancies/"
+ },
+ {
+  "firm": "Inverto",
+  "type": "page",
+  "ref": "https://inverto.com/en/careers/ https://inverto.com/en/careers/blog/ https://inverto.com/en/careers/faqs/ https://inverto.com/en/careers/career-opportunities/"
+ },
+ {
+  "firm": "Investindustrial",
+  "type": "page",
+  "ref": "https://www.investindustrial.com/who-we-are/People-1.html"
+ },
+ {
+  "firm": "IQT",
+  "type": "page",
+  "ref": "https://www.iqt.org/careers"
+ },
+ {
+  "firm": "Jain Global",
+  "type": "workday",
+  "ref": "jainglobal/wd5/LinkedInCareerSite"
+ },
+ {
+  "firm": "Jefferies",
+  "type": "talnet",
+  "ref": "jefferies.tal.net/brand-4"
+ },
+ {
+  "firm": "Kearney",
+  "type": "workday",
+  "ref": "kearney/wd504/External"
+ },
+ {
+  "firm": "King Street Capital Management",
+  "type": "page",
+  "ref": "https://www.kingstreet.com/Culture_Careers"
+ },
+ {
+  "firm": "KKR",
+  "type": "page",
+  "ref": "https://www.kkr.com/careers https://www.kkr.com/careers/citizenship https://www.kkr.com/careers/student-careers https://www.kkr.com/careers/student-careers/student-career-opportunities"
+ },
+ {
+  "firm": "Korn Ferry",
+  "type": "talnet",
+  "ref": "kornferry.tal.net/brand-4"
+ },
+ {
+  "firm": "Kroll",
+  "type": "page",
+  "ref": "https://careers.kroll.com/en https://careers.kroll.com/en/listing-page?keyword=&location=&experiencelevel=EarlyCareers https://careers.kroll.com/listing-page?keyword=&location="
+ },
+ {
+  "firm": "L'Oréal",
+  "type": "page",
+  "ref": "https://careers.loreal.com https://careers.loreal.com https://careers.loreal.com/ https://careers.loreal.com/en"
+ },
+ {
+  "firm": "LaSalle",
+  "type": "workday",
+  "ref": "jll/wd1/lasallecareers"
+ },
+ {
+  "firm": "Livingstone Partners",
+  "type": "page",
+  "ref": "https://livingstonepartners.com/en/about-us/work-at-livingstone/ https://livingstonepartners.com/en/insights/agricultural-automation-ma/ https://livingstonepartners.com/en/services/ma-sell-side/ https://livingstonepartners.com/en/position/investment-banking-summer-analyst/"
+ },
+ {
+  "firm": "LMR Partners",
+  "type": "page",
+  "ref": "https://www.lmrpartners.com/careers"
+ },
+ {
+  "firm": "Macquarie",
+  "type": "page",
+  "ref": "https://www.macquarie.com/careers.html https://recruitment.macquarie.com/careers https://www.macquarie.com/nl/en/careers.html https://www.macquarie.com/fr/en/careers/graduates-and-interns.html"
+ },
+ {
+  "firm": "Moody's",
+  "type": "page",
+  "ref": "https://careers.moodys.com/ https://careers.moodys.com/en/early-careers https://careers.moodys.com/en/category/early-career-opportunities-and-programs-jobs/49841/9442032/1 https://careers.moodys.com/en/saved-jobs"
+ },
+ {
+  "firm": "NatWest Markets",
+  "type": "page",
+  "ref": "https://www.natwestgroup.com/careers-at-natwest-group.html https://www.natwestgroup.com/who-we-are/working-at-natwest-group.html https://www.natwestgroup.com/who-we-are/working-at-natwest-group/health-and-safety.html https://www.natwestgroup.com/who-we-are/our-brands/rbs-international.html"
+ },
+ {
+  "firm": "Oliver Wyman",
+  "type": "workday",
+  "ref": "mmc/wd1/MMC",
+  "also": [
+   "NERA Economic Consulting"
+  ]
+ },
+ {
+  "firm": "Norges Bank",
+  "type": "page",
+  "ref": "https://www.nbim.no/en/about-us/career/ https://www.nbim.no/en/about-us/career/graduate-programme/ https://www.nbim.no/en/about-us/career/summer-internship/ https://www.nbim.no/en/about-us/career/people-culture-and-diversity/meet-our-people/meet-our-former-summer-interns/"
+ },
+ {
+  "firm": "Oxera",
+  "type": "teamtailor",
+  "ref": "oxera"
+ },
+ {
+  "firm": "P&G",
+  "type": "page",
+  "ref": "https://www.pgcareers.com https://www.pgcareers.com/ https://www.pgcareers.com/eu/en https://www.pgcareers.com/eu/search-results"
+ },
+ {
+  "firm": "Panmure Liberum",
+  "type": "page",
+  "ref": "https://www.panmureliberum.com/careers https://www.panmureliberum.com/careers/ https://www.panmureliberum.com/people https://research.panmureliberum.com/"
+ },
+ {
+  "firm": "Permira",
+  "type": "page",
+  "ref": "https://www.permira.com/people https://www.permira.com/people/meet-our-people https://www.permira.com/people/life-at-permira"
+ },
+ {
+  "firm": "PGIM",
+  "type": "page",
+  "ref": "https://www.pgim.com/us/en/institutional/about/careers https://www.pgim.com/content/pgim/us/en/institutional/about/careers https://www.pgim.com/us/en/institutional/insights/markets-in-motion/fed-debate-heats-up-amid-resilient-jobs-growth https://www.pgim.com/us/en/institutional/investments/strategies/equity/quantitative-equity/international-equity-eafe"
+ },
+ {
+  "firm": "PIMCO",
+  "type": "workday",
+  "ref": "pimco/wd1/pimco-careers"
+ },
+ {
+  "firm": "Plural Strategy",
+  "type": "greenhouse",
+  "ref": "pluralstrategygroup"
+ },
+ {
+  "firm": "Principal Asset Management",
+  "type": "page",
+  "ref": "https://www.principal.com/about-us/careers https://www.principal.com/about-us/careers/principal-financial-network"
+ },
+ {
+  "firm": "Record Financial Group",
+  "type": "page",
+  "ref": "https://recordfg.com/careers/ https://recordfg.com/sustainability/our-people/"
+ },
+ {
+  "firm": "Redburn",
+  "type": "page",
+  "ref": "https://www.redburnatlantic.com/en/careers/ https://www.redburnatlantic.com/en/careers/working-here/ https://www.redburnatlantic.com/en/careers/colleague-stories/ https://www.redburnatlantic.com/en/asset-management/open-architecture/"
+ },
+ {
+  "firm": "Rede Partners",
+  "type": "page",
+  "ref": "https://www.rede-partners.com/people"
+ },
+ {
+  "firm": "Rokos Capital Management",
+  "type": "page",
+  "ref": "https://www.rokoscapital.com/careers https://www.rokoscapital.com"
+ },
+ {
+  "firm": "Schonfeld Strategic Advisors",
+  "type": "greenhouse",
+  "ref": "schonfeld"
+ },
+ {
+  "firm": "Sculptor Capital Management",
+  "type": "workday",
+  "ref": "sculptor/wd12/Sculptor_External_Career_Site"
+ },
+ {
+  "firm": "Silver Lake",
+  "type": "page",
+  "ref": "https://www.silverlake.com/people/"
+ },
+ {
+  "firm": "Silver Point Capital",
+  "type": "page",
+  "ref": "https://www.silverpointcapital.com/careers/ https://www.silverpointcapital.com/our-strategies/credit-market-opportunities/ https://www.silverpointcapital.com/privacy-notice-for-job-applicants-and-employees/"
+ },
+ {
+  "firm": "Sixth Street",
+  "type": "workday",
+  "ref": "sixthstreet/wd1/sixthstreetcareers"
+ },
+ {
+  "firm": "Société Générale",
+  "type": "oracle",
+  "ref": "fa-erng-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "St James's Place",
+  "type": "page",
+  "ref": "https://sjp.co.uk/careers/ https://clientsites.sanctuarygraduates.co.uk/sjp2026/?ref=SJPWebsite https://sjp.co.uk/careers/students-and-graduates/ https://sjp.co.uk/careers/students-and-graduates/internships/"
+ },
+ {
+  "firm": "Summa Equity",
+  "type": "page",
+  "ref": "https://summaequity.com/company/career/ https://summaequity.com/company/careers/ https://summaequity.com/strategy/active-ownership/ https://summaequity.com/company/internship/"
+ },
+ {
+  "firm": "Susquehanna International Group",
+  "type": "page",
+  "ref": "https://www.sig.com/careers/ https://www.sig.com/careers/quant/ https://www.sig.com/careers/interns-co-ops/"
+ },
+ {
+  "firm": "TD Securities",
+  "type": "workday",
+  "ref": "td/wd3/TD_Bank_Careers"
+ },
+ {
+  "firm": "TikTok",
+  "type": "page",
+  "ref": "https://careers.tiktok.com?lang=en https://lifeattiktok.com/earlycareers https://careers.tiktok.com/position/application https://careers.tiktok.com/earlycareers"
+ },
+ {
+  "firm": "Trill Impact",
+  "type": "page",
+  "ref": "https://www.trillimpact.com/career https://www.trillimpact.com/buyout-internship-sthlm https://www.trillimpact.com/buyout-internship"
+ },
+ {
+  "firm": "Two Sigma",
+  "type": "page",
+  "ref": "https://careers.twosigma.com https://careers.twosigma.com/ https://www.twosigma.com/careers/ https://careers.twosigma.com/careers/InternshipsAndEarlyCareers"
+ },
+ {
+  "firm": "Verition Fund Management",
+  "type": "greenhouse",
+  "ref": "veritiongroupllc"
+ },
+ {
+  "firm": "Verition Fund Management",
+  "type": "greenhouse",
+  "ref": "veritiongroupllcinternships"
+ },
+ {
+  "firm": "Waterland Private Equity",
+  "type": "page",
+  "ref": "https://www.waterlandpe.com/careers/ https://www.waterlandpe.com/about-us/people/ https://www.waterlandpe.com/career/3-3-private-equity-internship/ https://www.waterlandpe.com/career/stage-paris/"
+ },
+ {
+  "firm": "Zeus Capital",
+  "type": "page",
+  "ref": "https://zeuscapital.co.uk/about-us/careers/ https://zeuscapital.co.uk/news/zeus-launches-fund/ https://zeuscapital.co.uk/news/zeus-2027-internship/ https://zeuscapital.co.uk/equities/"
+ },
+ {
+  "firm": "ZS",
+  "type": "page",
+  "ref": "https://zs.com/careers https://jobs.zs.com/all/jobs https://zs.com/careers/events https://zs.com/capabilities/research-and-development"
+ },
+ {
+  "firm": "BRD",
+  "type": "page",
+  "ref": "https://www.brd.ro/cariere https://careers.societegenerale.com/en https://www.brd.ro/despre-brd/cariere/dezvolta-te/stagii-brd https://www.brd.ro/persoane-fizice/carduri-si-conturi/transferuri/transferuri-nationale-si-internationale"
+ },
+ {
+  "firm": "National Bank of Romania",
+  "type": "page",
+  "ref": "https://www.bnr.ro/24208-zilele-carierei-in-bnr https://www.bnr.ro/1203-proces-de-recrutare-si-selectie https://www.bnr.ro/1219-relatii-internationale https://www.bnr.ro/1224-organisme-internationale"
+ },
+ {
+  "firm": "Bucharest Stock Exchange",
+  "type": "page",
+  "ref": "https://www.bvb.ro/AboutUs/Careers https://www.bvb.ro/AboutUs/InternationalRelations https://www.bvb.ro/FinancialInstruments/Markets/AdvancedSearch https://www.bvb.ro/AboutUs/VacantPositions"
+ },
+ {
+  "firm": "Libra Internet Bank",
+  "type": "page",
+  "ref": "https://www.librabank.ro/Cariere https://www.librabank.ro/info-cariere https://www.librabank.ro/Cariere?utm_source=LB&utm_medium=online-box-hp&utm_term=link&utm_content=box-hp&utm_campaign=joburi-hp https://www.librabank.ro/rapoarte-Libra-Internet-Bank"
+ },
+ {
+  "firm": "BRK Financial Group",
+  "type": "page",
+  "ref": "https://www.brk.ro/despre-noi/cariere/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/avantaje-online-intern/ https://www.brk.ro/cum-tranzactionez/online/piata-interna-online/comisioane-online-intern/"
+ },
+ {
+  "firm": "TradeVille",
+  "type": "page",
+  "ref": "https://tradeville.ro/cariere"
+ },
+ {
+  "firm": "GapMinder",
+  "type": "page",
+  "ref": "https://gapminder.vc/hiring-in-the-age-of-ai-why-scaling-a-company-no-longer-means-hiring-more-people/ https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization https://www.bcg.com/publications/2026/ai-will-reshape-more-jobs-than-it-replaces"
+ },
+ {
+  "firm": "Banco BPM",
+  "type": "page",
+  "ref": "https://gruppo.bancobpm.it/lavora-con-noi/ https://gruppo.bancobpm.it/persone-e-valori/lavora-con-noi/curriculum/"
+ },
+ {
+  "firm": "BPER",
+  "type": "oracle",
+  "ref": "fa-ewnv-saasfaprod1.fa.ocs.oraclecloud.com/BPER-Lavora-Con-Noi"
+ },
+ {
+  "firm": "FinecoBank",
+  "type": "page",
+  "ref": "https://about.finecobank.com/it/careers/"
+ },
+ {
+  "firm": "Azimut",
+  "type": "page",
+  "ref": "https://www.azimut-group.com/careers https://www.azimut-group.com/international-presence"
+ },
+ {
+  "firm": "Equita",
+  "type": "page",
+  "ref": "https://www.equita.eu/it/careers.html https://www.equita.eu/it/investor-relations/internal-dealing.html https://www.equita.eu/it/equity-research-area/index.html"
+ },
+ {
+  "firm": "Cassa Depositi e Prestiti",
+  "type": "page",
+  "ref": "https://www.cdp.it/pages/it/lavora-con-noi/ https://www.cdp.it/pages/it/news/analisi-e-scenari/pubblicazioni/sfide-e-opportunita-per-la-navalmeccanica-italiana-nel-nuovo-scenario-globale?contentId=TNK181542"
+ },
+ {
+  "firm": "Eurizon",
+  "type": "page",
+  "ref": "https://www.eurizoncapital.com/it-IT/chi-siamo/lavora-con-noi https://www.eurizoncapital.com/it-IT/analisi-mercati/investimenti-in-europa-opportunita-e-asset-class"
+ },
+ {
+  "firm": "Exor",
+  "type": "page",
+  "ref": "https://www.exor.com/pages/exor/governance/management"
+ },
+ {
+  "firm": "Conio",
+  "type": "page",
+  "ref": "https://www.conio.com/en/jobs https://www.conio.com/en/jobs/open-positions https://www.conio.com/en/jobs/open-positions/cybersecurity-engineer https://www.conio.com/en/jobs/open-positions/compliance-specialist"
+ },
+ {
+  "firm": "Young Platform",
+  "type": "page",
+  "ref": "https://www.youngplatform.com/en/jobs/"
+ },
+ {
+  "firm": "Banca Sella",
+  "type": "workday",
+  "ref": "sellagroup/wd3/ID01"
+ },
+ {
+  "firm": "Banca Akros",
+  "type": "page",
+  "ref": "https://www.bancaakros.it/lavora-con-noi/ https://www.bancaakros.it/in-primo-piano/comunicazioni-corporate/comunicati-stampa/insieme-ogni-sfida-e-unopportunita-la-nuova-immagine-di-banca-akros/ https://www.bancaakros.it/la-nostra-offerta/research/ https://www.bancaakros.it/la-nostra-offerta/research/sponsored-research/"
+ },
+ {
+  "firm": "Intermonte",
+  "type": "page",
+  "ref": "https://intermonte.it/it/chi-siamo/key-people/management.html https://intermonte.it/static/upload/co0/co001-012-codice-interno-comportamento_def.pdf"
+ },
+ {
+  "firm": "Eni",
+  "type": "oracle",
+  "ref": "fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com/CX_1004"
+ },
+ {
+  "firm": "Enel",
+  "type": "page",
+  "ref": "https://www.enel.com/careers/teams https://jobs.enel.com/en_US/careers https://www.enel.com/careers/culture https://jobs.enel.com/en_US/careers/Students"
+ },
+ {
+  "firm": "A2A",
+  "type": "oracle",
+  "ref": "hdeh.fa.em3.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "CaixaBank",
+  "type": "page",
+  "ref": "https://caixabankcareers.com/ https://caixabankcareers.com/?locale=es_ES https://caixabankcareers.com/search/?q=&locationsearch= https://caixabankcareers.com/search/"
+ },
+ {
+  "firm": "iBanFirst",
+  "type": "page",
+  "ref": "https://ibanfirst.com/careers https://ibanfirst.com/solutions/industries/manage-international-investments https://ibanfirst.com/platform/international-payment-tracking"
+ },
+ {
+  "firm": "GVC Gaesco",
+  "type": "page",
+  "ref": "https://gvcgaesco.es/es/trabaje-con-nosotros"
+ },
+ {
+  "firm": "Nauta",
+  "type": "page",
+  "ref": "https://www.nautacapital.com/careers http://eepurl.com/duawyD"
+ },
+ {
+  "firm": "Suma Capital",
+  "type": "page",
+  "ref": "https://sumacapital.com/talento/ https://sumacapital.com/wp-content/uploads/2025/10/Protocolo-Sistema-Interno-de-Informacion_v5-23102025.pdf"
+ },
+ {
+  "firm": "Glovo",
+  "type": "page",
+  "ref": "https://jobs.glovoapp.com https://careers.glovoapp.com/saved-jobs/ https://careers.glovoapp.com/jobs-at-glovo/"
+ },
+ {
+  "firm": "Factorial",
+  "type": "page",
+  "ref": "https://careers.factorialhr.com https://careers.factorialhr.com/ https://careers.factorialhr.com/complaints https://factorialhr.com/internal-information-system-and-defense-of-the-informant"
+ },
+ {
+  "firm": "RSM",
+  "type": "page",
+  "ref": "https://www.rsmuk.com/careers/early-careers https://www.rsmuk.com/careers/jobs?type=searchbox&filter.role-type=job-type:school-leaver,job-type:work-experience,job-type:placement,job-type:graduate,job-type:internship https://www.rsmuk.com/careers/early-careers/graduates https://www.rsmuk.com/careers/early-careers/internships-and-placements"
+ },
+ {
+  "firm": "Allianz",
+  "type": "page",
+  "ref": "https://careers.allianz.com https://careers.allianz.com/ https://careers.allianz.com/search-results"
+ },
+ {
+  "firm": "Amundi",
+  "type": "page",
+  "ref": "https://amundi.com/join-us https://amundi.com/our-people https://amundi.com/our-job-board https://amundi.com/our-student-experience-amundi"
+ },
+ {
+  "firm": "Rabobank",
+  "type": "page",
+  "ref": "https://www.rabobank.jobs https://www.rabobank.jobs https://www.rabobank.jobs/en/faq/ https://www.rabobank.jobs/en/contact/"
+ },
+ {
+  "firm": "Tikehau Capital",
+  "type": "page",
+  "ref": "https://www.tikehaucapital.com/en/careers https://www.tikehaucapital.com/en/careers/work-at-tikehau https://tikehau-capital-career.talentview.io/en?source=site_entreprise&coopt=on"
+ },
+ {
+  "firm": "Bridge",
+  "type": "page",
+  "ref": "https://stripe.com/jobs/search?tags=Bridge https://stripe.com/careers https://stripe.com/careers/search"
+ },
+ {
+  "firm": "Capgemini",
+  "type": "page",
+  "ref": "https://www.capgemini.com/careers/ https://www.capgemini.com/careers/join-us/ https://www.capgemini.com/careers/career-paths/ https://www.capgemini.com/insights/initiatives-and-research-with-wef/"
+ },
+ {
+  "firm": "KPMG",
+  "type": "page",
+  "ref": "https://kpmg.com/uk/en/careers.html https://kpmg.com/uk/en/careers.html"
+ },
+ {
+  "firm": "Nationwide",
+  "type": "page",
+  "ref": "https://nationwide-jobs.co.uk"
+ },
+ {
+  "firm": "OC&C",
+  "type": "page",
+  "ref": "https://www.occstrategy.com/en/careers/ https://www.occstrategy.com/careers/careers-at-occ/ https://www.occstrategy.com/en/careers/careers-at-occ/ https://www.occstrategy.com/wp-content/uploads/2025/10/06549-OCC-UK-Graduate-Recruitment-brochure-2025-dl4.pdf"
+ },
+ {
+  "firm": "BDO",
+  "type": "page",
+  "ref": "https://bdo.co.uk/en-gb/careers https://careers.bdo.co.uk/?source=BDOCorpSite&utm_source=BDOCorpSite&utm_medium=HomepageTakeover&utm_content=2024_Corporate_Site_Takeover https://bdo.co.uk/en-gb/our-people https://bdo.co.uk/graduates"
+ },
+ {
+  "firm": "Bank of America",
+  "type": "talnet",
+  "ref": "bankcampuscareers.tal.net/brand-4"
+ },
+ {
+  "firm": "Brevan Howard",
+  "type": "page",
+  "ref": "https://careers.brevanhoward.com https://careers.brevanhoward.com/gb/en/home https://careers.brevanhoward.com/gb/en/early-careers https://careers.brevanhoward.com/search-results"
+ },
+ {
+  "firm": "Capstone",
+  "type": "greenhouse",
+  "ref": "capstoneinvestmentadvisors"
+ },
+ {
+  "firm": "Forvis Mazars",
+  "type": "workday",
+  "ref": "forvismazarsuk/wd107/FM_1"
+ },
+ {
+  "firm": "Simon-Kucher",
+  "type": "page",
+  "ref": "https://simon-kucher.com/en/careers https://simon-kucher.com/index%2Ephp/en/careers https://simon-kucher.com/index%2Ephp/en/careers/people-stories https://simon-kucher.com/en/industries/technology-media-telecom/software-internet-technology"
+ },
+ {
+  "firm": "Advent International",
+  "type": "page",
+  "ref": "https://www.adventinternational.com/investment-strategy/advent-global-opportunities/ https://www.adventinternational.com/ https://investors.adventinternational.com/ https://www.adventinternational.com/our-team/?_sft_function_type_tax=advent-global-opportunities"
+ },
+ {
+  "firm": "Apple",
+  "type": "page",
+  "ref": "https://jobs.apple.com https://jobs.apple.com https://jobs.apple.com/ro-ro/search https://jobs.apple.com/careers/ro/index.html"
+ },
+ {
+  "firm": "Aspect Capital",
+  "type": "page",
+  "ref": "https://aspectcapital.com/careers/ https://aspectcapital.com/careers/opportunities/ https://aspectcapital.com/careers/team/business-development-research-interns-with-aspect/ https://aspectcapital.com/careers/team/research-internships-with-aspect-capital/"
+ },
+ {
+  "firm": "Berkeley Research Group",
+  "type": "workday",
+  "ref": "thinkbrg/wd5/BRG_External_Career_Site"
+ },
+ {
+  "firm": "Fidelity International",
+  "type": "talnet",
+  "ref": "fidelityinternational.tal.net/brand-5"
+ },
+ {
+  "firm": "Fidelity International",
+  "type": "workday",
+  "ref": "fil/wd3/001"
+ },
+ {
+  "firm": "Nordic Capital",
+  "type": "page",
+  "ref": "https://www.nordiccapital.com/team/ https://www.nordiccapital.com/insights/press-releases/nordic-capital-talent-recognised-in-pei-s-list-of-future-leaders-of-private-equity-2026/ https://www.nordiccapital.com/contact/copenhagen/"
+ },
+ {
+  "firm": "Strategy&",
+  "type": "page",
+  "ref": "https://strategyand.pwc.com/gx/en/join-us.html https://www.strategyand.pwc.com/gx/en/join-us.html https://strategyand.pwc.com https://www.strategyand.pwc.com/m1/en/careers.html"
+ },
+ {
+  "firm": "Vista Equity Partners",
+  "type": "page",
+  "ref": "https://www.vistaequitypartners.com/careers/ https://www.vistaequitypartners.com/careers/vista-career-opportunities/ https://vistaequitypartners.getro.com/jobs https://www.vistaequitypartners.com/people/rachel-arnold/"
+ },
+ {
+  "firm": "Optiver",
+  "type": "page",
+  "ref": "https://www.optiver.com/join-us/jobs/ https://www.optiver.com/join-us/events/ https://www.optiver.com/join-us/students/ https://www.optiver.com/join-us/jobs/technology/amsterdam/graduate-asic-front-end-design-engineer/"
+ },
+ {
+  "firm": "Moelis",
+  "type": "talnet",
+  "ref": "moelis-careers.tal.net/brand-4"
+ },
+ {
+  "firm": "L.E.K. Consulting",
+  "type": "talnet",
+  "ref": "lek.tal.net/brand-2"
+ },
+ {
+  "firm": "L.E.K. Consulting",
+  "type": "talnet",
+  "ref": "lek.tal.net/brand-3"
+ },
+ {
+  "firm": "Robeco",
+  "type": "workday",
+  "ref": "robeco/wd3/robecoexternalcareers"
+ },
+ {
+  "firm": "NIBC",
+  "type": "workday",
+  "ref": "nibcatwork/wd3/External"
+ },
+ {
+  "firm": "Triodos Bank",
+  "type": "successfactors",
+  "ref": "careers.triodos.com"
+ },
+ {
+  "firm": "bunq",
+  "type": "recruitee",
+  "ref": "bunq"
+ },
+ {
+  "firm": "Bitvavo",
+  "type": "ashby",
+  "ref": "bitvavo"
+ },
+ {
+  "firm": "Backbase",
+  "type": "greenhouse",
+  "ref": "workatbackbase"
+ },
+ {
+  "firm": "Finom",
+  "type": "lever",
+  "ref": "eu:pnlfin"
+ },
+ {
+  "firm": "Egeria",
+  "type": "recruitee",
+  "ref": "egeria"
+ },
+ {
+  "firm": "STX Group",
+  "type": "greenhouse",
+  "ref": "stxgroup"
+ },
+ {
+  "firm": "Vitol",
+  "type": "smartrecruiters",
+  "ref": "Vitol"
+ },
+ {
+  "firm": "Trafigura",
+  "type": "workday",
+  "ref": "trafigura/wd3/TrafiguraCareerSite"
+ },
+ {
+  "firm": "Prosus",
+  "type": "ashby",
+  "ref": "prosus"
+ },
+ {
+  "firm": "Booking.com",
+  "type": "smartrecruiters",
+  "ref": "Bookingcom1"
+ },
+ {
+  "firm": "Euroclear",
+  "type": "oracle",
+  "ref": "don.fa.em2.oraclecloud.com/CX_1003"
+ },
+ {
+  "firm": "Fourthline",
+  "type": "greenhouse",
+  "ref": "fourthline"
+ },
+ {
+  "firm": "Solaris",
+  "type": "greenhouse",
+  "ref": "solarisbank"
+ },
+ {
+  "firm": "Moonfare",
+  "type": "greenhouse",
+  "ref": "moonfare"
+ },
+ {
+  "firm": "Mambu",
+  "type": "pinpoint",
+  "ref": "mambu"
+ },
+ {
+  "firm": "Billie",
+  "type": "ashby",
+  "ref": "billie"
+ },
+ {
+  "firm": "Pliant",
+  "type": "ashby",
+  "ref": "pliant"
+ },
+ {
+  "firm": "Taxfix",
+  "type": "ashby",
+  "ref": "taxfix.com"
+ },
+ {
+  "firm": "Project A",
+  "type": "greenhouse",
+  "ref": "project_a_ventures_management_gmbh"
+ },
+ {
+  "firm": "Rocket Internet",
+  "type": "smartrecruiters",
+  "ref": "rocketinternet"
+ },
+ {
+  "firm": "Zalando",
+  "type": "workday",
+  "ref": "zalando/wd3/ZalandoSiteWD"
+ },
+ {
+  "firm": "Delivery Hero",
+  "type": "smartrecruiters",
+  "ref": "DeliveryHero"
+ },
+ {
+  "firm": "Payrails",
+  "type": "ashby",
+  "ref": "payrails"
+ },
+ {
+  "firm": "re:cap",
+  "type": "ashby",
+  "ref": "re-cap"
+ },
+ {
+  "firm": "GetYourGuide",
+  "type": "ashby",
+  "ref": "getyourguide"
+ },
+ {
+  "firm": "Enpal",
+  "type": "ashby",
+  "ref": "enpal"
+ },
+ {
+  "firm": "First Abu Dhabi Bank",
+  "type": "oracle",
+  "ref": "ehjd.fa.em2.oraclecloud.com/fabCareers"
+ },
+ {
+  "firm": "Masdar",
+  "type": "smartrecruiters",
+  "ref": "masdar"
+ },
+ {
+  "firm": "Emirates NBD",
+  "type": "oracle",
+  "ref": "fa-evlo-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Mashreq",
+  "type": "oracle",
+  "ref": "hcld.fa.em2.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Tabby",
+  "type": "pinpoint",
+  "ref": "tabby"
+ },
+ {
+  "firm": "Tamara",
+  "type": "greenhouse",
+  "ref": "tamara"
+ },
+ {
+  "firm": "Ziina",
+  "type": "ashby",
+  "ref": "ziina"
+ },
+ {
+  "firm": "Careem",
+  "type": "greenhouse",
+  "ref": "careem"
+ },
+ {
+  "firm": "GSR",
+  "type": "greenhouse",
+  "ref": "gsrmarkets"
+ },
+ {
+  "firm": "Iberdrola",
+  "type": "workday",
+  "ref": "iberdrola/wd3/Iberdrola"
+ },
+ {
+  "firm": "Amadeus",
+  "type": "workday",
+  "ref": "amadeus/wd502/jobs"
+ },
+ {
+  "firm": "Fever",
+  "type": "greenhouse",
+  "ref": "feverup"
+ },
+ {
+  "firm": "Cabify",
+  "type": "greenhouse",
+  "ref": "cabify"
+ },
+ {
+  "firm": "seQura",
+  "type": "recruitee",
+  "ref": "sequra"
+ },
+ {
+  "firm": "Belvo",
+  "type": "ashby",
+  "ref": "belvo"
+ },
+ {
+  "firm": "Wallapop",
+  "type": "greenhouse",
+  "ref": "wallapop"
+ },
+ {
+  "firm": "Galp",
+  "type": "successfactors",
+  "ref": "jobs.galp.com"
+ },
+ {
+  "firm": "Jerónimo Martins",
+  "type": "successfactors",
+  "ref": "careers.jeronimomartins.com"
+ },
+ {
+  "firm": "Feedzai",
+  "type": "greenhouse",
+  "ref": "feedzai"
+ },
+ {
+  "firm": "Anchorage Digital",
+  "type": "lever",
+  "ref": "anchorage"
+ },
+ {
+  "firm": "Coverflex",
+  "type": "teamtailor",
+  "ref": "coverflex"
+ },
+ {
+  "firm": "Talkdesk",
+  "type": "greenhouse",
+  "ref": "talkdesk2"
+ },
+ {
+  "firm": "Kraken",
+  "type": "ashby",
+  "ref": "kraken.com"
+ },
+ {
+  "firm": "OpenPayd",
+  "type": "lever",
+  "ref": "OpenPayd"
+ },
+ {
+  "firm": "Kyriba",
+  "type": "workday",
+  "ref": "kyriba/wd5/Kyriba-Careers"
+ },
+ {
+  "firm": "Nium",
+  "type": "lever",
+  "ref": "nium"
+ },
+ {
+  "firm": "Circle",
+  "type": "workday",
+  "ref": "circle/wd1/Circle"
+ },
+ {
+  "firm": "ADIB",
+  "type": "oracle",
+  "ref": "hciq.fa.em2.oraclecloud.com/CX"
+ },
+ {
+  "firm": "Majid Al Futtaim",
+  "type": "page",
+  "ref": "https://www.majidalfuttaim.com/en/people-and-careers https://careers.majidalfuttaim.com/global/en/home?utm_campaign=Careers&utm_medium=referal&utm_source=corporate_website https://careers.majidalfuttaim.com/global/en/early-talent https://www.majidalfuttaim.com/en/redirects/brands/careers.majidalfuttaim.com"
+ },
+ {
+  "firm": "azValor",
+  "type": "page",
+  "ref": "https://www.azvalor.com/en/work-with-us/ https://www.azvalor.com/en/investment-funds/internacional-fi/ https://www.azvalor.com/en/sicavs/international-luxembourg-clase-i/ https://www.azvalor.com/en/sicavs/international-luxembourg-clase-r/"
+ },
+ {
+  "firm": "Puig",
+  "type": "page",
+  "ref": "https://careers.puig.com/en https://careers.puig.com/students-and-graduates https://puig.app.lumapps.com/home/internal-job-opportunities"
+ },
+ {
+  "firm": "Banking Circle",
+  "type": "page",
+  "ref": "https://www.bankingcircle.com/careers https://www.bankingcircle.com/careers/ https://candidate.hr-manager.net/vacancies/list.aspx?_sp=e4dd7a55-6604-4200-813b-e81d02e7d401.1736302803034&customer=bankingcircle_tr"
+ },
+ {
+  "firm": "Rivean Capital",
+  "type": "page",
+  "ref": "https://riveancapital.com/working-with-us/"
+ },
+ {
+  "firm": "Commercial Bank of Dubai",
+  "type": "page",
+  "ref": "https://www.cbd.ae/home/contact-us/careers https://www.cbd.ae/personal/investments-transfers/investments https://www.cbd.ae/personal/investments-transfers/transfers/international-transfers-(swift) https://www.cbd.ae/personal/insurance/life-insurance-savings-plan/orient-international-term-plan"
+ },
+ {
+  "firm": "Stake",
+  "type": "page",
+  "ref": "https://www.getstake.com/careers"
+ },
+ {
+  "firm": "Banca March",
+  "type": "page",
+  "ref": "https://www.bancamarch.es/en/people/ https://www.bancamarch.es/en/people/euro-account/ https://www.bancamarch.es/en/about-us/work-with-us/ https://www.bancamarch.es/en/businesses/advice-for-businesses/international-business/"
+ },
+ {
+  "firm": "Mapfre",
+  "type": "page",
+  "ref": "https://www.mapfre.com/talento/ https://www.mapfre.com/talento/que-esperamos-de-ti/ https://www.mapfre.com/talento/plan-de-universidades/ https://jobs.mapfre.com/search/?searchby=location&createNewAlert=false&q=&locationsearch=&geolocation=&optionsFacetsDD_country=&optionsFacetsDD_facility=&optionsFacetsDD_department=&optionsFacetsDD_location=&optionsFacetsDD_customfield5="
+ },
+ {
+  "firm": "Cellnex",
+  "type": "page",
+  "ref": "https://www.cellnex.com/es/talento/ https://www.cellnex.com/es/soluciones/recintos-deportivos-campus/"
+ },
+ {
+  "firm": "Armilar",
+  "type": "page",
+  "ref": "https://www.armilar.com/jobs https://www.armilar.com/articles/frank-reaches-eu2-9-million-in-total-investment-to-trade-insurance-brokers-paperwork-for-time-with-clients"
+ },
+ {
+  "firm": "dLocal",
+  "type": "page",
+  "ref": "https://www.dlocal.com/careers/"
+ },
+ {
+  "firm": "Deep Blue Capital",
+  "type": "page",
+  "ref": "https://deepbluecap.com/vacancies/"
+ },
+ {
+  "firm": "Hub71",
+  "type": "page",
+  "ref": "https://www.hub71.com/talent https://www.hub71.com/talent/internships https://jobs.hub71.com/jobs"
+ },
+ {
+  "firm": "EDP",
+  "type": "page",
+  "ref": "https://jobs.edp.com/ https://www.edp.com/en/careers https://www.edp.com/en/careers/inside-edp https://jobs.edp.com"
+ },
+ {
+  "firm": "Zodia Markets",
+  "type": "page",
+  "ref": "https://zodiamarkets.careers.hibob.com/jobs"
+ },
+ {
+  "firm": "All Options",
+  "type": "page",
+  "ref": "https://www.alloptions.nl/careers https://www.alloptions-international.com/careers/ https://www.alloptions-international.com https://www.alloptions-international.com/vacancies/graduate-quantitative-trader-2/"
+ },
+ {
+  "firm": "Oaklins",
+  "type": "page",
+  "ref": "https://www.oaklins.com/ro/en/careers/"
+ },
+ {
+  "firm": "Hypoport",
+  "type": "page",
+  "ref": "https://www.hypoport.nl/career/ https://karriere.hypoport.de/?ref=28 https://karriere.hypoport.de/jobs/"
+ },
+ {
+  "firm": "Topi",
+  "type": "personio",
+  "ref": "topi"
+ },
+ {
+  "firm": "ADIA",
+  "type": "page",
+  "ref": "https://www.adia.ae https://www.adia.ae/en/people"
+ },
+ {
+  "firm": "ADGM",
+  "type": "oracle",
+  "ref": "fa-eukk-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "SHUAA Capital",
+  "type": "page",
+  "ref": "https://www.shuaa.com/careers https://www.shuaa.com/who-we-are/our-people https://www.shuaa.com/who-we-are/our-people/"
+ },
+ {
+  "firm": "Fajr Capital",
+  "type": "page",
+  "ref": "https://www.fajrcapital.com/careers"
+ },
+ {
+  "firm": "DP World",
+  "type": "oracle",
+  "ref": "ehpv.fa.em2.oraclecloud.com/CX_1"
+ },
+ {
+  "firm": "Fasset",
+  "type": "page",
+  "ref": "https://www.fasset.com/careers/ https://fasset.bamboohr.com/careers"
+ },
+ {
+  "firm": "Century Financial",
+  "type": "page",
+  "ref": "https://www.century.ae/en/careers/ https://www.century.ae/en/research/ https://www.century.ae/en/how-to-start-trading/"
+ },
+ {
+  "firm": "Dubai Holding",
+  "type": "page",
+  "ref": "https://www.dubaiholding.com/en/our-people https://www.dubaiholding.com/en/our-people/leadership https://www.dubaiholding.com/en/our-people/work-with-us"
+ },
+ {
+  "firm": "AZ Capital",
+  "type": "page",
+  "ref": "https://www.azcapital.com/talento https://www.azcapital.com/en/talento https://www.azcapital.com/internacional https://www.azcapital.com/sistema-interno-de-informacion"
+ },
+ {
+  "firm": "Magnum Capital",
+  "type": "page",
+  "ref": "https://www.magnumpartners.com/portfolio/digital-talent/"
+ },
+ {
+  "firm": "Azora",
+  "type": "page",
+  "ref": "https://www.azora.com/en/talent-and-careers/"
+ },
+ {
+  "firm": "Bestinver",
+  "type": "page",
+  "ref": "https://www.bestinver.es/empleo/ https://www.bestinver.es/fondos-de-inversion/bestinver-internacional/"
+ },
+ {
+  "firm": "BME (SIX)",
+  "type": "page",
+  "ref": "https://www.bolsasymercados.es/es/sobre-bme/empleo.html https://jobs.six-group.com/search/?createNewAlert=false&q=&optionsFacetsDD_customfield2=&optionsFacetsDD_country=ES&optionsFacetsDD_customfield1=&locale=es_ES"
+ },
+ {
+  "firm": "Afi",
+  "type": "page",
+  "ref": "https://www.afi.es/trabaja-con-nosotros https://www.afi.es/temas/talento-y-formacion https://www.afi.es/clientes/organismos-internacionales https://www.afi.es/presencia-internacional"
+ },
+ {
+  "firm": "Repsol",
+  "type": "workday",
+  "ref": "repsol/wd3/es"
+ },
+ {
+  "firm": "Abac Capital",
+  "type": "page",
+  "ref": "https://www.abaccapital.com/en/team/"
+ },
+ {
+  "firm": "Naturgy",
+  "type": "page",
+  "ref": "https://www.naturgy.com/trabaja-con-nosotros/"
+ },
+ {
+  "firm": "Caixa Geral de Depósitos",
+  "type": "page",
+  "ref": "https://recrutamento.cgd.pt/ https://www.cgd.pt/Institucional/Noticias/Pages/Open-Day-1edicao-2024.aspx"
+ },
+ {
+  "firm": "Van Lanschot Kempen",
+  "type": "page",
+  "ref": "https://careers.vanlanschotkempen.com/en-nl https://careers.vanlanschotkempen.com/en-nl/vacancies"
+ },
+ {
+  "firm": "Transtrend",
+  "type": "page",
+  "ref": "https://transtrend.com/en/join-us/ https://transtrend.com/en/werken-bij/ https://transtrend.com/en/sustainability/people_community/ https://transtrend.com/en/werken-bij/privacy-sollicitanten/"
+ },
+ {
+  "firm": "Main Capital Partners",
+  "type": "page",
+  "ref": "https://main.nl/vacancies/"
+ },
+ {
+  "firm": "Aegon",
+  "type": "workday",
+  "ref": "transamerica/wd5/AegonAM"
+ },
+ {
+  "firm": "Vivid Money",
+  "type": "personio",
+  "ref": "vivid"
+ },
+ {
+  "firm": "Mubadala",
+  "type": "page",
+  "ref": "https://www.mubadala.com/en/careers https://www.mubadala.com/en/news/mubadala-and-together-ai-partner-to-explore-ai-infrastructure-opportunities-in-the-uae https://www.mubadala.com/en/careers/student https://www.mubadala.com/en/news/mubadala-and-taraf-partner-with-kerzner-international-to-introduce-one-and-only-private-residences-on-al-maryah-island"
+ },
+ {
+  "firm": "Abu Dhabi Securities Exchange",
+  "type": "page",
+  "ref": "https://www.adx.ae/en/about-adx/contact-us/job-opportunities-at-adx https://www.adx.ae/en/resources/research/investment-insights"
+ },
+ {
+  "firm": "Dubai Islamic Bank",
+  "type": "page",
+  "ref": "https://www.dib.ae/work-with-us https://www.dib.ae/work-with-us/dream-job https://www.dib.ae/people-of-determination https://www.dib.ae/about-us/news/2026/12/13/dib-marks-55-years-of-uae-unity--setting-the-stage-for-its-new-emirati-covered-card?type=news"
+ },
+ {
+  "firm": "Arqaam Capital",
+  "type": "page",
+  "ref": "https://www.arqaamcapital.com/careers/ https://www.arqaamcapital.com/research/"
+ },
+ {
+  "firm": "EFG Hermes",
+  "type": "page",
+  "ref": "https://careers.efghldg.com/ https://www.efghldg.com/en/media/authorised-spokespeople https://www.efghldg.com/en/our-services/research"
+ },
+ {
+  "firm": "Sarwa",
+  "type": "page",
+  "ref": "https://careers.sarwa.co https://careers.sarwa.co/jobs/8704018-senior-backend-engineer-ai-workflows-internal-tooling https://careers.sarwa.co/jobs https://careers.sarwa.co/jobs/8845534-don-t-see-a-posting-for-your-field-of-preference-apply-here"
+ },
+ {
+  "firm": "Bankinter",
+  "type": "page",
+  "ref": "https://www.bankinter.com/banca/en/nav/young-people https://www.bankinter.com/banca/en/search https://www.bankinter.com/banca/en/open-your-account"
+ },
+ {
+  "firm": "GBS Finance",
+  "type": "page",
+  "ref": "https://www.gbsfinance.com/about-us/careers/"
+ },
+ {
+  "firm": "Bit2Me",
+  "type": "page",
+  "ref": "https://empleo.bit2me.com/jobs https://empleo.bit2me.com/jobs/ingeniero-a-de-seguridad-de-aplicaciones-appsec-8ab095c3-3e04-4192-a1f8-e383bed0178c https://empleo.bit2me.com/jobs/tecnico-a-de-soporte-cau-junior-beca https://empleo.bit2me.com/jobs/arquitecto-a-de-soluciones-google-cloud-gcp"
+ },
+ {
+  "firm": "Allfunds",
+  "type": "page",
+  "ref": "https://www.allfunds.com/en/careers"
+ },
+ {
+  "firm": "Embat",
+  "type": "page",
+  "ref": "https://www.embat.io/partners https://www.embat.io/work-with-us https://embat.factorial.com/job_posting/banking-intern-embatone-339702 https://www.embat.io/treasury-management/intercompany"
+ },
+ {
+  "firm": "Abertis",
+  "type": "page",
+  "ref": "https://www.abertis.com/noticias/abertis-y-fundacion-abertis-lanzan-un-nuevo-reto-global-de-innovacion-a-startups-para-reforzar-la-seguridad-de-los-trabajadores-en-las-carreteras http://open.abertis.com"
+ },
+ {
+  "firm": "Haitong Bank",
+  "type": "page",
+  "ref": "https://www.haitongib.com/en/careers/ https://www.haitongib.com/en/careers/students/"
+ },
+ {
+  "firm": "Sonae",
+  "type": "page",
+  "ref": "https://www.sonae.pt/pt/talento https://www.sonae.pt/pt/talento/oportunidades https://www.sonae.pt/pt/talento/programa-contacto https://jobs.brpx.com/"
+ },
+ {
+  "firm": "Enpal",
+  "type": "smartrecruiters",
+  "ref": "EnpalBV"
+ },
+ {
+  "firm": "Enpal",
+  "type": "workable",
+  "ref": "enpal"
+ },
+ {
+  "firm": "Investcorp",
+  "type": "page",
+  "ref": "https://www.investcorp.com/our-people/ https://www.investcorp.com/owen-li-on-growth-opportunities-in-european-private-equity/ https://www.investcorp.com/christine-ma-on-ai-and-growth-opportunities-in-private-equity-technology/ https://www.investcorp.com/category/research/"
+ },
+ {
+  "firm": "Meridia Capital",
+  "type": "page",
+  "ref": "https://www.meridiacapital.com/en/careers/"
+ },
+ {
+  "firm": "Banco BiG",
+  "type": "page",
+  "ref": "https://vagas.big.pt/jobs https://vagas.big.pt/jobs/candidatura-espontanea-ba0c8d6c-dae9-4297-b6e0-f3d9d9817d67 https://vagas.big.pt/jobs/tecnico-it-infraestrutures https://vagas.big.pt/jobs/recepcionista-part-time-1892e8a8-ba0e-4e91-85f6-a99e9152d500"
+ },
+ {
+  "firm": "Banco CTT",
+  "type": "page",
+  "ref": "https://www.bancoctt.pt/sobre-o-banco-ctt/recrutamento"
+ },
+ {
+  "firm": "FMO",
+  "type": "page",
+  "ref": "https://www.fmo.nl/careers https://www.fmo.nl/procurement https://fmo.jobs.hr.cloud.sap/?locale=en_GB https://fmo.jobs.hr.cloud.sap"
+ },
+ {
+  "firm": "Ratepay",
+  "type": "page",
+  "ref": "https://www.xing.com/jobs/t-ratepay-gmbh https://career.ratepay.com/?utm_source=karriereseite&utm_medium=verlinkung&utm_campaign=en&utm_term=traffic https://www.xing.com/recruiting/jobs/create?sc_cmp=oow5eb8bc92 https://www.xing.com/jobs/martinsried-new-business-partner-manager-157777785"
+ },
+ {
+  "firm": "Arcano Partners",
+  "type": "page",
+  "ref": "https://talento.arcanopartners.com/ https://talento.arcanopartners.com/jobs/8516765-practicas-de-verano-arcano-partners-2027-barcelona https://talento.arcanopartners.com/jobs/8006724-practicas-de-verano-arcano-partners-2027"
+ },
+ {
+  "firm": "Singular Bank",
+  "type": "page",
+  "ref": "https://www.singularbank.es/trabaja-con-nosotros/"
+ },
+ {
+  "firm": "novobanco",
+  "type": "page",
+  "ref": "https://www.novobanco.pt/recrutamento https://www.novobanco.pt/recrutamento/estagios/estagios-verao https://www.novobanco.pt/particulares/contas/transferencias-internacionais https://www.novobanco.pt/particulares/contas/servicos-internacionais-das-contas"
+ },
+ {
+  "firm": "Oxy Capital",
+  "type": "page",
+  "ref": "https://oxycapital.com/join-us/ https://oxycapital.com/feedback/"
+ },
+ {
+  "firm": "Aurelius",
+  "type": "workday",
+  "ref": "aureliusinvest/wd3/AURELIUS"
+ },
+ {
+  "firm": "DTCP",
+  "type": "breezy",
+  "ref": "dtcp"
+ },
+ {
+  "firm": "Peak",
+  "type": "recruitee",
+  "ref": "peak"
+ },
+ {
+  "firm": "Heritage Holdings",
+  "type": "greenhouse",
+  "ref": "heritageholdings"
+ },
+ {
+  "firm": "Mutares",
+  "type": "teamtailor",
+  "ref": "mutares"
+ },
+ {
+  "firm": "Lakestar",
+  "type": "personio",
+  "ref": "lakestar"
+ },
+ {
+  "firm": "Verdane",
+  "type": "personio",
+  "ref": "verdane"
+ },
+ {
+  "firm": "Founders Factory",
+  "type": "ashby",
+  "ref": "founders-factory"
+ },
+ {
+  "firm": "Picus Capital",
+  "type": "page",
+  "ref": "https://careers.picuscap.com/"
+ },
+ {
+  "firm": "Holland Capital",
+  "type": "page",
+  "ref": "https://hollandcapital.nl/category/vacancies/"
+ },
+ {
+  "firm": "LGT Capital Partners",
+  "type": "page",
+  "ref": "https://www.lgtcp.com/career"
+ },
+ {
+  "firm": "Nextalia",
+  "type": "page",
+  "ref": "https://nextalia.com/careers/"
+ },
+ {
+  "firm": "Clessidra",
+  "type": "page",
+  "ref": "https://www.clessidragroup.it/lavora-con-noi/"
+ },
+ {
+  "firm": "HPE Growth",
+  "type": "page",
+  "ref": "https://www.hpegrowth.com/careers"
+ },
+ {
+  "firm": "August Equity",
+  "type": "page",
+  "ref": "https://www.augustequity.com/working-at-august/"
+ },
+ {
+  "firm": "Active Capital Company",
+  "type": "page",
+  "ref": "https://www.activecapitalcompany.com/jobs"
+ },
+ {
+  "firm": "Graphite Capital",
+  "type": "page",
+  "ref": "https://www.graphitecapital.com/working-with-us/"
+ },
+ {
+  "firm": "Ambienta",
+  "type": "page",
+  "ref": "https://www.ambientasgr.com/careers"
+ },
+ {
+  "firm": "Epiris",
+  "type": "page",
+  "ref": "https://epiris.co.uk/careers/"
+ },
+ {
+  "firm": "Lince Capital",
+  "type": "page",
+  "ref": "https://lince-capital.com/recrutamento/"
+ },
+ {
+  "firm": "Iberis Capital",
+  "type": "page",
+  "ref": "https://iberiscapital.com/careers/"
+ },
+ {
+  "firm": "Karmijn Kapitaal",
+  "type": "page",
+  "ref": "https://jobs.karmijnkapitaal.nl/jobs"
+ },
+ {
+  "firm": "Antler",
+  "type": "page",
+  "ref": "https://careers.antler.co/jobs"
+ },
+ {
+  "firm": "Tamburi Investment Partners",
+  "type": "page",
+  "ref": "https://tipspa.it/contatti/lavora-con-noi/"
+ },
+ {
+  "firm": "Tenzing",
+  "type": "page",
+  "ref": "https://tenzing.pe/careers/"
+ },
+ {
+  "firm": "Veleta Finance (UK tracker)",
+  "type": "veleta",
+  "ref": "uk-2027"
+ },
+ {
+  "firm": "Quant internships list (GitHub)",
+  "type": "quantlist",
+  "ref": "2027"
+ },
+ {
+  "firm": "eJobs.ro (Romania)",
+  "type": "ejobs",
+  "ref": "romania"
+ }
 ]

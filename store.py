@@ -5,9 +5,15 @@ import os
 import re
 import sqlite3
 
+import rules
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.environ.get("JOBS_DATA", os.path.join(HERE, "data"))
 REPORT_NOTE = "Notes from an earlier check"
+# Use as "NOT {CLASHES}": roles that clash with university and are not good enough to show anyway
+CLASHES = "clashes(kind, begins, months, COALESCE(city,'')||' '||COALESCE(loc,'')||' '||title, remote, score)"
+TO_APPLY = "state IN ('','saved')"  # not applied to and not skipped
+SHORT_ADVERT = 200  # characters; an advert shorter than this was not read properly
 LIST_TYPES = ("trackr", "veleta", "quantlist")  # sources that are other people's lists
 
 TABLES = """
@@ -16,9 +22,12 @@ CREATE TABLE IF NOT EXISTS jobs(
     id TEXT PRIMARY KEY, firm TEXT, title TEXT, loc TEXT, url TEXT, board TEXT, descr TEXT, posted TEXT,
     first_seen TEXT, last_seen TEXT, missed INTEGER DEFAULT 0, open INTEGER DEFAULT 1,
     ranked INTEGER DEFAULT 0, tries INTEGER DEFAULT 0, score INTEGER, why TEXT, watch TEXT, deadline TEXT,
-    kind TEXT, starts TEXT, city TEXT, visa TEXT, state TEXT DEFAULT '', sent TEXT, cat TEXT, broad INTEGER);
+    kind TEXT, starts TEXT, city TEXT, visa TEXT, state TEXT DEFAULT '', sent TEXT, cat TEXT, broad INTEGER,
+    unconfirmed INTEGER, begins TEXT, months INTEGER, remote TEXT, hours TEXT, rolling INTEGER,
+    date_checked TEXT, decided TEXT);
 CREATE TABLE IF NOT EXISTS boards(
     board TEXT PRIMARY KEY, firm TEXT, ok INTEGER, found INTEGER, total INTEGER, note TEXT, checked TEXT);
+CREATE TABLE IF NOT EXISTS firm_checks(firm TEXT PRIMARY KEY, day TEXT, found INTEGER);
 CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
 """
 
@@ -30,9 +39,24 @@ def db():
     database.row_factory = sqlite3.Row  # so that row["title"] works
     database.executescript(TABLES)
     columns = {row["name"] for row in database.execute("PRAGMA table_info(jobs)")}
-    for name, kind in (("cat", "TEXT"), ("broad", "INTEGER")):  # added after the first version
+    for name, kind in (
+        ("cat", "TEXT"),
+        ("broad", "INTEGER"),
+        ("unconfirmed", "INTEGER"),
+        ("begins", "TEXT"),  # first month, YYYY-MM
+        ("months", "INTEGER"),
+        ("remote", "TEXT"),
+        ("hours", "TEXT"),
+        ("rolling", "INTEGER"),
+        ("date_checked", "TEXT"),  # when the web was searched for its closing date
+        ("decided", "TEXT"),  # the day you saved it, applied or skipped it
+    ):  # added after the first version
         if name not in columns:
             database.execute(f"ALTER TABLE jobs ADD COLUMN {name} {kind}")
+    # so that SQL can use these rules too
+    database.create_function("place_fits", 2, rules.place_fits)
+    database.create_function("first_look", 1, rules.first_look)
+    database.create_function("clashes", 6, rules.is_hidden_clash)
     return database
 
 
