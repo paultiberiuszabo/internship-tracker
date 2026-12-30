@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 import collect
+import rank
 from coverage import coverage
 from store import CLASHES
 
@@ -500,10 +501,9 @@ def nav_links(current, counts):
 def page_header(database, current, counts):
     """The title, when the last check ran, and the tabs."""
     notes = dict(database.execute("SELECT k,v FROM meta").fetchall())
-    waiting = database.execute("SELECT count(*) FROM jobs WHERE ranked=0 AND open=1 AND tries<3").fetchone()[
-        0
-    ]
-    queue = f" · {waiting} not scored yet" if waiting else ""
+    # long shots are not counted: Claude leaves them out on purpose
+    waiting = sum(not role["ranked"] for role in rank.waiting_roles(database, None, False))
+    queue = f" · {waiting} waiting for a score" if waiting else ""
     checked = E(notes.get("collected", "never"))
     return f'<header><h1>Internships</h1><span class="mute">Last checked {checked}{queue} · <a href="/?tab=sources">Sources</a></span></header><nav>{nav_links(current, counts)}</nav>'
 
