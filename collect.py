@@ -258,13 +258,18 @@ def close_missing(database, key, ids_seen):
             "SELECT id,url,title FROM jobs WHERE board=? AND open=1 AND missed>=?",
             (key, MISSES_BEFORE_CLOSED),
         ).fetchall()
-        for role in missing:
+        # save now: while we wait for a site, the page and Claude must be able to save too
+        database.commit()
+        found_again = [
+            role["id"]
+            for role in missing
             if (
                 still_listed(role["url"])
                 if key.startswith("workday:")
                 else still_online(role["url"], role["title"])
-            ):
-                database.execute("UPDATE jobs SET missed=0 WHERE id=?", (role["id"],))
+            )
+        ]
+        database.executemany("UPDATE jobs SET missed=0 WHERE id=?", [(role_key,) for role_key in found_again])
     database.execute("UPDATE jobs SET open=0 WHERE board=? AND missed>=?", (key, MISSES_BEFORE_CLOSED))
 
 
@@ -314,9 +319,11 @@ def read_short_adverts(database):
             return role["id"], ""
 
     with ThreadPoolExecutor(6) as pool:
-        for role_key, advert in pool.map(read, roles):
-            if len(advert) >= SHORT_ADVERT:
-                save_advert(database, role_key, advert)
+        adverts = list(pool.map(read, roles))  # read them all before saving, as in close_missing
+    for role_key, advert in adverts:
+        if len(advert) >= SHORT_ADVERT:
+            save_advert(database, role_key, advert)
+    database.commit()
 
 
 def save_advert(database, role_key, advert, loc=""):
