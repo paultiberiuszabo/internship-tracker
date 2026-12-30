@@ -243,14 +243,21 @@ def waiting_roles(database, limit, everything):
     """The unread roles worth sending to Claude, most urgent first."""
     roles = database.execute(WAITING).fetchall()
     if not everything:
-        roles = [
-            role
-            for role in roles
-            if role["ranked"]
-            or role["board"].startswith(("seed", "search:"))
-            or (collect.good_first(role) and collect.wanted(role))
-        ]
+        roles = [role for role in roles if is_promising(role)]
     return roles[:limit]
+
+
+_promising = {}  # remembers the answers, because the page asks at every visit
+
+
+def is_promising(role):
+    """False for long shots, which Claude leaves out."""
+    if role["ranked"] or role["board"].startswith(("seed", "search:")):
+        return True
+    key = (role["id"], role["cat"], role["loc"], len(role["descr"] or ""))
+    if key not in _promising:
+        _promising[key] = bool(collect.good_first(role) and collect.wanted(role))
+    return _promising[key]
 
 
 def read_text(path):

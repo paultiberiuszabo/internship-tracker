@@ -630,6 +630,7 @@ def tailscale():
 
 def main():
     HOSTS.update({"127.0.0.1", "localhost"})
+    threading.Thread(target=render, args=("",), daemon=True).start()  # so that your first visit is quick too
     local_only = "--local" in sys.argv
     found = None if local_only else tailscale()
     if found:
